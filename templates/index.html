@@ -28,7 +28,7 @@ body[data-page="music"] { --kente-img: url('/static/images/border-kente-music.jp
 body[data-page="kente"] { --kente-img: url('/static/images/border-kente-african-king.jpg'); }
 body[data-page="books"] { --kente-img: url('/static/images/kente-art.jpg'); }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
   background: var(--midnight);
   color: var(--ivory);
@@ -54,7 +54,7 @@ img { display: block; max-width: 100%; }
 ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
 
 /* ========== ADINKRA OVERLAY ========== */
-.adinkra-overlay { position: relative; }
+.adinkra-overlay { position: relative; overflow: hidden; }
 
 /* ========== KENTE STRIPE SYSTEM ========== */
 .kente-stripe {
@@ -1527,30 +1527,7 @@ const performances = [
     video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-2-p.mp4',
     thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-2-p.jpg',
   },
-  {
-   title: 'Performance at Zen Garden - Thriller',
-   meta:  'Accra · 2025',
-   mode:  'tablet',
-   video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-triller-L.mp4',
-   thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-triller-L.jpg',
-},
-  {
-   title: 'Performance at The Stage',
-   meta:  'Somewhere in Accra · 2025',
-   mode:  'phone',
-   video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/stage-blue-p.mp4',
-   thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/stage-blue-p.jpg',
-},
-  {
-   title: 'Performance at Zen With Lady',
-   meta:  'Accra · 2025',
-   mode:  'phone',
-   video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-3-p.mp4',
-   thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-3-p.jpg',
-},
-
   // ── TEMPLATE — copy + paste for new performances ──────────────────────
-    //    zen-3-p
   // {
   //   title: 'Performance Title',
   //   meta:  'City · Year',
