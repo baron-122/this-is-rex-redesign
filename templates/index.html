@@ -117,7 +117,14 @@ nav::after {
 .nav-links a:hover { opacity: 1; color: var(--gold-lt); }
 .nav-links a:hover::after { width: 100%; }
 .nav-links a.active-nav { opacity: 1; color: var(--gold); }
-.nav-links a.active-nav::after { width: 100%; }
+.nav-links a.active-nav::after {
+  width: 100%;
+  background-image: var(--kente-img);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  height: 4px;
+  bottom: -6px;
+}
 .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
 .nav-hamburger span { width: 26px; height: 1.5px; background: var(--gold); transition: all .3s; }
 
@@ -697,76 +704,54 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
 #kente .inner-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(212,160,64,.3) 0%, rgba(0,0,0,0) 40%, rgba(163,16,16,.35) 80%, transparent); }
 #kente .inner-hero-title { background: linear-gradient(135deg, var(--gold-lt), var(--gold), var(--scarlet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-/* ========== KENTE MOSAIC — gap-free, aspect-ratio controlled ================
-   Same inner-wrapper technique as the illustration gallery.
-   Each cell has a <div class="km-img-wrap" style="aspect-ratio:W/H"> so you
-   can set any shape per cell without touching the CSS.
-
-   Repeating 6-item tile pattern — no gaps at any count:
-     Row A:  [── span-2 wide ──][  1col  ][  1col  ]   ← 6n+1, 6n+2, 6n+3
-     Row B:  [  1col  ][── span-2 wide ──][  1col  ]   ← 6n+4, 6n+5, 6n+6
-
-   Default aspect ratios keep rows even:
-     • Wide cells  (6n+1, 6n+5) → aspect-ratio: 2/1
-     • Narrow cells (everything else) → aspect-ratio: 1/1
-   Change any cell's inline style to get a different shape, e.g. 4/3, 3/2, 1/2.
-
-   To add a new pattern: copy any km-item block, paste it in, done.
+/* ========== KENTE MOSAIC — columns layout, full images, zero cropping =========
+   CSS columns: every image shows at its natural proportions — nothing cropped.
+   Making the viewport smaller just makes images narrower, never cuts them.
+   To add more images: append a .km-item block. Columns reflow automatically.
 ======================================================================== */
 .kente-collection { padding: 5rem 5vw; background: #1e1a00; position: relative; }
 .kente-mosaic {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-flow: dense;
-  gap: 4px;
+  columns: 3;
+  column-gap: 4px;
   margin-top: 3rem;
-  /* No grid-auto-rows — height comes from each cell's aspect-ratio wrapper */
 }
 .km-item {
-  cursor: pointer; overflow: hidden; position: relative; transition: transform .3s ease;
-}
-.km-item:hover { transform: scale(1.05); z-index: 5; }
-
-/* Grid spans — wide items on positions 1 and 5 of every 6-item cycle */
-.km-item:nth-child(6n+1) { grid-column: span 2; }
-.km-item:nth-child(6n+5) { grid-column: span 2; }
-
-/* ── Inner image wrapper — aspect-ratio set INLINE per cell ── */
-.km-img-wrap {
+  break-inside: avoid;
+  margin-bottom: 4px;
   position: relative;
   overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(212,160,64,.18);
+  transition: border-color .3s ease, transform .3s ease;
   display: block;
-  width: 100%;
-  /* aspect-ratio is set inline on each element, e.g. style="aspect-ratio:2/1" */
 }
-/* Image covers the wrapper completely */
-.km-img-wrap img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  z-index: 1;
-  color: transparent; /* suppress broken-image icon */
-}
-/* CSS pattern fallback — shown behind the image when no src is loaded */
-.km-ph {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-/* Fallback patterns cycle every 6 items */
-.km-item:nth-child(6n+1) .km-ph { background: repeating-linear-gradient(90deg,  #A31010 0 10px, #D4A040 10px 14px, #3D0A6E 14px 24px, #D4A040 24px 28px); }
-.km-item:nth-child(6n+2) .km-ph { background: repeating-linear-gradient(0deg,   #CC2530 0  8px, #F5CE60  8px 12px, #1a0a00 12px 20px, #F5CE60 20px 24px); }
-.km-item:nth-child(6n+3) .km-ph { background: repeating-conic-gradient(from 45deg, #A31010 0deg 90deg, #D4A040 90deg 180deg, #3D0A6E 180deg 270deg, #1a0800 270deg 360deg); }
-.km-item:nth-child(6n+4) .km-ph { background: repeating-linear-gradient(135deg, #D4A040 0  6px, #A31010  6px 12px, #3D0A6E 12px 18px, #1a0800 18px 24px); }
-.km-item:nth-child(6n+5) .km-ph { background: repeating-linear-gradient(90deg,  #CC2530 0  5px, #F5CE60  5px  8px, #1a0800  8px 13px, #D4A040 13px 18px, #3D0A6E 18px 26px, #D4A040 26px 30px); }
-.km-item:nth-child(6n+6) .km-ph { background: radial-gradient(circle at 50%, #D4A040 0%, #A31010 30%, #3D0A6E 60%, #1a0800 100%); }
+.km-item:hover { border-color: var(--gold); transform: scale(1.02); z-index: 5; }
 
-.km-label { position: absolute; inset: 0; z-index: 2; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', serif; font-size: .75rem; letter-spacing: .2em; color: var(--gold-lt); opacity: 0; transition: opacity .3s; }
+/* Image wrapper — no fixed height, image drives its own height naturally */
+.km-img-wrap {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, #2a1000 0%, #1c0a00 50%, #201400 100%);
+}
+/* Full image — width fills column, height is natural (no cropping ever) */
+.km-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: transparent;
+}
+/* Fallback placeholder hidden — km-img-wrap background shows if image fails */
+.km-ph { display: none; }
+
+.km-label {
+  position: absolute; inset: 0; z-index: 2;
+  background: rgba(0,0,0,.58);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif; font-size: .75rem; letter-spacing: .2em;
+  color: var(--gold-lt); opacity: 0; transition: opacity .3s;
+}
 .km-item:hover .km-label { opacity: 1; }
+
 
 .kente-info { padding: 0 5vw 6rem; background: #1e1a00; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; }
 .kente-heritage h3 { font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--gold-lt); margin-bottom: 1rem; }
@@ -837,8 +822,8 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
   .trinity-grid { grid-template-columns: 1fr; }
   .about-strip { grid-template-columns: 1fr; gap: 3rem; }
   .footer-inner { grid-template-columns: 1fr; }
-  /* Mosaic: 2-col on tablet. span-2 items become full-width rows — still gap-free */
-  .kente-mosaic { grid-template-columns: repeat(2, 1fr); }
+  /* Mosaic: 2 columns on tablet */
+  .kente-mosaic { columns: 2; column-gap: 3px; }
   .kente-info { grid-template-columns: 1fr; }
   .process-steps { grid-template-columns: repeat(2,1fr); }
   .nav-links { display: none; }
@@ -852,8 +837,8 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
   .process-steps { grid-template-columns: 1fr; }
   .masonry-grid { columns: 1; }
   .hero-name { font-size: clamp(4rem, 20vw, 8rem); }
-  /* Mosaic on small phones: keep 2-col, aspect-ratios control height per cell */
-  .kente-mosaic { grid-template-columns: repeat(2, 1fr); }
+  /* Mosaic: single column on phones */
+  .kente-mosaic { columns: 1; column-gap: 0; }
   .kente-stat { gap: 1.5rem; }
   .illus-styles { gap: .8rem; }
   .footer-inner { gap: 2rem; }
@@ -878,7 +863,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
   <div class="nav-links">
     <a href="#" onclick="navigate('home');return false" class="active-nav" data-page="home">Home</a>
     <a href="#" onclick="navigate('music');return false" data-page="music">The Music</a>
-    <a href="#" onclick="navigate('kente');return false" data-page="kente">The African Prince</a>
+    <a href="#" onclick="navigate('kente');return false" data-page="kente">The African King</a>
     <a href="#" onclick="navigate('books');return false" data-page="books">The Creator</a>
   </div>
   <div class="nav-hamburger" onclick="toggleMobile()">
@@ -890,7 +875,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
 <div id="mobile-menu" style="display:none;position:fixed;top:72px;left:0;right:0;z-index:99;background:rgba(28,0,40,.98);border-bottom:1px solid var(--border);padding:2rem 5vw;">
   <a href="#" onclick="navigate('home');toggleMobile();return false" style="display:block;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.2em;color:var(--parchment);padding:.8rem 0;border-bottom:1px solid var(--border)">HOME</a>
   <a href="#" onclick="navigate('music');toggleMobile();return false" style="display:block;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.2em;color:var(--parchment);padding:.8rem 0;border-bottom:1px solid var(--border)">THE MUSIC</a>
-  <a href="#" onclick="navigate('kente');toggleMobile();return false" style="display:block;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.2em;color:var(--parchment);padding:.8rem 0;border-bottom:1px solid var(--border)">THE AFRICAN PRINCE</a>
+  <a href="#" onclick="navigate('kente');toggleMobile();return false" style="display:block;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.2em;color:var(--parchment);padding:.8rem 0;border-bottom:1px solid var(--border)">THE AFRICAN KING</a>
   <a href="#" onclick="navigate('books');toggleMobile();return false" style="display:block;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.2em;color:var(--parchment);padding:.8rem 0">THE CREATOR</a>
 </div>
 
@@ -932,7 +917,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
     <div class="trinity-grid" style="position:relative;z-index:1">
 
       <!-- MUSIC CARD — SVG placeholder; replace tc-bg background-image when photo is ready -->
-      <div class="trinity-card tc-music reveal-left">
+      <div class="trinity-card tc-music reveal-left" onclick="navigate('music')" style="cursor:pointer">
         <div class="tc-kente-stripe"></div>
         <div class="tc-bg"></div>
         <div class="tc-visual">
@@ -976,7 +961,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       </div>
 
       <!-- AFRICAN KING CARD -->
-      <div class="trinity-card tc-kente reveal delay-1">
+      <div class="trinity-card tc-kente reveal delay-1" onclick="navigate('kente')" style="cursor:pointer">
         <div class="tc-kente-stripe"></div>
         <div class="tc-bg" style="background-image:url('/static/images/kente-shadow.webp');background-size:cover;background-position:center;"></div>
         <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(212,160,64,.18) 0%,rgba(163,16,16,.15) 40%,rgba(28,0,40,.82) 100%);pointer-events:none;"></div>
@@ -990,7 +975,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       </div>
 
       <!-- THE CREATOR CARD -->
-      <div class="trinity-card tc-books reveal-right delay-2">
+      <div class="trinity-card tc-books reveal-right delay-2" onclick="navigate('books')" style="cursor:pointer">
         <div class="tc-kente-stripe"></div>
         <div class="tc-bg" style="background-image:url('/static/images/the-market.jpg');background-size:cover;background-position:center top;"></div>
         <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(61,10,110,.25) 0%,rgba(163,16,16,.18) 40%,rgba(28,0,40,.85) 100%);pointer-events:none;"></div>
@@ -1071,7 +1056,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
         <h4>Navigate</h4>
         <a href="#" onclick="navigate('home');return false">Home</a>
         <a href="#" onclick="navigate('music');return false">Rex — The Music</a>
-        <a href="#" onclick="navigate('kente');return false">Rex — The African Prince</a>
+        <a href="#" onclick="navigate('kente');return false">Rex — The African King</a>
         <a href="#" onclick="navigate('books');return false">Rex — The Creator</a>
       </div>
       <div class="footer-col">
@@ -1083,7 +1068,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2024 REX — All rights reserved.</p>
+      <p>© 2026 Rex — All rights reserved.</p>
       <p>Made with pride in Ghana 🇬🇭</p>
     </div>
   </footer>
@@ -1142,7 +1127,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       </div>
     </div>
   </section>
-  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem">REX</div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2024 REX — Made with pride in Ghana 🇬🇭</p></div></footer>
+  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem">REX</div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
 </div>
 
 <!-- ======================== PAGE: KENTE ======================== -->
@@ -1152,7 +1137,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
     <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(30,26,0,.95) 0%,rgba(30,26,0,.4) 60%,transparent)"></div>
     <div class="inner-hero-content">
       <span class="inner-hero-overline">Chapter Two</span>
-      <h1 class="inner-hero-title">Rex — The African Prince</h1>
+      <h1 class="inner-hero-title">Rex — The African King</h1>
       <p class="inner-hero-sub">Kente: The cloth of kings. Worn with purpose, shared with the world.</p>
     </div>
   </div>
@@ -1215,7 +1200,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
         <!-- CELL 5 ── wide (span 2) ── aspect-ratio 2/1 ── UPDATE PATH ↓ -->
         <div class="km-item">
           <div class="km-img-wrap" style="aspect-ratio:2/1">
-            <img src="/static/images/kente-plenty.jpg" alt="Modern Fusion">
+            <img src="/static/images/kente-new-1.jpg" alt="Modern Fusion">
             <div class="km-ph"></div>
           </div>
           <div class="km-label">Modern Fusion</div>
@@ -1229,21 +1214,29 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
           </div>
           <div class="km-label">Classic Ashanti</div>
         </div>
-         <!-- CELL 6 ── 1 col ── UPDATE PATH ↓ -->
-        <div class="km-item">
-          <div class="km-img-wrap" style="aspect-ratio:3/4">
-            <img src="/static/images/k-yellow-rex.jpg" alt="Yellow Kente">
+
+          <div class="km-item">
+          <div class="km-img-wrap" style="aspect-ratio:4/3">
+            <img src="/static/images/rex-in-chair.png" alt="Classic Ashanti">
             <div class="km-ph"></div>
           </div>
-          <div class="km-label">Classic Ashanti</div>
+          <div class="km-label">Rex In Chair</div>
         </div>
-        <!-- CELL 6 ── 1 col ── UPDATE PATH ↓ -->
-        <div class="km-item">
-          <div class="km-img-wrap" style="aspect-ratio:6/16">
-            <img src="/static/images/k-blue-rex.jpg" alt="Rex In Blue">
+
+          <div class="km-item">
+          <div class="km-img-wrap" style="aspect-ratio:3/3">
+            <img src="/static/images/k-yellow-rex.jpg" alt="Classic Ashanti">
             <div class="km-ph"></div>
           </div>
-          <div class="km-label">Classic Ashanti</div>
+          <div class="km-label">Yellow Kente Design</div>
+        </div>
+
+          <div class="km-item">
+          <div class="km-img-wrap" style="aspect-ratio:3/3">
+            <img src="/static/images/k-blue-rex.jpg" alt="Classic Ashanti">
+            <div class="km-ph"></div>
+          </div>
+          <div class="km-label">Blue Kente Design</div>
         </div>
 
         <!-- ── ADD MORE CELLS BELOW ─────────────────────────────────────────
@@ -1280,7 +1273,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       <div class="kshop-btn">📞 Book a Consultation with Rex</div>
     </div>
   </section>
-  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem">REX</div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2024 REX — Made with pride in Ghana 🇬🇭</p></div></footer>
+  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem">REX</div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
 </div>
 
 <!-- ======================== PAGE: BOOKS (ILLUSTRATIONS) ======================== -->
@@ -1358,13 +1351,13 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
           <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">The Caterpillar And The Ant</div><div class="illus-overlay-cat">Character · Children's</div></div>
         </div>
 
-        <!-- 02 · Accra at Dawn · landscape  ── UPDATE PATH ↓ -->
+        <!-- 02 · The Market Woman · landscape  ── UPDATE PATH ↓ -->
         <div class="illus-item reveal delay-2">
           <div class="illus-img-wrap" style="aspect-ratio:400/280">
-            <img src="/static/images/the-market.jpg" alt="Accra at Dawn" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
-            <div class="illus-ph"><span class="illus-ph-num">02</span><span class="illus-ph-label">Accra at Dawn</span><span class="illus-ph-hint">the-market.jpg</span></div>
+            <img src="/static/images/the-market.jpg" alt="The Market Woman" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
+            <div class="illus-ph"><span class="illus-ph-num">02</span><span class="illus-ph-label">The Market Woman</span><span class="illus-ph-hint">the-market.jpg</span></div>
           </div>
-          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">Accra at Dawn</div><div class="illus-overlay-cat">Landscape · Cityscape</div></div>
+          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">The Market Woman</div><div class="illus-overlay-cat">Landscape · Cityscape</div></div>
         </div>
 
         <!-- 03 · A King Is Born · portrait tall  ── UPDATE PATH ↓ -->
@@ -1417,10 +1410,35 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
         <div class="pstep reveal delay-3" data-step="3"><div class="pstep-icon">🎨</div><div class="pstep-title">Colour &amp; Culture</div><div class="pstep-desc">A palette rooted in Ghanaian tradition — the bold reds, golds and deep purples of the royal palette bring each piece alive.</div></div>
         <div class="pstep reveal delay-4" data-step="4"><div class="pstep-icon">🖼️</div><div class="pstep-title">Deliver &amp; Display</div><div class="pstep-desc">Final artwork delivered print-ready, publication-ready, and exhibition-ready — for books, galleries and brands worldwide.</div></div>
       </div>
-      <div style="text-align:center;margin-top:3rem"><button class="btn-primary">Commission an Illustration →</button></div>
+      <div style="text-align:center;margin-top:3rem"><button class="btn-primary" onclick="openCommission()">Commission an Illustration →</button></div>
     </div>
   </section>
-  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem">REX</div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2024 REX — Made with pride in Ghana 🇬🇭</p></div></footer>
+  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem">REX</div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+</div>
+
+
+<!-- Commission Modal -->
+<div id="commission-modal" style="display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:1rem;">
+  <div style="background:linear-gradient(145deg,#1c0028,#280840);border:1px solid rgba(212,160,64,.45);padding:2.5rem 2rem;max-width:400px;width:100%;position:relative;text-align:center;">
+    <button onclick="closeCommission()" style="position:absolute;top:1rem;right:1.2rem;background:none;border:none;color:rgba(212,160,64,.7);font-size:1.3rem;cursor:pointer;line-height:1;">✕</button>
+    <p style="font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.35em;color:var(--gold-lt);margin-bottom:.8rem;opacity:.85">GET IN TOUCH</p>
+    <h3 style="font-family:'Cinzel',serif;font-size:1.3rem;color:var(--ivory);margin-bottom:.6rem;letter-spacing:.04em">Commission an Illustration</h3>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--parchment);opacity:.78;margin-bottom:2rem;line-height:1.65">Choose how you'd like to reach Rex and begin your creative journey.</p>
+    <div style="display:flex;flex-direction:column;gap:.85rem;">
+      <!-- WhatsApp -->
+      <a href="https://wa.me/233555296608?text=Hi%20Rex%2C%20I%20would%20like%20to%20Commission%20an%20illustration."
+         target="_blank"
+         style="display:flex;align-items:center;justify-content:center;gap:.75rem;padding:.95rem 1.5rem;background:linear-gradient(135deg,#25D366,#128C7E);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.18em;color:#fff;text-decoration:none;transition:opacity .3s;border:none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WHATSAPP REX
+      </a>
+      <!-- Email -->
+      <a href="mailto:?subject=Commission%20an%20Illustration&body=Hi%20Rex%2C%20I%20would%20like%20to%20Commission%20an%20illustration."
+         style="display:flex;align-items:center;justify-content:center;gap:.75rem;padding:.95rem 1.5rem;background:transparent;border:1px solid rgba(212,160,64,.45);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.18em;color:var(--gold-lt);text-decoration:none;transition:all .3s;">
+        ✉ EMAIL REX
+      </a>
+    </div>
+  </div>
 </div>
 
 <!-- VIDEO MODAL -->
@@ -1496,6 +1514,10 @@ function initReveal() {
   observers[currentPage] = obs;
 }
 
+function openCommission()  { document.getElementById('commission-modal').style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+function closeCommission() { document.getElementById('commission-modal').style.display = 'none'; document.body.style.overflow = ''; }
+document.getElementById('commission-modal').addEventListener('click', function(e) { if (e.target === this) closeCommission(); });
+
 function openVideo()  { document.getElementById('video-modal').style.display = 'flex'; document.body.style.overflow = 'hidden'; }
 function closeVideo() { document.getElementById('video-modal').style.display = 'none'; document.body.style.overflow = ''; }
 document.getElementById('video-modal').addEventListener('click', function(e) { if (e.target === this) closeVideo(); });
@@ -1544,13 +1566,6 @@ const performances = [
     thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-2-p.jpg',
   },
   {
-    title: 'Zen Garden Performance - MJ Series',
-    meta:  'Accra · 2024',
-    mode:  'tablet',
-    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-triller-L.mp4',
-    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-triller-L.jpg',
-  },
-  {
     title: 'Master of the Tambourine',
     meta:  'Accra · 2025',
     mode:  'tablet',
@@ -1558,11 +1573,25 @@ const performances = [
     thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/rem-tamborine-L.jpg',
   },
   {
-    title: 'Zen Garden With a Fan',
+    title: 'Rex with a Fan',
     meta:  'Accra · 2025',
     mode:  'phone',
     video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-lady-p.mp4',
     thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-lady-p.jpg',
+  },
+  {
+    title: 'Thriller Series',
+    meta:  'Accra · 2025',
+    mode:  'tablet',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-triller-L.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-triller-L.jpg',
+  },
+  {
+    title: 'Somewhere In Accra',
+    meta:  'Accra · 2025',
+    mode:  'phone',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-2-p.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-2-p.jpg',
   },
   // ── TEMPLATE — copy + paste for new performances ──────────────────────
   // {
