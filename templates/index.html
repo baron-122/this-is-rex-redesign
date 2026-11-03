@@ -850,6 +850,41 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
   .illus-img-wrap { min-height: 200px; }
   .track-item { padding: 1rem; gap: 1rem; }
 }
+
+/* Logo image (replaces the REX text logo) */
+.nav-logo {
+  display: flex; align-items: center; flex-shrink: 0;
+  background: none;
+  -webkit-background-clip: border-box; background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--gold-lt);
+}
+.nav-logo::after { display: none; }
+.nav-logo img { height: 46px; width: auto; max-width: none; display: block; }
+.footer-brand .nav-logo img { height: 68px; }
+@media (max-width: 600px) {
+  .nav-logo img { height: 38px; }
+}
+
+/* Brand brochure section */
+.brochure-section { padding: 7rem 5vw; background: linear-gradient(180deg, #280a48 0%, var(--midnight) 100%); position: relative; overflow: hidden; }
+.brochure-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,360px) 1fr; gap: 4rem; align-items: center; }
+.brochure-cover { position: relative; display: block; border: 2px solid var(--gold); padding: 10px; background: rgba(0,0,0,.35); box-shadow: 0 24px 60px rgba(0,0,0,.55); transition: transform .4s ease, box-shadow .4s ease; }
+.brochure-cover:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 32px 70px rgba(0,0,0,.65); }
+.brochure-cover img { display: block; width: 100%; height: auto; }
+.brochure-text .section-title { margin: .6rem 0 1rem; }
+.brochure-text p.brochure-desc { opacity: .85; line-height: 1.8; max-width: 460px; }
+.brochure-meta { margin-top: 1rem; font-family: 'Cinzel', serif; font-size: .6rem; letter-spacing: .3em; color: var(--gold-lt); text-transform: uppercase; }
+.brochure-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.btn-outline { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 2rem; border: 1px solid var(--gold); color: var(--gold-lt); text-decoration: none; font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; transition: all .3s; }
+.btn-outline:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+@media (max-width: 760px) {
+  .brochure-section { padding: 4.5rem 6vw; }
+  .brochure-inner { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+  .brochure-cover { max-width: 300px; margin: 0 auto; }
+  .brochure-text p.brochure-desc { margin: 0 auto; }
+  .brochure-actions { justify-content: center; }
+}
 </style>
 </head>
 <body data-page="home">
@@ -859,7 +894,8 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo" onclick="navigate('home')">REX</div>
+  <!-- <div class="nav-logo" onclick="navigate('home')">REX</div> -->
+  <div class="nav-logo" onclick="navigate('home')"><img src="/static/images/rex-main-logo.webp" alt="REX logo"></div>
   <div class="nav-links">
     <a href="#" onclick="navigate('home');return false" class="active-nav" data-page="home">Home</a>
     <a href="#" onclick="navigate('music');return false" data-page="music">The Music</a>
@@ -1021,6 +1057,25 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
     </div>
   </section>
 
+  <!-- BRAND BROCHURE -->
+  <section class="brochure-section adinkra-overlay" id="brochure">
+    <div class="brochure-inner" style="position:relative;z-index:1">
+      <a class="brochure-cover reveal-left" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793743560/REX_BOATENG2_-_brand_broch.pdf" target="_blank" rel="noopener" aria-label="Open the Rex brand brochure (PDF)">
+        <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_900/v1793743560/REX_BOATENG2_-_brand_broch.jpg" alt="Rex Means King - Official Brand Brochure cover" loading="lazy">
+      </a>
+      <div class="brochure-text reveal-right">
+        <p class="section-label">Official Brand Brochure</p>
+        <h2 class="section-title">Rex Means King</h2>
+        <p class="brochure-desc">The story, the sound and the symbols behind the brand. Explore the full Rex brand brochure - read it online or keep a copy.</p>
+        <p class="brochure-meta">PDF &middot; 8.5 MB</p>
+        <div class="brochure-actions">
+          <a class="btn-primary" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793743560/REX_BOATENG2_-_brand_broch.pdf" target="_blank" rel="noopener">View Brochure</a>
+          <a class="btn-outline" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:REX_Brand_Brochure/v1793743560/REX_BOATENG2_-_brand_broch.pdf" download>Download PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- QUOTE DIVIDER -->
   <div class="quote-divider reveal">
     <p class="quote-text">Music is the thread, Kente the fabric, illustration the pattern — together they weave the tapestry of my purpose.</p>
@@ -1049,7 +1104,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
     <div class="kente-stripe" style="margin-bottom:3rem"></div>
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="nav-logo" style="-webkit-text-fill-color:transparent">REX</div>
+        <div class="nav-logo"><img src="/static/images/rex-main-logo.webp" alt="REX logo"></div>
         <p class="footer-tagline">Music · Kente · Illustration<br>Ghana to the World.</p>
       </div>
       <div class="footer-col">
@@ -1064,6 +1119,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
         <a href="#">Instagram</a>
         <a href="#">Spotify</a>
         <a href="#">SoundCloud</a>
+        <a href="#" onclick="navigate('home');setTimeout(function(){document.getElementById('brochure').scrollIntoView({behavior:'smooth'})},150);return false">Brand Brochure</a>
         <a href="#">Contact Rex</a>
       </div>
     </div>
@@ -1127,7 +1183,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       </div>
     </div>
   </section>
-  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem">REX</div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
 </div>
 
 <!-- ======================== PAGE: KENTE ======================== -->
@@ -1273,7 +1329,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       <div class="kshop-btn">📞 Book a Consultation with Rex</div>
     </div>
   </section>
-  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem">REX</div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
 </div>
 
 <!-- ======================== PAGE: BOOKS (ILLUSTRATIONS) ======================== -->
@@ -1413,7 +1469,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       <div style="text-align:center;margin-top:3rem"><button class="btn-primary" onclick="openCommission()">Commission an Illustration →</button></div>
     </div>
   </section>
-  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem">REX</div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
 </div>
 
 

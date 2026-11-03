@@ -3,3 +3,4 @@ uvicorn[standard]
 cloudinary
 python-multipart
 python-dotenv
+jinja2
