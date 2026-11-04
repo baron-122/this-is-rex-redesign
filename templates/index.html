@@ -975,6 +975,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
   .yes-grid { grid-template-columns: 1fr; gap: 3rem; }
   .yes-card { max-width: 320px; margin: 0 auto; }
 }
+#books .yes-section { background: #140025; padding: 6rem 5vw; }
 </style>
 </head>
 <body data-page="home">
@@ -1183,37 +1184,6 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
     </div>
   </section>
 
-  <!-- YES SERIES -->
-  <section class="yes-section adinkra-overlay" id="yes-series">
-    <div class="yes-head">
-      <p class="section-label reveal">The Stories</p>
-      <h2 class="section-title reveal delay-1">The YES Series</h2>
-      <p class="section-sub reveal delay-2" style="margin:auto;text-align:center">Two parts, one story. Tap a cover to read it, or download your copy.</p>
-    </div>
-    <div class="yes-grid">
-      <div class="yes-card reveal delay-1">
-        <a class="yes-cover" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener" aria-label="Open YES Series Part One (PDF)">
-          <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_700/v1793801786/YES_STORIES_COVER_pt_1.jpg" alt="YES Series Part One cover" loading="lazy">
-        </a>
-        <p class="yes-part">Part One</p>
-        <div class="yes-actions">
-          <a class="btn-primary" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener">Read</a>
-          <a class="btn-outline" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:YES_Series_Part_One/v1793801786/YES_STORIES_COVER_pt_1.pdf" download>Download</a>
-        </div>
-      </div>
-      <div class="yes-card reveal delay-2">
-        <a class="yes-cover" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener" aria-label="Open YES Series Part Two (PDF)">
-          <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_700/v1793801793/YES_STORIES_COVER_pt2.jpg" alt="YES Series Part Two cover" loading="lazy">
-        </a>
-        <p class="yes-part">Part Two</p>
-        <div class="yes-actions">
-          <a class="btn-primary" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener">Read</a>
-          <a class="btn-outline" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:YES_Series_Part_Two/v1793801793/YES_STORIES_COVER_pt2.pdf" download>Download</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- QUOTE DIVIDER -->
   <div class="quote-divider reveal">
     <p class="quote-text">Music is the thread, Kente the fabric, illustration the pattern — together they weave the tapestry of my purpose.</p>
@@ -1258,7 +1228,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
         <a href="#">Spotify</a>
         <a href="#">SoundCloud</a>
         <a href="#" onclick="navigate('home');setTimeout(function(){document.getElementById('brochure').scrollIntoView({behavior:'smooth'})},150);return false">Brand Brochure</a>
-        <a href="#" onclick="navigate('home');setTimeout(function(){document.getElementById('yes-series').scrollIntoView({behavior:'smooth'})},150);return false">The YES Series</a>
+        <a href="#" onclick="navigate('books');setTimeout(function(){document.getElementById('yes-series').scrollIntoView({behavior:'smooth'})},150);return false">The YES Series</a>
         <a href="#">Contact Rex</a>
       </div>
     </div>
@@ -1602,6 +1572,37 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
           <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">The Tree Of Life</div><div class="illus-overlay-cat">Children's · Cultural</div></div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- YES SERIES -->
+  <section class="yes-section adinkra-overlay" id="yes-series">
+    <div class="yes-head">
+      <p class="section-label reveal">The Stories</p>
+      <h2 class="section-title reveal delay-1">The YES Series</h2>
+      <p class="section-sub reveal delay-2" style="margin:auto;text-align:center">Two parts, one story. Tap a cover to read it, or download your copy.</p>
+    </div>
+    <div class="yes-grid">
+      <div class="yes-card reveal delay-1">
+        <a class="yes-cover" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener" aria-label="Open YES Series Part One (PDF)">
+          <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_700/v1793801786/YES_STORIES_COVER_pt_1.jpg" alt="YES Series Part One cover" loading="lazy">
+        </a>
+        <p class="yes-part">Part One</p>
+        <div class="yes-actions">
+          <a class="btn-primary" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener">Read</a>
+          <a class="btn-outline" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:YES_Series_Part_One/v1793801786/YES_STORIES_COVER_pt_1.pdf" download>Download</a>
+        </div>
+      </div>
+      <div class="yes-card reveal delay-2">
+        <a class="yes-cover" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener" aria-label="Open YES Series Part Two (PDF)">
+          <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_700/v1793801793/YES_STORIES_COVER_pt2.jpg" alt="YES Series Part Two cover" loading="lazy">
+        </a>
+        <p class="yes-part">Part Two</p>
+        <div class="yes-actions">
+          <a class="btn-primary" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener">Read</a>
+          <a class="btn-outline" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:YES_Series_Part_Two/v1793801793/YES_STORIES_COVER_pt2.pdf" download>Download</a>
+        </div>
       </div>
     </div>
   </section>
