@@ -885,6 +885,96 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
   .brochure-text p.brochure-desc { margin: 0 auto; }
   .brochure-actions { justify-content: center; }
 }
+
+/* What's New + Discography */
+.whatsnew-section { padding: 6rem 5vw; background: linear-gradient(180deg, var(--midnight) 0%, #280a48 100%); position: relative; overflow: hidden; }
+.wn-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,380px) 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+.wn-cover { position: relative; border: 2px solid var(--gold); padding: 10px; background: rgba(0,0,0,.35); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+.wn-cover .cover-art, .song-cover { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: linear-gradient(135deg, var(--royal), var(--crimson)); }
+.wn-badge { position: absolute; top: -14px; left: -14px; background: linear-gradient(135deg, var(--crimson), var(--scarlet)); color: var(--ivory); font-family: 'Cinzel', serif; font-size: .6rem; letter-spacing: .3em; padding: .5rem 1rem; text-transform: uppercase; }
+.wn-text .section-title { margin: .6rem 0 .4rem; }
+.wn-sub { font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .3em; color: var(--gold-lt); text-transform: uppercase; }
+.wn-desc { margin-top: 1.2rem; opacity: .85; line-height: 1.8; max-width: 460px; }
+.stream-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+.stream-btn { display: inline-flex; align-items: center; padding: .7rem 1.3rem; border: 1px solid var(--gold); color: var(--gold-lt); text-decoration: none; font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; transition: all .3s; }
+.stream-btn:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+.stream-btn.primary { background: linear-gradient(135deg, var(--crimson), var(--scarlet)); border-color: transparent; color: var(--ivory); }
+.discography { padding: 6rem 5vw; background: linear-gradient(180deg, #280a48 0%, var(--midnight) 100%); position: relative; overflow: hidden; }
+.disc-head { text-align: center; margin-bottom: 3rem; position: relative; z-index: 1; }
+.song-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2rem; position: relative; z-index: 1; }
+.song-card { border: 1px solid var(--border); background: rgba(0,0,0,.25); padding: 10px; transition: transform .3s, box-shadow .3s; }
+.song-card:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(0,0,0,.5); }
+.song-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; margin: .9rem .3rem .2rem; }
+.song-year { font-family: 'Cinzel', serif; font-size: .55rem; letter-spacing: .25em; color: var(--gold-lt); margin: 0 .3rem .8rem; text-transform: uppercase; }
+.song-card .stream-row { margin: 0 .3rem .5rem; gap: .5rem; }
+.song-card .stream-btn { padding: .45rem .8rem; font-size: .55rem; letter-spacing: .12em; }
+@media (max-width: 760px) {
+  .whatsnew-section, .discography { padding: 4.5rem 6vw; }
+  .wn-inner { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+  .wn-cover { max-width: 320px; margin: 0 auto; }
+  .wn-desc { margin-left: auto; margin-right: auto; }
+  .stream-row { justify-content: center; }
+}
+
+/* Streaming icon buttons */
+.stream-btn { width: 46px; height: 46px; padding: 0; justify-content: center; border-radius: 50%; }
+.stream-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.stream-btn svg .solid { fill: currentColor; stroke: none; }
+.stream-btn.primary { background: linear-gradient(135deg, var(--crimson), var(--scarlet)); color: var(--ivory); }
+.song-card .stream-btn { width: 38px; height: 38px; padding: 0; }
+.song-card .stream-btn svg { width: 20px; height: 20px; }
+.stream-btn[data-p="Spotify"]:hover       { background: #1DB954; border-color: #1DB954; color: #fff; }
+.stream-btn[data-p="Apple Music"]:hover   { background: #FA243C; border-color: #FA243C; color: #fff; }
+.stream-btn[data-p="YouTube Music"]:hover { background: #FF0000; border-color: #FF0000; color: #fff; }
+.stream-btn[data-p="Audiomack"]:hover     { background: #FFA200; border-color: #FFA200; color: #1C0028; }
+
+/* Hero logo (replaces the big REX text) */
+.hero-name.hero-logo { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; font-size: 0; line-height: 0; letter-spacing: 0; }
+.hero-name.hero-logo img { width: clamp(220px, 38vw, 460px); height: auto; margin: 0 auto; filter: drop-shadow(0 0 30px rgba(212,160,64,.35)); }
+
+/* Hero fit - logo sized by screen HEIGHT so the content always fits one screen */
+.hero { padding: 88px 0 96px; }                 /* clears the fixed nav and the scroll cue */
+.hero-content { max-width: 100%; }
+.hero-overline { margin-bottom: .8rem; }
+.hero-name.hero-logo img {
+  width: auto;
+  height: clamp(130px, 30vh, 320px);            /* <- logo height: raise/lower the 30vh to taste */
+  max-width: min(82vw, 640px);
+  object-fit: contain;
+  margin: 0 auto;
+}
+.hero-tagline { margin-top: .8rem; }
+.hero-trinity { margin-top: 1.8rem; gap: 1rem 1.4rem; }
+@media (max-width: 600px) {
+  .hero { padding: 84px 0 70px; }
+  .hero-content { padding: 0 1.2rem; }
+  .hero-overline { font-size: .58rem; letter-spacing: .25em; }
+  .hero-name.hero-logo img { height: clamp(110px, 22vh, 200px); max-width: 78vw; }
+  .kente-hero-frame::before, .kente-hero-frame::after { height: 14px; }
+  .hero-trinity { gap: .6rem; margin-top: 1.4rem; }
+  .trinity-badge { padding: .5rem 1.2rem; font-size: .58rem; }
+  .hero-scroll { display: none; }               /* the scroll cue would overlap on phones */
+}
+@media (max-height: 700px) {
+  .hero-scroll { display: none; }
+  .hero-name.hero-logo img { height: clamp(100px, 24vh, 200px); }
+}
+
+/* YES Series section */
+.yes-section { padding: 7rem 5vw; background: linear-gradient(180deg, var(--midnight) 0%, #32104e 100%); position: relative; overflow: hidden; }
+.yes-head { text-align: center; margin-bottom: 4rem; position: relative; z-index: 1; }
+.yes-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; position: relative; z-index: 1; }
+.yes-card { text-align: center; }
+.yes-cover { display: block; position: relative; border: 2px solid var(--gold); padding: 10px; background: rgba(0,0,0,.35); box-shadow: 0 24px 60px rgba(0,0,0,.55); transition: transform .4s ease, box-shadow .4s ease; }
+.yes-cover:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 32px 70px rgba(0,0,0,.65); }
+.yes-cover img { display: block; width: 100%; height: auto; background: linear-gradient(135deg, var(--royal), var(--crimson)); min-height: 220px; }
+.yes-part { margin-top: 1.4rem; font-family: 'Cinzel', serif; font-size: .75rem; letter-spacing: .3em; color: var(--gold-lt); text-transform: uppercase; }
+.yes-actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 1.2rem; }
+@media (max-width: 700px) {
+  .yes-section { padding: 4.5rem 6vw; }
+  .yes-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .yes-card { max-width: 320px; margin: 0 auto; }
+}
 </style>
 </head>
 <body data-page="home">
@@ -895,7 +985,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
 <!-- NAV -->
 <nav>
   <!-- <div class="nav-logo" onclick="navigate('home')">REX</div> -->
-  <div class="nav-logo" onclick="navigate('home')"><img src="/static/images/rex-main-logo.webp" alt="REX logo"></div>
+  <div class="nav-logo" onclick="navigate('home')"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div>
   <div class="nav-links">
     <a href="#" onclick="navigate('home');return false" class="active-nav" data-page="home">Home</a>
     <a href="#" onclick="navigate('music');return false" data-page="music">The Music</a>
@@ -925,7 +1015,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
     <div class="hero-content">
       <p class="hero-overline">Visionary · Creator · Cultural Ambassador</p>
       <div class="kente-hero-frame">
-        <h1 class="hero-name">REX</h1>
+        <h1 class="hero-name hero-logo"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX"></h1>
       </div>
       <div class="hero-kente-accent"></div>
       <p class="hero-tagline">Where Rhythm Meets Royalty &amp; Art Meets Heritage</p>
@@ -944,6 +1034,23 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
   <div class="kente-stripe"></div>
 
   <!-- TRINITY SECTION -->
+  <!-- WHAT'S NEW -->
+  <section class="whatsnew-section adinkra-overlay" id="whats-new">
+    <div class="wn-inner">
+      <div class="wn-cover reveal-left">
+        <span class="wn-badge">New Release</span>
+        <img class="cover-art" id="wn-cover" alt="Odo Mu Anigye cover art">
+      </div>
+      <div class="wn-text reveal-right">
+        <p class="section-label">What's New</p>
+        <h2 class="section-title" id="wn-title"></h2>
+        <p class="wn-sub">Rex &middot; New Single</p>
+        <p class="wn-desc" id="wn-desc"></p>
+        <div class="stream-row" id="wn-links"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="trinity-section adinkra-overlay" id="trinity">
     <div style="text-align:center;margin-bottom:1rem;position:relative;z-index:1">
       <p class="section-label reveal">Three Worlds. One Vision.</p>
@@ -1076,6 +1183,37 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
     </div>
   </section>
 
+  <!-- YES SERIES -->
+  <section class="yes-section adinkra-overlay" id="yes-series">
+    <div class="yes-head">
+      <p class="section-label reveal">The Stories</p>
+      <h2 class="section-title reveal delay-1">The YES Series</h2>
+      <p class="section-sub reveal delay-2" style="margin:auto;text-align:center">Two parts, one story. Tap a cover to read it, or download your copy.</p>
+    </div>
+    <div class="yes-grid">
+      <div class="yes-card reveal delay-1">
+        <a class="yes-cover" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener" aria-label="Open YES Series Part One (PDF)">
+          <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_700/v1793801786/YES_STORIES_COVER_pt_1.jpg" alt="YES Series Part One cover" loading="lazy">
+        </a>
+        <p class="yes-part">Part One</p>
+        <div class="yes-actions">
+          <a class="btn-primary" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener">Read</a>
+          <a class="btn-outline" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:YES_Series_Part_One/v1793801786/YES_STORIES_COVER_pt_1.pdf" download>Download</a>
+        </div>
+      </div>
+      <div class="yes-card reveal delay-2">
+        <a class="yes-cover" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener" aria-label="Open YES Series Part Two (PDF)">
+          <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_700/v1793801793/YES_STORIES_COVER_pt2.jpg" alt="YES Series Part Two cover" loading="lazy">
+        </a>
+        <p class="yes-part">Part Two</p>
+        <div class="yes-actions">
+          <a class="btn-primary" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener">Read</a>
+          <a class="btn-outline" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:YES_Series_Part_Two/v1793801793/YES_STORIES_COVER_pt2.pdf" download>Download</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- QUOTE DIVIDER -->
   <div class="quote-divider reveal">
     <p class="quote-text">Music is the thread, Kente the fabric, illustration the pattern — together they weave the tapestry of my purpose.</p>
@@ -1104,7 +1242,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
     <div class="kente-stripe" style="margin-bottom:3rem"></div>
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="nav-logo"><img src="/static/images/rex-main-logo.webp" alt="REX logo"></div>
+        <div class="nav-logo"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div>
         <p class="footer-tagline">Music · Kente · Illustration<br>Ghana to the World.</p>
       </div>
       <div class="footer-col">
@@ -1120,6 +1258,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
         <a href="#">Spotify</a>
         <a href="#">SoundCloud</a>
         <a href="#" onclick="navigate('home');setTimeout(function(){document.getElementById('brochure').scrollIntoView({behavior:'smooth'})},150);return false">Brand Brochure</a>
+        <a href="#" onclick="navigate('home');setTimeout(function(){document.getElementById('yes-series').scrollIntoView({behavior:'smooth'})},150);return false">The YES Series</a>
         <a href="#">Contact Rex</a>
       </div>
     </div>
@@ -1169,6 +1308,17 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       </div>
     </div>
   </section>
+  <!-- DISCOGRAPHY -->
+  <section class="discography adinkra-overlay" id="discography">
+    <div class="disc-head">
+      <p class="section-label reveal">Listen</p>
+      <h2 class="section-title reveal delay-1">The Music</h2>
+      <p class="section-sub reveal delay-2" style="margin:auto;text-align:center">Every release, on every platform. Tap a platform to listen.</p>
+      <div class="stream-row reveal delay-2" id="artist-links" style="justify-content:center"></div>
+    </div>
+    <div class="song-grid" id="song-grid"></div>
+  </section>
+
   <section class="music-collab adinkra-overlay">
     <div style="position:relative;z-index:1">
       <p class="section-label reveal">Behind The Sound</p>
@@ -1183,7 +1333,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       </div>
     </div>
   </section>
-  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
 </div>
 
 <!-- ======================== PAGE: KENTE ======================== -->
@@ -1329,7 +1479,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       <div class="kshop-btn">📞 Book a Consultation with Rex</div>
     </div>
   </section>
-  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
 </div>
 
 <!-- ======================== PAGE: BOOKS (ILLUSTRATIONS) ======================== -->
@@ -1469,7 +1619,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       <div style="text-align:center;margin-top:3rem"><button class="btn-primary" onclick="openCommission()">Commission an Illustration →</button></div>
     </div>
   </section>
-  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
 </div>
 
 
@@ -1832,6 +1982,88 @@ window.addEventListener('load', () => {
   initReveal();
   renderPerf(); // initialise carousel (runs even if music page is hidden — safe)
 });
+</script>
+
+<script>
+/* ======= RELEASES & STREAMING LINKS - edit here only =======
+   Leave a link as '' and its button is hidden automatically.
+   Add every song to `songs` (newest first). The first one is shown in What's New. */
+const ARTIST_LINKS = {
+  'Spotify':       '',   // Rex Music artist page on Spotify
+  'Apple Music':   '',   // Rex Music artist page on Apple Music
+  'YouTube Music': '',   // Rex Music artist page on YouTube Music
+  'Audiomack':     ''
+};
+const songs = [
+  {
+    title: 'Odo Mu Anigye',
+    year: '2026',
+    cover: '/static/images/odo-mu-anigye.webp',
+    blurb: "Rex's brand new single is out now. Stream it on your favourite platform.",
+    links: {
+      'Spotify':       'https://open.spotify.com/track/23qTOQrUAAWSS07k7rlytS',
+      'Apple Music':   'https://music.apple.com/us/song/odo-mu-anigye/6823618031',
+      'YouTube Music': 'https://music.youtube.com/playlist?list=OLAK5uy_nJ1eeWAObq3NzUAYROiXTkgOiMy3ds-rQ&si=ojXpjhWHr9xr9mD-',
+      'Audiomack':     ''
+    }
+  },
+   {
+    title: 'Bad Boy',
+    year: '2026',
+    cover: '/static/images/bad-boy.webp',
+    blurb: "Rex's brand new single is out now. Stream it on your favourite platform.",
+    links: {
+      'Spotify':       'https://open.spotify.com/track/5agIYPs5kJPYckTgPh8obc?si=5b91c28592e74768',
+      'Apple Music':   'https://music.apple.com/us/song/bad-boi/1739375388',
+      'YouTube Music': '',
+      'Audiomack':     'https://audiomack.com/rexxx-music-1/song/bad-boi'
+    }
+  }
+];
+const ICONS = {
+  'Spotify': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.6 9.3c3.6-1 7.5-.7 10.8 1.1M7.4 12.7c3-.8 6-.5 8.7 1M8.2 15.8c2.3-.6 4.7-.4 6.7.8"/></svg>',
+  'Apple Music': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/></svg>',
+  'YouTube Music': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.8"/><path class="solid" d="M10.6 9.8v4.4l3.7-2.2z"/></svg>',
+  'Audiomack': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>'
+};
+function renderLinks(el, links, primaryFirst) {
+  if (!el) return;
+  let i = 0;
+  Object.keys(links).forEach(function (name) {
+    if (!links[name]) return;
+    const a = document.createElement('a');
+    a.className = 'stream-btn' + (primaryFirst && i === 0 ? ' primary' : '');
+    a.href = links[name]; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('data-p', name);
+    a.setAttribute('aria-label', 'Listen on ' + name);
+    a.title = name;
+    a.innerHTML = ICONS[name] || name;
+    el.appendChild(a); i++;
+  });
+}
+(function initReleases() {
+  const s = songs[0];
+  if (s) {
+    const c = document.getElementById('wn-cover'); if (c) c.src = s.cover;
+    const t = document.getElementById('wn-title'); if (t) t.textContent = s.title;
+    const d = document.getElementById('wn-desc'); if (d) d.textContent = s.blurb;
+    renderLinks(document.getElementById('wn-links'), s.links, true);
+  }
+  renderLinks(document.getElementById('artist-links'), ARTIST_LINKS, false);
+  const grid = document.getElementById('song-grid');
+  if (grid) songs.forEach(function (song) {
+    const card = document.createElement('div');
+    card.className = 'song-card reveal';
+    const img = document.createElement('img');
+    img.className = 'song-cover'; img.src = song.cover; img.alt = song.title + ' cover art'; img.loading = 'lazy';
+    const h = document.createElement('div'); h.className = 'song-title'; h.textContent = song.title;
+    const y = document.createElement('div'); y.className = 'song-year'; y.textContent = song.year;
+    const row = document.createElement('div'); row.className = 'stream-row';
+    renderLinks(row, song.links, false);
+    card.append(img, h, y, row); grid.appendChild(card);
+    card.classList.add('visible');
+  });
+})();
 </script>
 </body>
 </html>
