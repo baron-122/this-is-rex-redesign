@@ -12,10 +12,7 @@ SITE = "https://thisisrex.org"
 OG_IMAGE = SITE + "/static/images/rex-main-logo-nbg.webp"
 TEMPLATE = Path("templates/index.html")
 
-# Real profiles only. Add the Spotify / Apple Music / YouTube artist URLs here when you have them.
-# SAME_AS = [
-#     "https://www.instagram.com/_rexmeansking/",
-# ]
+# Real profiles only.
 SAME_AS = [
     "https://www.instagram.com/_rexmeansking/",
     "https://open.spotify.com/artist/3UqdRlGOC1RShlcC3uhJHv",
@@ -27,17 +24,17 @@ PAGES = {
     "/": dict(
         page="home", name="Home",
         title="Rex | Ghanaian Music, Kente & Illustration",
-        description="Rex is a Ghanaian music artist, Kente creator and illustrator. Watch live performances, explore authentic Ghana Kente and get in touch.",
+        description="Rex (Rexxx Music) is a Ghanaian lead singer, kente designer and illustrator. Hear his music, order custom kente made to order, and explore his art.",
     ),
     "/music": dict(
         page="music", name="The Music",
         title="Rex Live Performances & Music | Ghana Afrobeat",
-        description="Watch Rex perform live with Afrobeat energy and Ghanaian soul. Listen to new releases like Odo Mu Anigye and get in touch to book Rex.",
+        description="Rex (Rexxx Music) is the lead singer of a live band performing on cruise ships. Watch live performance videos and stream his music, including Odo Mu Anigye, on Spotify, Apple Music and YouTube.",
     ),
     "/african-king": dict(
         page="kente", name="The African King",
         title="Authentic Kente from Ghana | Custom Kente by Rex",
-        description="Discover authentic Ghanaian Kente cloth and custom Kente designs by Rex. Custom commissions, corporate and event gifting, worldwide shipping.",
+        description="Authentic Ghanaian kente, made to order. Commission custom kente designs and materials from Rex, and order directly on WhatsApp.",
     ),
     "/creator": dict(
         page="books", name="The Creator",
@@ -58,8 +55,10 @@ def _jsonld(path):
         {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Rex"},
         {
             "@type": "Person", "@id": SITE + "/#rex", "name": "Rex", "url": SITE + "/",
+            "alternateName": ["Rexxx Music", "Rexxx"],
+            "jobTitle": "Lead singer",
             "image": OG_IMAGE, "sameAs": SAME_AS,
-            "description": "Ghanaian music artist, Kente creator and illustrator.",
+            "description": "Ghanaian lead singer (Rexxx Music), kente designer and illustrator.",
         },
     ]
     if path == "/music":
