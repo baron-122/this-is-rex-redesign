@@ -976,6 +976,24 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
   .yes-card { max-width: 320px; margin: 0 auto; }
 }
 #books .yes-section { background: #140025; padding: 6rem 5vw; }
+
+/* Contact popup - kente frame */
+#contact-modal { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,.88); align-items: center; justify-content: center; padding: 1rem; }
+.kente-frame { position: relative; width: 100%; max-width: 420px; padding: 14px; background-image: var(--kente-img); background-size: auto 14px; background-repeat: repeat; box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+.kente-frame-inner { position: relative; background: linear-gradient(145deg, #1c0028, #280840); padding: 2.4rem 1.8rem 2rem; text-align: center; border: 1px solid rgba(212,160,64,.5); }
+.cm-close { position: absolute; top: .7rem; right: .9rem; background: none; border: none; color: rgba(212,160,64,.8); font-size: 1.3rem; cursor: pointer; line-height: 1; }
+.cm-close:hover { color: var(--gold-lt); }
+.cm-label { font-family: 'Cinzel', serif; font-size: .6rem; letter-spacing: .35em; color: var(--gold-lt); margin-bottom: .8rem; opacity: .9; }
+.cm-title { font-family: 'Cinzel', serif; font-size: 1.3rem; color: var(--ivory); margin-bottom: .6rem; letter-spacing: .04em; }
+.cm-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--parchment); opacity: .85; margin-bottom: 1.8rem; line-height: 1.65; }
+.cm-actions { display: flex; flex-direction: column; gap: .85rem; }
+.cm-btn { display: flex; align-items: center; justify-content: center; gap: .75rem; padding: .95rem 1.5rem; font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .18em; text-decoration: none; transition: all .3s; }
+.cm-wa { background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; }
+.cm-wa:hover { filter: brightness(1.1); transform: translateY(-2px); }
+.cm-mail { border: 1px solid rgba(212,160,64,.5); color: var(--gold-lt); }
+.cm-mail:hover { background: rgba(212,160,64,.15); transform: translateY(-2px); }
+.kente-contact-cta { text-align: center; margin-top: 1.6rem; }
+@media (max-width: 480px) { .kente-frame-inner { padding: 2.2rem 1.2rem 1.6rem; } }
 </style>
 </head>
 <body data-page="home">
@@ -1229,7 +1247,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
         <a href="#">SoundCloud</a>
         <a href="#" onclick="navigate('home');setTimeout(function(){document.getElementById('brochure').scrollIntoView({behavior:'smooth'})},150);return false">Brand Brochure</a>
         <a href="#" onclick="navigate('books');setTimeout(function(){document.getElementById('yes-series').scrollIntoView({behavior:'smooth'})},150);return false">The YES Series</a>
-        <a href="#">Contact Rex</a>
+        <a href="#" onclick="openContact('general');return false">Contact Rex</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1272,10 +1290,6 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       </div>
 
       <div class="perf-indicators" id="perf-dots"></div>
-
-      <div style="text-align:center;margin-top:2.5rem">
-        <button class="btn-primary">Stream on Spotify &amp; Apple Music →</button>
-      </div>
     </div>
   </section>
   <!-- DISCOGRAPHY -->
@@ -1446,7 +1460,8 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
       <div class="kshop-btn">✂️ Custom Commissions</div>
       <div class="kshop-btn">🎁 Corporate &amp; Event Gifting</div>
       <div class="kshop-btn">📦 Worldwide Shipping Available</div>
-      <div class="kshop-btn">📞 Book a Consultation with Rex</div>
+      <div class="kshop-btn" onclick="openContact('kente')">📞 Book a Consultation with Rex</div>
+      <div class="kente-contact-cta"><button class="btn-primary" onclick="openContact('kente')">Get in Touch →</button></div>
     </div>
   </section>
   <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
@@ -1644,6 +1659,25 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
          style="display:flex;align-items:center;justify-content:center;gap:.75rem;padding:.95rem 1.5rem;background:transparent;border:1px solid rgba(212,160,64,.45);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.18em;color:var(--gold-lt);text-decoration:none;transition:all .3s;">
         ✉ EMAIL REX
       </a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT POPUP (kente frame) -->
+<div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+  <div class="kente-frame">
+    <div class="kente-frame-inner">
+      <button class="cm-close" onclick="closeContact()" aria-label="Close">&#10005;</button>
+      <p class="cm-label">GET IN TOUCH</p>
+      <h3 class="cm-title" id="cm-title">Contact Rex</h3>
+      <p class="cm-text" id="cm-text">Choose how you'd like to reach Rex.</p>
+      <div class="cm-actions">
+        <a class="cm-btn cm-wa" id="cm-wa" href="#" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WHATSAPP REX
+        </a>
+        <a class="cm-btn cm-mail" id="cm-mail" href="#">&#9993; EMAIL REX</a>
+      </div>
     </div>
   </div>
 </div>
@@ -2065,6 +2099,37 @@ function renderLinks(el, links, primaryFirst) {
     card.classList.add('visible');
   });
 })();
+</script>
+
+<script>
+/* ======= CONTACT POPUP - edit numbers / messages here ======= */
+const REX_WHATSAPP = '233555296608';   // international format, no + or spaces
+const REX_EMAIL    = '';               // <- put Rex's email address here
+const CONTACT_TOPICS = {
+  general:    { title: 'Contact Rex', text: "Choose how you'd like to reach Rex.",
+                msg: 'Hi Rex, I would like to get in touch.', subject: 'Getting in touch' },
+  kente:      { title: 'Kente Material & Design', text: 'Tell Rex what you have in mind - fabric, a custom design, or a gift.',
+                msg: 'Hi Rex I would love to reach out and get a Kente Material or Design', subject: 'Kente Material or Design' },
+  commission: { title: 'Commission an Illustration', text: "Choose how you'd like to reach Rex and begin your creative journey.",
+                msg: 'Hi Rex, I would like to Commission an illustration.', subject: 'Commission an Illustration' }
+};
+function openContact(topic) {
+  const t = CONTACT_TOPICS[topic] || CONTACT_TOPICS.general;
+  document.getElementById('cm-title').textContent = t.title;
+  document.getElementById('cm-text').textContent = t.text;
+  document.getElementById('cm-wa').href = 'https://wa.me/' + REX_WHATSAPP + '?text=' + encodeURIComponent(t.msg);
+  document.getElementById('cm-mail').href = 'mailto:' + REX_EMAIL + '?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(t.msg);
+  document.getElementById('contact-modal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closeContact() {
+  document.getElementById('contact-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.getElementById('contact-modal').addEventListener('click', function (e) { if (e.target === this) closeContact(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeContact(); });
+/* The old Commission button now uses the same kente popup */
+function openCommission() { openContact('commission'); }
 </script>
 </body>
 </html>

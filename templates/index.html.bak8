@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REX — Music · Kente · Art</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Cinzel:wght@400;600;700;900&family=Raleway:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ========== ROOT & RESET ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --crimson:   #A31010;
+  --scarlet:   #CC2530;
+  --flame:     #E8441A;
+  --gold:      #D4A040;
+  --gold-lt:   #F5CE60;
+  --ivory:     #FAF3E8;
+  --parchment: #EDE0C4;
+  --royal:     #3D0A6E;
+  --midnight:  #200840;
+  --ink:       #1C0028;
+  --smoke:     rgba(250,243,232,0.1);
+  --border:    rgba(212,160,64,0.45);
+  --kente-img: url('/static/images/border-kente-main.jpg');
+}
+body[data-page="home"]  { --kente-img: url('/static/images/border-kente-main.jpg'); }
+body[data-page="music"] { --kente-img: url('/static/images/border-kente-music.jpg'); }
+body[data-page="kente"] { --kente-img: url('/static/images/border-kente-african-king.jpg'); }
+body[data-page="books"] { --kente-img: url('/static/images/kente-art.jpg'); }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  background: var(--midnight);
+  color: var(--ivory);
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  body { cursor: auto !important; }
+  #cursor, #cursor-ring { display: none !important; }
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ========== CUSTOM CURSOR ========== */
+#cursor { position: fixed; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform .15s ease, width .2s, height .2s, background .2s; }
+#cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid var(--gold-lt); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: transform .35s ease; opacity: .6; }
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ========== ADINKRA OVERLAY ========== */
+.adinkra-overlay { position: relative; overflow: hidden; }
+
+/* ========== KENTE STRIPE SYSTEM ========== */
+.kente-stripe {
+  background-image: var(--kente-img);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  height: 30px;
+  width: 100%;
+}
+.kente-hero-frame { position: relative; display: inline-block; }
+.kente-hero-frame::before,
+.kente-hero-frame::after {
+  content: '';
+  display: block;
+  height: 20px;
+  background-image: var(--kente-img);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  margin: 0.4rem auto;
+  width: 80%;
+}
+
+/* ========== PAGES ========== */
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ========== NAV ========== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4vw; height: 72px;
+  background: rgba(28,0,40,0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+nav::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 10px;
+  background-image: var(--kente-img);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+}
+.nav-logo {
+  font-family: 'Cinzel', serif; font-weight: 900; font-size: 1.7rem; letter-spacing: .2em;
+  background: linear-gradient(135deg, var(--gold-lt), var(--gold), var(--scarlet));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  position: relative; cursor: pointer;
+}
+.nav-logo::after {
+  content: ''; display: block; height: 7px; margin-top: 2px;
+  background-image: var(--kente-img); background-repeat: repeat-x; background-size: auto 100%;
+  border-radius: 1px;
+}
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-links a {
+  font-family: 'Cinzel', serif; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--parchment); opacity: .85; transition: opacity .3s, color .3s; position: relative;
+}
+.nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 3px; background: var(--gold); transition: width .3s; }
+.nav-links a:hover { opacity: 1; color: var(--gold-lt); }
+.nav-links a:hover::after { width: 100%; }
+.nav-links a.active-nav { opacity: 1; color: var(--gold); }
+.nav-links a.active-nav::after {
+  width: 100%;
+  background-image: var(--kente-img);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  height: 4px;
+  bottom: -6px;
+}
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.nav-hamburger span { width: 26px; height: 1.5px; background: var(--gold); transition: all .3s; }
+
+/* ========== HERO ========== */
+#home { background: var(--ink); }
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 50%, rgba(163,16,16,.55) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 55% at 70% 40%, rgba(61,10,110,.65) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 80% at 80% 80%, rgba(204,37,48,.3) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(46,8,84,.4) 0%, transparent 100%);
+  background-color: var(--ink);
+}
+.hero-kente-band {
+  position: absolute; bottom: 80px; left: 0; right: 0; height: 20px; z-index: 2;
+  background-image: var(--kente-img); background-repeat: repeat-x; background-size: auto 100%;
+  opacity: .5;
+}
+.hero-particles { position: absolute; inset: 0; overflow: hidden; }
+.particle { position: absolute; border-radius: 50%; animation: floatUp linear infinite; opacity: 0; }
+@keyframes floatUp {
+  0%   { transform: translateY(110vh) scale(0); opacity: 0; }
+  10%  { opacity: .7; }
+  90%  { opacity: .4; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 0 2rem; }
+.hero-overline { font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .4em; color: var(--gold-lt); opacity: .95; margin-bottom: 1.5rem; animation: fadeSlideUp .8s .2s ease both; }
+.hero-name {
+  font-family: 'Cinzel', serif; font-weight: 900;
+  font-size: clamp(5rem, 15vw, 12rem); line-height: .9; letter-spacing: .08em;
+  background: linear-gradient(160deg, var(--ivory) 0%, var(--gold-lt) 25%, var(--gold) 50%, var(--scarlet) 80%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: fadeSlideUp .9s .4s ease both;
+  filter: drop-shadow(0 0 40px rgba(212,160,64,0.3));
+}
+.hero-kente-accent {
+  height: 4px; width: 60%; max-width: 400px; margin: 1rem auto 0;
+  background-image: var(--kente-img); background-repeat: repeat-x; background-size: auto 100%;
+  animation: fadeSlideUp 1s .55s ease both;
+}
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem); color: var(--parchment); opacity: .9;
+  margin-top: 1rem; letter-spacing: .06em; animation: fadeSlideUp .9s .6s ease both;
+}
+.hero-trinity { display: flex; gap: 2rem; justify-content: center; margin-top: 3rem; animation: fadeSlideUp 1s .9s ease both; flex-wrap: wrap; }
+.trinity-badge {
+  background: rgba(255,255,255,.07); border: 1px solid var(--border); padding: .6rem 1.6rem;
+  font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--gold-lt); clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  transition: background .3s, color .3s; cursor: pointer;
+}
+.trinity-badge:hover { background: rgba(212,160,64,.2); color: var(--ivory); }
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  animation: fadeSlideUp 1s 1.4s ease both; z-index: 3;
+}
+.hero-scroll span { font-size: .6rem; letter-spacing: .3em; color: var(--gold); opacity: .8; }
+.scroll-line { width: 1px; height: 50px; background: linear-gradient(180deg, var(--gold), transparent); animation: scrollPulse 1.8s ease-in-out infinite; }
+@keyframes scrollPulse { 0%,100% { transform: scaleY(1); opacity: .7; } 50% { transform: scaleY(1.3); opacity: 1; } }
+
+/* ========== SECTION HEADERS ========== */
+.section-label { font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .4em; color: var(--gold-lt); text-transform: uppercase; opacity: .95; }
+.section-title {
+  font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: .02em;
+  background: linear-gradient(135deg, var(--ivory) 20%, var(--gold-lt) 60%, var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.section-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--parchment); opacity: .85; max-width: 520px; line-height: 1.7; margin-top: .8rem; }
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(44px); transition: opacity .85s cubic-bezier(.22,.68,0,1.2), transform .85s cubic-bezier(.22,.68,0,1.2); will-change: opacity, transform; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-52px); transition: opacity .85s cubic-bezier(.22,.68,0,1.2), transform .85s cubic-bezier(.22,.68,0,1.2); }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(52px); transition: opacity .85s cubic-bezier(.22,.68,0,1.2), transform .85s cubic-bezier(.22,.68,0,1.2); }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.delay-1 { transition-delay: .15s; }
+.delay-2 { transition-delay: .3s; }
+.delay-3 { transition-delay: .45s; }
+.delay-4 { transition-delay: .6s; }
+
+/* ========== TRINITY SHOWCASE ========== */
+.trinity-section { padding: 7rem 5vw; background: linear-gradient(180deg, #280a48 0%, #32104e 100%); position: relative; }
+.trinity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 4rem; }
+.trinity-card {
+  position: relative; overflow: hidden; cursor: pointer;
+  min-height: 520px; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 2.5rem; transition: transform .4s ease;
+}
+.trinity-card::before { content: ''; position: absolute; inset: 0; z-index: 1; transition: opacity .5s ease; }
+.trinity-card:hover { transform: scale(1.02); z-index: 10; }
+.tc-music::before  { background: linear-gradient(160deg, rgba(163,16,16,.55) 0%, rgba(232,68,26,.2) 50%, rgba(28,0,40,.88) 100%); }
+.tc-kente::before  { background: linear-gradient(160deg, rgba(212,160,64,.35) 0%, rgba(163,16,16,.25) 50%, rgba(28,0,40,.9) 100%); }
+.tc-books::before  { background: linear-gradient(160deg, rgba(61,10,110,.65) 0%, rgba(163,16,16,.25) 50%, rgba(28,0,40,.88) 100%); }
+.tc-bg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; transition: transform .6s ease; }
+.trinity-card:hover .tc-bg { transform: scale(1.08); }
+.tc-music .tc-bg { background-color: #2e0015; background-image: radial-gradient(ellipse 80% 60% at 50% 30%, #7a1010 0%, transparent 70%); }
+.tc-visual { position: absolute; top: 0; left: 0; right: 0; height: 58%; z-index: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tc-visual svg { width: 100%; height: 100%; }
+.tc-visual::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 55%; pointer-events: none; }
+.tc-music .tc-visual::after { background: linear-gradient(0deg, #2e0015 0%, transparent 100%); }
+.tc-icon { position: absolute; top: 2rem; right: 2rem; z-index: 3; width: 52px; height: 52px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; background: rgba(0,0,0,.45); clip-path: polygon(0 15%, 15% 0, 85% 0, 100% 15%, 100% 85%, 85% 100%, 15% 100%, 0 85%); transition: background .3s; }
+.trinity-card:hover .tc-icon { background: rgba(212,160,64,.25); }
+.tc-content { position: relative; z-index: 2; }
+.tc-num { font-family: 'Cinzel', serif; font-size: .6rem; letter-spacing: .4em; color: var(--gold-lt); opacity: .8; margin-bottom: .5rem; }
+.tc-title { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.6rem; color: var(--ivory); margin-bottom: .6rem; }
+.tc-desc { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--parchment); opacity: .88; line-height: 1.6; margin-bottom: 1.2rem; }
+.tc-cta { display: inline-flex; align-items: center; gap: .5rem; font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .2em; color: var(--gold-lt); text-transform: uppercase; transition: gap .3s; }
+.trinity-card:hover .tc-cta { gap: .9rem; }
+.tc-kente-stripe { position: absolute; top: 0; left: 0; right: 0; height: 5px; z-index: 3; background-image: var(--kente-img); background-repeat: repeat-x; background-size: auto 100%; }
+
+/* ========== STAGE SECTION ========== */
+
+/* ── Home intro phone ─────────────────────────────────────────────────────── */
+.intro-phone-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+.intro-phone {
+  width: clamp(240px, 28vw, 320px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.intro-phone .phone-frame {
+  width: 100%;
+  border-radius: 44px;
+  padding: 12px 9px;
+  box-shadow:
+    0 0 0 1.5px rgba(212,160,64,.3),
+    inset 0 1px 0 rgba(255,255,255,.1),
+    0 40px 100px rgba(0,0,0,.75),
+    0 0 70px rgba(163,16,16,.2);
+}
+.intro-phone .phone-screen {
+  border-radius: 34px;
+  aspect-ratio: 9/16;
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+.intro-phone .phone-notch  { width: 80px; height: 24px; }
+.intro-phone .phone-home-bar { width: 42%; }
+.intro-phone .phone-screen video {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block; outline: none;
+}
+.intro-caption {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  letter-spacing: .3em;
+  color: var(--gold-lt);
+  text-transform: uppercase;
+  margin-top: 1.8rem;
+  text-align: center;
+  opacity: .9;
+}
+@media (max-width: 600px) {
+  .intro-phone { width: clamp(200px, 65vw, 260px); }
+}
+
+.stage-section { padding: 7rem 5vw; background: linear-gradient(180deg, #32104e 0%, #280a48 100%); position: relative; overflow: hidden; }
+.stage-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(163,16,16,.25) 0%, transparent 70%); pointer-events: none; }
+.stage-header { text-align: center; margin-bottom: 4rem; }
+.stage-frame { max-width: 900px; margin: 0 auto; position: relative; }
+.stage-frame::before, .stage-frame::after { content: ''; position: absolute; border: 2px solid var(--gold); width: 60px; height: 60px; transition: all .4s ease; }
+.stage-frame::before { top: -12px; left: -12px; border-right: none; border-bottom: none; }
+.stage-frame::after  { bottom: -12px; right: -12px; border-left: none; border-top: none; }
+.stage-frame:hover::before { width: 80px; height: 80px; }
+.stage-frame:hover::after  { width: 80px; height: 80px; }
+.video-placeholder { width: 100%; aspect-ratio: 16/9; background: linear-gradient(135deg, #2e0020 0%, #2e0055 50%, #1c0028 100%); border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; position: relative; overflow: hidden; cursor: pointer; }
+.video-placeholder::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 50% 40%, rgba(163,16,16,.35) 0%, transparent 70%); }
+.play-btn { width: 80px; height: 80px; border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(212,160,64,.15); transition: all .3s ease; position: relative; z-index: 1; }
+.play-btn::after { content: ''; width: 0; height: 0; border-top: 14px solid transparent; border-bottom: 14px solid transparent; border-left: 22px solid var(--gold-lt); margin-left: 5px; }
+.video-placeholder:hover .play-btn { background: rgba(212,160,64,.3); transform: scale(1.1); }
+.video-label { font-family: 'Cinzel', serif; font-size: .75rem; letter-spacing: .3em; color: var(--gold-lt); position: relative; z-index: 1; }
+.stage-desc { text-align: center; margin-top: 2.5rem; }
+
+/* ========== QUOTE DIVIDER ========== */
+.quote-divider { padding: 5rem 5vw; text-align: center; background: linear-gradient(135deg, rgba(163,16,16,.25) 0%, rgba(61,10,110,.3) 100%); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; }
+.quote-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.4rem, 3.5vw, 2.2rem); color: var(--ivory); max-width: 800px; margin: 0 auto; line-height: 1.5; letter-spacing: .02em; }
+.quote-text::before { content: '\201C'; color: var(--gold-lt); font-size: 4rem; line-height: 0; vertical-align: -.6em; margin-right: .2em; }
+.quote-text::after  { content: '\201D'; color: var(--gold-lt); font-size: 4rem; line-height: 0; vertical-align: -.6em; margin-left: .2em; }
+.quote-attr { margin-top: 1.5rem; font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .3em; color: var(--gold-lt); }
+
+/* ========== ABOUT STRIP ========== */
+.about-strip { padding: 7rem 5vw; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; background: #28064a; position: relative; }
+.about-visual { position: relative; }
+.about-img-box { width: 100%; aspect-ratio: 3/4; max-width: 400px; background: linear-gradient(160deg, #4a0020 0%, #28064a 50%, #1c0028 100%); border: 1px solid var(--border); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.about-img-box img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.about-geo { position: absolute; bottom: -20px; right: -20px; width: 120px; height: 120px; border: 2px solid var(--gold); transform: rotate(45deg); opacity: .4; }
+.about-text .section-label { margin-bottom: .8rem; }
+.about-text .section-title { margin-bottom: 1rem; }
+.about-body { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--parchment); opacity: .9; line-height: 1.8; margin-bottom: 2rem; }
+.btn-primary { display: inline-flex; align-items: center; gap: .8rem; padding: .85rem 2.2rem; background: linear-gradient(135deg, var(--crimson), var(--scarlet)); border: 1px solid rgba(212,160,64,.5); font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .2em; color: var(--ivory); text-transform: uppercase; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); transition: all .3s ease; cursor: pointer; }
+.btn-primary:hover { background: linear-gradient(135deg, var(--scarlet), var(--flame)); transform: translateY(-2px); }
+
+/* ========== FOOTER ========== */
+footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem 5vw 2rem; }
+.footer-inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand .nav-logo { display: inline-block; margin-bottom: 1rem; }
+.footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--parchment); opacity: .75; font-size: 1rem; }
+.footer-col h4 { font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .25em; color: var(--gold); margin-bottom: 1.2rem; }
+.footer-col a { display: block; font-size: .85rem; color: var(--parchment); opacity: .7; margin-bottom: .6rem; transition: opacity .2s, color .2s; }
+.footer-col a:hover { opacity: 1; color: var(--gold-lt); }
+.footer-bottom { border-top: 1px solid var(--border); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-bottom p { font-size: .75rem; color: var(--parchment); opacity: .55; letter-spacing: .1em; }
+
+/* ========== INNER PAGES HERO ========== */
+.inner-hero { min-height: 60vh; display: flex; align-items: flex-end; padding: 0 5vw 5rem; position: relative; overflow: hidden; }
+.inner-hero-bg { position: absolute; inset: 0; z-index: 0; }
+.inner-hero-content { position: relative; z-index: 2; }
+.inner-hero-overline { font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .4em; color: var(--gold-lt); margin-bottom: .8rem; display: block; }
+.inner-hero-title { font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(3rem, 8vw, 6rem); line-height: 1; }
+.inner-hero-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: var(--parchment); opacity: .85; margin-top: .8rem; }
+
+/* ========== MUSIC PAGE ========== */
+#music { background: #250010; }
+#music .inner-hero-bg { background: linear-gradient(160deg, #5a0010 0%, #2e0018 40%, #1c0028 100%); }
+#music .inner-hero-bg::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400'%3E%3Cpath d='M0 200 Q100 100 200 180 Q300 260 400 140 Q500 20 600 160 Q700 300 800 200' stroke='%23CC2530' stroke-width='2.5' fill='none' opacity='.6'/%3E%3Cpath d='M0 240 Q120 140 240 220 Q360 300 480 180 Q600 60 720 200 Q760 220 800 210' stroke='%23D4A040' stroke-width='1' fill='none' opacity='.45'/%3E%3C/svg%3E") center/cover no-repeat; }
+.music-tracks { padding: 5rem 5vw; background: #250010; position: relative; }
+.track-list { max-width: 720px; margin: 3rem auto 0; }
+.track-item { display: flex; align-items: center; gap: 1.5rem; padding: 1.2rem 1.5rem; margin-bottom: .5rem; border: 1px solid var(--border); background: rgba(255,255,255,.06); cursor: pointer; transition: all .3s ease; position: relative; overflow: hidden; }
+.track-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--crimson); transform: scaleY(0); transition: transform .3s; }
+.track-item:hover { background: rgba(212,160,64,.1); border-color: rgba(212,160,64,.6); }
+.track-item:hover::before { transform: scaleY(1); }
+.track-num { font-family: 'Cinzel', serif; font-size: .65rem; color: var(--gold-lt); opacity: .7; width: 24px; }
+.track-info { flex: 1; }
+.track-name { font-family: 'Cinzel', serif; font-size: .9rem; color: var(--ivory); margin-bottom: .2rem; }
+.track-meta { font-size: .75rem; color: var(--parchment); opacity: .65; }
+.track-duration { font-family: 'Cinzel', serif; font-size: .75rem; color: var(--gold); opacity: .8; }
+.waveform-mini { display: flex; align-items: center; gap: 2px; height: 24px; }
+.wbar { width: 3px; background: var(--crimson); border-radius: 1px; animation: waveAnim ease-in-out infinite alternate; }
+@keyframes waveAnim { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+.music-collab { padding: 0 5vw 6rem; background: #250010; }
+.collab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.collab-card { border: 1px solid var(--border); padding: 2rem 1.5rem; text-align: center; background: rgba(255,255,255,.05); transition: all .3s ease; }
+.collab-card:hover { background: rgba(163,16,16,.18); border-color: rgba(204,37,48,.6); transform: translateY(-4px); }
+.collab-icon { font-size: 2rem; margin-bottom: .8rem; }
+.collab-name { font-family: 'Cinzel', serif; font-size: .8rem; letter-spacing: .1em; color: var(--ivory); margin-bottom: .4rem; }
+.collab-role { font-size: .75rem; color: var(--parchment); opacity: .7; }
+
+/* ========== PERFORMANCE CAROUSEL — Phone Frame Design ========== */
+/*
+  Portrait videos sit inside a phone mockup with a dynamic island,
+  side buttons, and home indicator. Two tilted side phones flank
+  the large active center phone. On mobile the side phones hide
+  and the center phone fills the space.
+*/
+.perf-showcase { padding: 5rem 5vw 4rem; background: #250010; position: relative; }
+.perf-header { margin-bottom: 3rem; }
+
+.perf-carousel-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+/* Arrow buttons */
+.perf-arrow {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(6px);
+  color: var(--gold-lt);
+  font-size: 1.1rem;
+  cursor: pointer;
+  /* Hidden on desktop — side cards handle navigation */
+  display: none;
+  align-items: center; justify-content: center;
+  transition: all .3s ease;
+  clip-path: polygon(0 15%, 15% 0, 85% 0, 100% 15%, 100% 85%, 85% 100%, 15% 100%, 0 85%);
+}
+.perf-arrow:hover  { background: rgba(212,160,64,.18); border-color: var(--gold); }
+.perf-arrow:active { transform: scale(.93); }
+
+/* Stage — holds the three phone cards */
+.perf-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8rem;
+  flex: 1;
+  padding: 2.5rem 0;
+}
+
+/* ── Shared phone frame ──────────────────────────────────────── */
+.phone-frame {
+  position: relative;
+  background: linear-gradient(145deg, #2c2c2c 0%, #1a1a1a 60%, #242424 100%);
+  border: 1.5px solid #383838;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.06),
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 30px 80px rgba(0,0,0,.65),
+    0 0 50px rgba(163,16,16,.12);
+  transition: box-shadow .4s ease, transform .4s ease;
+}
+
+/* Side hardware buttons */
+.phone-btn-vol-up, .phone-btn-vol-dn {
+  position: absolute; left: -3px;
+  width: 3px; background: #3c3c3c; border-radius: 2px 0 0 2px;
+}
+.phone-btn-vol-up { top: 88px;  height: 28px; }
+.phone-btn-vol-dn { top: 126px; height: 28px; }
+.phone-btn-power  {
+  position: absolute; right: -3px; top: 105px;
+  width: 3px; height: 42px;
+  background: #3c3c3c; border-radius: 0 2px 2px 0;
+}
+
+/* Screen */
+.phone-screen {
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+
+/* Dynamic island */
+.phone-notch {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  background: #000; border-radius: 50px;
+  z-index: 5; pointer-events: none;
+}
+
+/* Home indicator */
+.phone-home-bar {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  height: 4px; background: rgba(255,255,255,.25); border-radius: 2px;
+  z-index: 5; pointer-events: none;
+}
+
+/* ── Active card — width driven by data-mode="phone"|"tablet" ── */
+.perf-card.perf-active {
+  cursor: default;
+  display: flex; flex-direction: column; align-items: center;
+}
+.perf-card.perf-active[data-mode="phone"]  { width: clamp(250px, 30vw, 340px); }
+.perf-card.perf-active[data-mode="tablet"] { width: clamp(400px, 56vw, 680px); }
+.perf-card.perf-active .phone-frame {
+  width: 100%;
+  border-radius: 44px;
+  padding: 12px 9px;
+  box-shadow:
+    0 0 0 1.5px rgba(212,160,64,.3),
+    inset 0 1px 0 rgba(255,255,255,.1),
+    0 40px 100px rgba(0,0,0,.75),
+    0 0 70px rgba(163,16,16,.2);
+}
+.perf-card.perf-active .phone-screen {
+  border-radius: 34px;
+  aspect-ratio: 9/16;
+}
+.perf-card.perf-active .phone-notch { width: 80px; height: 24px; }
+.perf-card.perf-active .phone-home-bar { width: 42%; }
+.perf-card.perf-active .phone-screen video {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block; outline: none;
+}
+
+/* ── Side cards — width driven by data-mode ─────────────────── */
+.perf-card.perf-side {
+  opacity: .42;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center;
+  transition: opacity .4s ease, transform .4s ease;
+}
+.perf-card.perf-side[data-mode="phone"]  { width: clamp(115px, 14vw, 170px); }
+.perf-card.perf-side[data-mode="tablet"] { width: clamp(170px, 21vw, 270px); }
+.perf-card.perf-side .phone-frame {
+  width: 100%;
+  border-radius: 30px;
+  padding: 8px 6px;
+}
+.perf-card.perf-side .phone-screen {
+  border-radius: 24px;
+  aspect-ratio: 9/16;
+}
+.perf-card.perf-side .phone-notch { width: 52px; height: 17px; top: 7px; }
+.perf-card.perf-side .phone-home-bar { width: 38%; height: 3px; bottom: 5px; }
+.perf-card.perf-side .phone-btn-vol-up { top: 58px;  height: 18px; }
+.perf-card.perf-side .phone-btn-vol-dn { top: 84px;  height: 18px; }
+.perf-card.perf-side .phone-btn-power  { top: 68px;  height: 28px; }
+
+/* Left phone tilts left, right phone tilts right */
+.perf-card.perf-side-left  { transform: rotate(-7deg) scale(.93); }
+.perf-card.perf-side-right { transform: rotate( 7deg) scale(.93); }
+.perf-card.perf-side-left:hover  { opacity: .72; transform: rotate(-3deg) scale(.97); }
+.perf-card.perf-side-right:hover { opacity: .72; transform: rotate( 3deg) scale(.97); }
+
+/* Thumbnail inside side phone screen */
+.perf-thumb { width: 100%; height: 100%; position: relative; }
+.perf-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top; display: block;
+}
+.perf-thumb-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center;
+}
+.perf-thumb-play {
+  width: 34px; height: 34px;
+  border: 1.5px solid var(--gold-lt); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(212,160,64,.1);
+}
+.perf-thumb-play::after {
+  content: ''; width: 0; height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 10px solid var(--gold-lt);
+  margin-left: 3px;
+}
+
+/* Title below each phone */
+.perf-card-info { padding: .9rem .4rem .2rem; text-align: center; }
+.perf-card-title {
+  font-family: 'Cinzel', serif;
+  font-size: .75rem; color: var(--ivory);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  letter-spacing: .04em;
+}
+.perf-card-meta { font-size: .64rem; color: var(--parchment); opacity: .55; margin-top: .2rem; }
+.perf-card.perf-side .perf-card-title { font-size: .56rem; }
+.perf-card.perf-side .perf-card-meta  { font-size: .5rem; }
+
+/* Dot indicators */
+.perf-indicators {
+  display: flex; justify-content: center; align-items: center;
+  gap: .5rem; margin-top: 1.5rem;
+}
+.perf-dot {
+  width: 6px; height: 6px; border-radius: 3px;
+  background: rgba(212,160,64,.28);
+  cursor: pointer; transition: all .3s ease; border: none; padding: 0;
+}
+.perf-dot.active { width: 26px; background: var(--gold); }
+.perf-dot:hover:not(.active) { background: rgba(212,160,64,.55); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .perf-card.perf-active[data-mode="phone"]  { width: clamp(170px, 35vw, 220px); }
+  .perf-card.perf-active[data-mode="tablet"] { width: clamp(320px, 60vw, 520px); }
+  .perf-card.perf-side[data-mode="phone"]    { width: clamp(75px,  12vw, 110px); }
+  .perf-card.perf-side[data-mode="tablet"]   { width: clamp(110px, 16vw, 180px); }
+  .perf-stage { gap: 1.2rem; }
+}
+@media (max-width: 600px) {
+  .perf-card.perf-side { display: none; }
+  .perf-card.perf-active[data-mode="phone"]  { width: clamp(200px, 68vw, 270px); }
+  .perf-card.perf-active[data-mode="tablet"] { width: clamp(280px, 88vw, 420px); }
+  /* Show arrows on mobile — only navigation available when side cards hide */
+  .perf-arrow { display: flex; width: 38px; height: 38px; font-size: .95rem; }
+  .perf-carousel-wrap { gap: .6rem; }
+}
+
+
+/* ========== TABLET FRAME — landscape video design ========== */
+/*
+  Looks like an iPad in landscape orientation.
+  Speaker grills on both short sides, camera on right bezel,
+  power + volume buttons on the top edge, thin bezels all round.
+*/
+.tablet-frame {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(145deg, #2c2c2c 0%, #1a1a1a 60%, #242424 100%);
+  border-radius: 20px;
+  border: 1.5px solid #383838;
+  padding: 14px 28px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.06),
+    inset 0 1px 0 rgba(255,255,255,.07),
+    0 30px 80px rgba(0,0,0,.65),
+    0 0 50px rgba(163,16,16,.1);
+  transition: box-shadow .4s ease;
+}
+.perf-card.perf-active .tablet-frame {
+  box-shadow:
+    0 0 0 1.5px rgba(212,160,64,.3),
+    inset 0 1px 0 rgba(255,255,255,.09),
+    0 40px 100px rgba(0,0,0,.75),
+    0 0 70px rgba(163,16,16,.18);
+}
+
+/* Speaker grills — vertical bar clusters on each short side */
+.tablet-spkr {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.tablet-spkr-left  { left:  9px; }
+.tablet-spkr-right { right: 9px; }
+.tablet-spkr span {
+  display: block;
+  width: 3px; height: 16px;
+  background: #424242; border-radius: 2px;
+}
+
+/* Camera dot on right bezel (landscape position) */
+.tablet-cam {
+  position: absolute;
+  right: 11px; top: 50%; transform: translateY(-50%);
+  width: 7px; height: 7px;
+  background: #242424; border-radius: 50%;
+  border: 1px solid #484848;
+  box-shadow: 0 0 4px rgba(255,255,255,.06);
+}
+
+/* Buttons on top edge */
+.tablet-btn-pwr {
+  position: absolute;
+  top: -3px; right: 65px;
+  width: 38px; height: 3px;
+  background: #3c3c3c; border-radius: 2px 2px 0 0;
+}
+.tablet-btn-vol-up {
+  position: absolute;
+  top: -3px; left: 80px;
+  width: 24px; height: 3px;
+  background: #3c3c3c; border-radius: 2px 2px 0 0;
+}
+.tablet-btn-vol-dn {
+  position: absolute;
+  top: -3px; left: 112px;
+  width: 24px; height: 3px;
+  background: #3c3c3c; border-radius: 2px 2px 0 0;
+}
+
+/* Screen */
+.tablet-screen {
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #000;
+  position: relative;
+}
+.tablet-screen video {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block; outline: none;
+}
+.tablet-screen .perf-thumb { width: 100%; height: 100%; }
+.tablet-screen .perf-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center; display: block;
+}
+
+/* Side tablet cards — hide fine detail elements at small size */
+.perf-card.perf-side .tablet-frame { border-radius: 14px; padding: 9px 18px; }
+.perf-card.perf-side .tablet-screen { border-radius: 5px; }
+.perf-card.perf-side .tablet-spkr span { height: 11px; width: 2px; }
+.perf-card.perf-side .tablet-cam,
+.perf-card.perf-side .tablet-btn-pwr,
+.perf-card.perf-side .tablet-btn-vol-up,
+.perf-card.perf-side .tablet-btn-vol-dn { display: none; }
+
+/* ========== KENTE PAGE ========== */
+#kente { background: #1e1a00; }
+#kente .inner-hero-bg { background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(212,160,64,.18) 0deg 30deg, rgba(163,16,16,.2) 30deg 60deg, rgba(0,0,0,.05) 60deg 90deg, rgba(61,10,110,.15) 90deg 120deg); background-color: #2a2000; }
+#kente .inner-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(212,160,64,.3) 0%, rgba(0,0,0,0) 40%, rgba(163,16,16,.35) 80%, transparent); }
+#kente .inner-hero-title { background: linear-gradient(135deg, var(--gold-lt), var(--gold), var(--scarlet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* ========== KENTE MOSAIC — columns layout, full images, zero cropping =========
+   CSS columns: every image shows at its natural proportions — nothing cropped.
+   Making the viewport smaller just makes images narrower, never cuts them.
+   To add more images: append a .km-item block. Columns reflow automatically.
+======================================================================== */
+.kente-collection { padding: 5rem 5vw; background: #1e1a00; position: relative; }
+.kente-mosaic {
+  columns: 3;
+  column-gap: 4px;
+  margin-top: 3rem;
+}
+.km-item {
+  break-inside: avoid;
+  margin-bottom: 4px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(212,160,64,.18);
+  transition: border-color .3s ease, transform .3s ease;
+  display: block;
+}
+.km-item:hover { border-color: var(--gold); transform: scale(1.02); z-index: 5; }
+
+/* Image wrapper — no fixed height, image drives its own height naturally */
+.km-img-wrap {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, #2a1000 0%, #1c0a00 50%, #201400 100%);
+}
+/* Full image — width fills column, height is natural (no cropping ever) */
+.km-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: transparent;
+}
+/* Fallback placeholder hidden — km-img-wrap background shows if image fails */
+.km-ph { display: none; }
+
+.km-label {
+  position: absolute; inset: 0; z-index: 2;
+  background: rgba(0,0,0,.58);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif; font-size: .75rem; letter-spacing: .2em;
+  color: var(--gold-lt); opacity: 0; transition: opacity .3s;
+}
+.km-item:hover .km-label { opacity: 1; }
+
+
+.kente-info { padding: 0 5vw 6rem; background: #1e1a00; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; }
+.kente-heritage h3 { font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--gold-lt); margin-bottom: 1rem; }
+.kente-heritage p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--parchment); opacity: .88; line-height: 1.8; margin-bottom: 1rem; }
+.kente-stat { display: flex; gap: 3rem; margin-top: 2rem; flex-wrap: wrap; }
+.stat-item { text-align: center; }
+.stat-num { font-family: 'Cinzel', serif; font-size: 2.5rem; font-weight: 700; color: var(--gold-lt); display: block; line-height: 1; }
+.stat-label { font-size: .7rem; letter-spacing: .2em; color: var(--parchment); opacity: .65; text-transform: uppercase; margin-top: .3rem; }
+.kente-shop-strip { display: flex; flex-direction: column; gap: 1rem; }
+.kshop-btn { display: block; padding: 1.2rem 2rem; border: 1px solid var(--border); background: rgba(255,255,255,.05); cursor: pointer; transition: all .3s ease; text-align: center; font-family: 'Cinzel', serif; font-size: .75rem; letter-spacing: .15em; color: var(--parchment); }
+.kshop-btn:hover { background: rgba(212,160,64,.15); border-color: var(--gold); color: var(--gold-lt); transform: translateX(4px); }
+
+/* ========== CREATOR / ILLUSTRATION PAGE ========== */
+#books { background: #140025; }
+#books .inner-hero-bg { background: linear-gradient(160deg, #2e0060 0%, #200040 40%, #140025 100%); }
+#books .inner-hero-bg::after { content: ''; position: absolute; inset: 0; background-image: url('/static/images/akoma.svg'); background-repeat: no-repeat; background-position: center; background-size: 60%; opacity: .12; }
+#books .inner-hero-title { background: linear-gradient(135deg, var(--ivory), #d0a8ff, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.illus-filters { padding: 5rem 5vw 0; background: #140025; position: relative; }
+.filter-tabs { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 2rem; }
+.ftab { padding: .5rem 1.4rem; border: 1px solid var(--border); background: rgba(255,255,255,.05); font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .18em; color: var(--parchment); cursor: pointer; text-transform: uppercase; transition: all .25s ease; clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%); }
+.ftab:hover, .ftab.active { background: rgba(212,160,64,.18); color: var(--gold-lt); border-color: var(--gold); }
+.illus-featured { padding: 3.5rem 5vw 0; background: #140025; }
+.featured-frame { position: relative; overflow: hidden; cursor: pointer; border: 1px solid var(--border); transition: border-color .3s; }
+.featured-frame:hover { border-color: var(--gold); }
+.featured-frame::before, .featured-frame::after { content: ''; position: absolute; z-index: 3; width: 40px; height: 40px; border: 2px solid var(--gold-lt); transition: all .35s ease; }
+.featured-frame::before { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+.featured-frame::after  { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+.featured-frame:hover::before, .featured-frame:hover::after { width: 60px; height: 60px; }
+.featured-art { width: 100%; aspect-ratio: 16/7; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.featured-art img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.featured-art-fallback { position: absolute; inset: 0; background: linear-gradient(135deg, #2a0010 0%, #1c0028 40%, #200040 100%); display: flex; align-items: center; justify-content: center; z-index: 0; }
+.featured-art-fallback span { font-family: 'Cinzel', serif; font-size: .8rem; letter-spacing: .3em; color: rgba(212,160,64,0.35); text-transform: uppercase; }
+.featured-caption { position: absolute; bottom: 0; left: 0; right: 0; z-index: 2; padding: 2.5rem 2rem 1.5rem; background: linear-gradient(0deg, rgba(20,0,37,.92) 0%, transparent 100%); display: flex; align-items: flex-end; justify-content: space-between; }
+.featured-caption h3 { font-family: 'Cinzel', serif; font-size: clamp(1.1rem, 2.5vw, 1.6rem); color: var(--ivory); }
+.featured-caption p { font-size: .75rem; color: var(--parchment); opacity: .75; margin-top: .3rem; letter-spacing: .1em; }
+.featured-tag { font-family: 'Cinzel', serif; font-size: .6rem; letter-spacing: .2em; color: var(--gold-lt); border: 1px solid var(--border); padding: .35rem .9rem; white-space: nowrap; flex-shrink: 0; }
+.illus-gallery { padding: 3.5rem 5vw; background: #140025; position: relative; }
+.masonry-grid { columns: 3; column-gap: 16px; }
+.illus-item { break-inside: avoid; margin-bottom: 16px; position: relative; overflow: hidden; cursor: pointer; border: 1px solid rgba(212,160,64,.2); transition: border-color .3s, transform .35s ease; }
+.illus-item:hover { border-color: var(--gold); transform: scale(1.015); z-index: 5; }
+.illus-img-wrap { position: relative; overflow: hidden; display: block; width: 100%; }
+.illus-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; z-index: 1; color: transparent; }
+.illus-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; padding: 1.5rem; text-align: center; background: linear-gradient(135deg, #2a0010 0%, #1c0028 50%, #200040 100%); z-index: 0; }
+.illus-ph-num { font-family: 'Cinzel', serif; font-size: 2.8rem; font-weight: 900; color: rgba(212,160,64,.12); line-height: 1; }
+.illus-ph-label { font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: .22em; color: rgba(212,160,64,.35); text-transform: uppercase; }
+.illus-ph-hint { font-size: .64rem; color: rgba(250,243,232,.25); font-style: italic; margin-top: .2rem; }
+.illus-overlay { position: absolute; inset: 0; z-index: 2; background: linear-gradient(160deg, rgba(61,10,110,.88), rgba(163,16,16,.85)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; opacity: 0; transition: opacity .35s ease; padding: 1.2rem; text-align: center; }
+.illus-item:hover .illus-overlay { opacity: 1; }
+.illus-overlay-title { font-family: 'Cinzel', serif; font-size: .85rem; color: var(--ivory); letter-spacing: .08em; }
+.illus-overlay-cat { font-size: .65rem; letter-spacing: .2em; color: var(--gold-lt); text-transform: uppercase; }
+.illus-overlay-zoom { font-size: 1.4rem; }
+.illus-styles { padding: 0 5vw 3rem; background: #140025; display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+.style-chip { display: flex; align-items: center; gap: .7rem; padding: .8rem 1.4rem; background: rgba(255,255,255,.05); border: 1px solid var(--border); transition: background .3s; }
+.style-chip:hover { background: rgba(212,160,64,.1); }
+.style-chip-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.style-chip-name { font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .12em; color: var(--parchment); }
+.books-process { padding: 2rem 5vw 6rem; background: #140025; position: relative; }
+.process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.pstep { padding: 2rem 1.5rem; border: 1px solid var(--border); background: rgba(61,10,110,.2); position: relative; transition: all .3s ease; }
+.pstep::before { content: attr(data-step); position: absolute; top: 1rem; right: 1rem; font-family: 'Cinzel', serif; font-size: 2.5rem; font-weight: 900; color: var(--royal); opacity: .55; line-height: 1; }
+.pstep:hover { background: rgba(61,10,110,.35); border-color: rgba(192,168,255,.4); }
+.pstep-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.pstep-title { font-family: 'Cinzel', serif; font-size: .85rem; color: var(--gold-lt); margin-bottom: .6rem; }
+.pstep-desc { font-size: .8rem; color: var(--parchment); opacity: .78; line-height: 1.6; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .trinity-grid { grid-template-columns: 1fr; }
+  .about-strip { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-inner { grid-template-columns: 1fr; }
+  /* Mosaic: 2 columns on tablet */
+  .kente-mosaic { columns: 2; column-gap: 3px; }
+  .kente-info { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: repeat(2,1fr); }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .masonry-grid { columns: 2; }
+  .trinity-card { min-height: 480px; }
+  .featured-caption { flex-direction: column; gap: .5rem; align-items: flex-start; }
+}
+@media (max-width: 600px) {
+  .hero-trinity { flex-direction: column; align-items: center; }
+  .process-steps { grid-template-columns: 1fr; }
+  .masonry-grid { columns: 1; }
+  .hero-name { font-size: clamp(4rem, 20vw, 8rem); }
+  /* Mosaic: single column on phones */
+  .kente-mosaic { columns: 1; column-gap: 0; }
+  .kente-stat { gap: 1.5rem; }
+  .illus-styles { gap: .8rem; }
+  .footer-inner { gap: 2rem; }
+  .about-strip { padding: 4rem 5vw; }
+  .tc-title { font-size: 1.3rem; }
+  .featured-art { aspect-ratio: 4/3; }
+  .inner-hero { min-height: 50vh; padding: 0 5vw 3rem; }
+  .inner-hero-sub { font-size: 1.05rem; }
+  .illus-img-wrap { min-height: 200px; }
+  .track-item { padding: 1rem; gap: 1rem; }
+}
+
+/* Logo image (replaces the REX text logo) */
+.nav-logo {
+  display: flex; align-items: center; flex-shrink: 0;
+  background: none;
+  -webkit-background-clip: border-box; background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--gold-lt);
+}
+.nav-logo::after { display: none; }
+.nav-logo img { height: 46px; width: auto; max-width: none; display: block; }
+.footer-brand .nav-logo img { height: 68px; }
+@media (max-width: 600px) {
+  .nav-logo img { height: 38px; }
+}
+
+/* Brand brochure section */
+.brochure-section { padding: 7rem 5vw; background: linear-gradient(180deg, #280a48 0%, var(--midnight) 100%); position: relative; overflow: hidden; }
+.brochure-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,360px) 1fr; gap: 4rem; align-items: center; }
+.brochure-cover { position: relative; display: block; border: 2px solid var(--gold); padding: 10px; background: rgba(0,0,0,.35); box-shadow: 0 24px 60px rgba(0,0,0,.55); transition: transform .4s ease, box-shadow .4s ease; }
+.brochure-cover:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 32px 70px rgba(0,0,0,.65); }
+.brochure-cover img { display: block; width: 100%; height: auto; }
+.brochure-text .section-title { margin: .6rem 0 1rem; }
+.brochure-text p.brochure-desc { opacity: .85; line-height: 1.8; max-width: 460px; }
+.brochure-meta { margin-top: 1rem; font-family: 'Cinzel', serif; font-size: .6rem; letter-spacing: .3em; color: var(--gold-lt); text-transform: uppercase; }
+.brochure-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.btn-outline { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 2rem; border: 1px solid var(--gold); color: var(--gold-lt); text-decoration: none; font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; transition: all .3s; }
+.btn-outline:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+@media (max-width: 760px) {
+  .brochure-section { padding: 4.5rem 6vw; }
+  .brochure-inner { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+  .brochure-cover { max-width: 300px; margin: 0 auto; }
+  .brochure-text p.brochure-desc { margin: 0 auto; }
+  .brochure-actions { justify-content: center; }
+}
+
+/* What's New + Discography */
+.whatsnew-section { padding: 6rem 5vw; background: linear-gradient(180deg, var(--midnight) 0%, #280a48 100%); position: relative; overflow: hidden; }
+.wn-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,380px) 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+.wn-cover { position: relative; border: 2px solid var(--gold); padding: 10px; background: rgba(0,0,0,.35); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+.wn-cover .cover-art, .song-cover { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: linear-gradient(135deg, var(--royal), var(--crimson)); }
+.wn-badge { position: absolute; top: -14px; left: -14px; background: linear-gradient(135deg, var(--crimson), var(--scarlet)); color: var(--ivory); font-family: 'Cinzel', serif; font-size: .6rem; letter-spacing: .3em; padding: .5rem 1rem; text-transform: uppercase; }
+.wn-text .section-title { margin: .6rem 0 .4rem; }
+.wn-sub { font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .3em; color: var(--gold-lt); text-transform: uppercase; }
+.wn-desc { margin-top: 1.2rem; opacity: .85; line-height: 1.8; max-width: 460px; }
+.stream-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+.stream-btn { display: inline-flex; align-items: center; padding: .7rem 1.3rem; border: 1px solid var(--gold); color: var(--gold-lt); text-decoration: none; font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; transition: all .3s; }
+.stream-btn:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+.stream-btn.primary { background: linear-gradient(135deg, var(--crimson), var(--scarlet)); border-color: transparent; color: var(--ivory); }
+.discography { padding: 6rem 5vw; background: linear-gradient(180deg, #280a48 0%, var(--midnight) 100%); position: relative; overflow: hidden; }
+.disc-head { text-align: center; margin-bottom: 3rem; position: relative; z-index: 1; }
+.song-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2rem; position: relative; z-index: 1; }
+.song-card { border: 1px solid var(--border); background: rgba(0,0,0,.25); padding: 10px; transition: transform .3s, box-shadow .3s; }
+.song-card:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(0,0,0,.5); }
+.song-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; margin: .9rem .3rem .2rem; }
+.song-year { font-family: 'Cinzel', serif; font-size: .55rem; letter-spacing: .25em; color: var(--gold-lt); margin: 0 .3rem .8rem; text-transform: uppercase; }
+.song-card .stream-row { margin: 0 .3rem .5rem; gap: .5rem; }
+.song-card .stream-btn { padding: .45rem .8rem; font-size: .55rem; letter-spacing: .12em; }
+@media (max-width: 760px) {
+  .whatsnew-section, .discography { padding: 4.5rem 6vw; }
+  .wn-inner { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+  .wn-cover { max-width: 320px; margin: 0 auto; }
+  .wn-desc { margin-left: auto; margin-right: auto; }
+  .stream-row { justify-content: center; }
+}
+
+/* Streaming icon buttons */
+.stream-btn { width: 46px; height: 46px; padding: 0; justify-content: center; border-radius: 50%; }
+.stream-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.stream-btn svg .solid { fill: currentColor; stroke: none; }
+.stream-btn.primary { background: linear-gradient(135deg, var(--crimson), var(--scarlet)); color: var(--ivory); }
+.song-card .stream-btn { width: 38px; height: 38px; padding: 0; }
+.song-card .stream-btn svg { width: 20px; height: 20px; }
+.stream-btn[data-p="Spotify"]:hover       { background: #1DB954; border-color: #1DB954; color: #fff; }
+.stream-btn[data-p="Apple Music"]:hover   { background: #FA243C; border-color: #FA243C; color: #fff; }
+.stream-btn[data-p="YouTube Music"]:hover { background: #FF0000; border-color: #FF0000; color: #fff; }
+.stream-btn[data-p="Audiomack"]:hover     { background: #FFA200; border-color: #FFA200; color: #1C0028; }
+
+/* Hero logo (replaces the big REX text) */
+.hero-name.hero-logo { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; font-size: 0; line-height: 0; letter-spacing: 0; }
+.hero-name.hero-logo img { width: clamp(220px, 38vw, 460px); height: auto; margin: 0 auto; filter: drop-shadow(0 0 30px rgba(212,160,64,.35)); }
+
+/* Hero fit - logo sized by screen HEIGHT so the content always fits one screen */
+.hero { padding: 88px 0 96px; }                 /* clears the fixed nav and the scroll cue */
+.hero-content { max-width: 100%; }
+.hero-overline { margin-bottom: .8rem; }
+.hero-name.hero-logo img {
+  width: auto;
+  height: clamp(130px, 30vh, 320px);            /* <- logo height: raise/lower the 30vh to taste */
+  max-width: min(82vw, 640px);
+  object-fit: contain;
+  margin: 0 auto;
+}
+.hero-tagline { margin-top: .8rem; }
+.hero-trinity { margin-top: 1.8rem; gap: 1rem 1.4rem; }
+@media (max-width: 600px) {
+  .hero { padding: 84px 0 70px; }
+  .hero-content { padding: 0 1.2rem; }
+  .hero-overline { font-size: .58rem; letter-spacing: .25em; }
+  .hero-name.hero-logo img { height: clamp(110px, 22vh, 200px); max-width: 78vw; }
+  .kente-hero-frame::before, .kente-hero-frame::after { height: 14px; }
+  .hero-trinity { gap: .6rem; margin-top: 1.4rem; }
+  .trinity-badge { padding: .5rem 1.2rem; font-size: .58rem; }
+  .hero-scroll { display: none; }               /* the scroll cue would overlap on phones */
+}
+@media (max-height: 700px) {
+  .hero-scroll { display: none; }
+  .hero-name.hero-logo img { height: clamp(100px, 24vh, 200px); }
+}
+
+/* YES Series section */
+.yes-section { padding: 7rem 5vw; background: linear-gradient(180deg, var(--midnight) 0%, #32104e 100%); position: relative; overflow: hidden; }
+.yes-head { text-align: center; margin-bottom: 4rem; position: relative; z-index: 1; }
+.yes-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; position: relative; z-index: 1; }
+.yes-card { text-align: center; }
+.yes-cover { display: block; position: relative; border: 2px solid var(--gold); padding: 10px; background: rgba(0,0,0,.35); box-shadow: 0 24px 60px rgba(0,0,0,.55); transition: transform .4s ease, box-shadow .4s ease; }
+.yes-cover:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 32px 70px rgba(0,0,0,.65); }
+.yes-cover img { display: block; width: 100%; height: auto; background: linear-gradient(135deg, var(--royal), var(--crimson)); min-height: 220px; }
+.yes-part { margin-top: 1.4rem; font-family: 'Cinzel', serif; font-size: .75rem; letter-spacing: .3em; color: var(--gold-lt); text-transform: uppercase; }
+.yes-actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 1.2rem; }
+@media (max-width: 700px) {
+  .yes-section { padding: 4.5rem 6vw; }
+  .yes-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .yes-card { max-width: 320px; margin: 0 auto; }
+}
+#books .yes-section { background: #140025; padding: 6rem 5vw; }
+</style>
+</head>
+<body data-page="home">
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <!-- <div class="nav-logo" onclick="navigate('home')">REX</div> -->
+  <div class="nav-logo" onclick="navigate('home')"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div>
+  <div class="nav-links">
+    <a href="#" onclick="navigate('home');return false" class="active-nav" data-page="home">Home</a>
+    <a href="#" onclick="navigate('music');return false" data-page="music">The Music</a>
+    <a href="#" onclick="navigate('kente');return false" data-page="kente">The African King</a>
+    <a href="#" onclick="navigate('books');return false" data-page="books">The Creator</a>
+  </div>
+  <div class="nav-hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" style="display:none;position:fixed;top:72px;left:0;right:0;z-index:99;background:rgba(28,0,40,.98);border-bottom:1px solid var(--border);padding:2rem 5vw;">
+  <a href="#" onclick="navigate('home');toggleMobile();return false" style="display:block;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.2em;color:var(--parchment);padding:.8rem 0;border-bottom:1px solid var(--border)">HOME</a>
+  <a href="#" onclick="navigate('music');toggleMobile();return false" style="display:block;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.2em;color:var(--parchment);padding:.8rem 0;border-bottom:1px solid var(--border)">THE MUSIC</a>
+  <a href="#" onclick="navigate('kente');toggleMobile();return false" style="display:block;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.2em;color:var(--parchment);padding:.8rem 0;border-bottom:1px solid var(--border)">THE AFRICAN KING</a>
+  <a href="#" onclick="navigate('books');toggleMobile();return false" style="display:block;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.2em;color:var(--parchment);padding:.8rem 0">THE CREATOR</a>
+</div>
+
+<!-- ======================== PAGE: HOME ======================== -->
+<div id="page-home" class="page active">
+
+  <section class="hero adinkra-overlay">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-kente-band"></div>
+    <div class="hero-content">
+      <p class="hero-overline">Visionary · Creator · Cultural Ambassador</p>
+      <div class="kente-hero-frame">
+        <h1 class="hero-name hero-logo"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX"></h1>
+      </div>
+      <div class="hero-kente-accent"></div>
+      <p class="hero-tagline">Where Rhythm Meets Royalty &amp; Art Meets Heritage</p>
+      <div class="hero-trinity">
+        <div class="trinity-badge" onclick="scrollToTrinity()">🎵 Music Production</div>
+        <div class="trinity-badge" onclick="scrollToTrinity()">👑 Kente Fashion</div>
+        <div class="trinity-badge" onclick="scrollToTrinity()">🎨 Book Illustration</div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <div class="kente-stripe"></div>
+
+  <!-- TRINITY SECTION -->
+  <!-- WHAT'S NEW -->
+  <section class="whatsnew-section adinkra-overlay" id="whats-new">
+    <div class="wn-inner">
+      <div class="wn-cover reveal-left">
+        <span class="wn-badge">New Release</span>
+        <img class="cover-art" id="wn-cover" alt="Odo Mu Anigye cover art">
+      </div>
+      <div class="wn-text reveal-right">
+        <p class="section-label">What's New</p>
+        <h2 class="section-title" id="wn-title"></h2>
+        <p class="wn-sub">Rex &middot; New Single</p>
+        <p class="wn-desc" id="wn-desc"></p>
+        <div class="stream-row" id="wn-links"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trinity-section adinkra-overlay" id="trinity">
+    <div style="text-align:center;margin-bottom:1rem;position:relative;z-index:1">
+      <p class="section-label reveal">Three Worlds. One Vision.</p>
+      <h2 class="section-title reveal delay-1">The Universe of Rex</h2>
+      <p class="section-sub reveal delay-2" style="margin:auto;text-align:center">A multitalented visionary pushing the boundaries of music, fashion, and art — rooted in Ghanaian heritage and reaching the world.</p>
+    </div>
+    <div class="trinity-grid" style="position:relative;z-index:1">
+
+      <!-- MUSIC CARD — SVG placeholder; replace tc-bg background-image when photo is ready -->
+      <div class="trinity-card tc-music reveal-left" onclick="navigate('music')" style="cursor:pointer">
+        <div class="tc-kente-stripe"></div>
+        <div class="tc-bg"></div>
+        <div class="tc-visual">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#2e0015"/>
+            <ellipse cx="200" cy="150" rx="180" ry="130" fill="rgba(163,16,16,0.4)"/>
+            <ellipse cx="200" cy="150" rx="100" ry="80" fill="rgba(204,37,48,0.25)"/>
+            <circle cx="200" cy="148" r="95" fill="#160008" stroke="#D4A040" stroke-width="1.5"/>
+            <circle cx="200" cy="148" r="85" fill="none" stroke="rgba(212,160,64,0.25)" stroke-width="1"/>
+            <circle cx="200" cy="148" r="72" fill="none" stroke="rgba(212,160,64,0.18)" stroke-width="1"/>
+            <circle cx="200" cy="148" r="58" fill="none" stroke="rgba(212,160,64,0.14)" stroke-width="1"/>
+            <circle cx="200" cy="148" r="44" fill="none" stroke="rgba(212,160,64,0.1)" stroke-width="1"/>
+            <circle cx="200" cy="148" r="32" fill="#A31010"/>
+            <circle cx="200" cy="148" r="28" fill="#8B0000"/>
+            <rect x="172" y="138" width="56" height="5" fill="#D4A040" opacity=".8"/>
+            <rect x="172" y="148" width="56" height="4" fill="#3D0A6E" opacity=".8"/>
+            <rect x="172" y="157" width="56" height="5" fill="#D4A040" opacity=".7"/>
+            <circle cx="200" cy="148" r="6" fill="#160008"/>
+            <path d="M120 100 A95 95 0 0 1 280 100" stroke="rgba(212,160,64,0.3)" stroke-width="2" fill="none"/>
+            <g transform="translate(200,260)">
+              <rect x="-90" y="-18" width="12" height="36" rx="3" fill="#CC2530" opacity=".95"><animate attributeName="height" values="14;36;20;36;14" dur="1.1s" repeatCount="indefinite"/><animate attributeName="y" values="-7;-18;-10;-18;-7" dur="1.1s" repeatCount="indefinite"/></rect>
+              <rect x="-72" y="-24" width="12" height="48" rx="3" fill="#D4A040" opacity=".9"><animate attributeName="height" values="48;20;42;24;48" dur="0.9s" repeatCount="indefinite"/><animate attributeName="y" values="-24;-10;-21;-12;-24" dur="0.9s" repeatCount="indefinite"/></rect>
+              <rect x="-54" y="-16" width="12" height="32" rx="3" fill="#CC2530" opacity=".95"><animate attributeName="height" values="32;44;18;38;32" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="-16;-22;-9;-19;-16" dur="1.3s" repeatCount="indefinite"/></rect>
+              <rect x="-36" y="-28" width="12" height="56" rx="3" fill="#A31010" opacity=".9"><animate attributeName="height" values="56;26;50;30;56" dur="0.8s" repeatCount="indefinite"/><animate attributeName="y" values="-28;-13;-25;-15;-28" dur="0.8s" repeatCount="indefinite"/></rect>
+              <rect x="-18" y="-20" width="12" height="40" rx="3" fill="#D4A040" opacity=".8"><animate attributeName="height" values="40;16;36;22;40" dur="1.0s" repeatCount="indefinite"/><animate attributeName="y" values="-20;-8;-18;-11;-20" dur="1.0s" repeatCount="indefinite"/></rect>
+              <rect x="0" y="-30" width="12" height="60" rx="3" fill="#CC2530" opacity=".95"><animate attributeName="height" values="60;30;54;36;60" dur="0.75s" repeatCount="indefinite"/><animate attributeName="y" values="-30;-15;-27;-18;-30" dur="0.75s" repeatCount="indefinite"/></rect>
+              <rect x="18" y="-22" width="12" height="44" rx="3" fill="#A31010" opacity=".9"><animate attributeName="height" values="44;20;40;26;44" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y" values="-22;-10;-20;-13;-22" dur="1.2s" repeatCount="indefinite"/></rect>
+              <rect x="36" y="-14" width="12" height="28" rx="3" fill="#D4A040" opacity=".8"><animate attributeName="height" values="28;48;22;42;28" dur="0.95s" repeatCount="indefinite"/><animate attributeName="y" values="-14;-24;-11;-21;-14" dur="0.95s" repeatCount="indefinite"/></rect>
+              <rect x="54" y="-24" width="12" height="48" rx="3" fill="#CC2530" opacity=".95"><animate attributeName="height" values="48;22;44;28;48" dur="1.15s" repeatCount="indefinite"/><animate attributeName="y" values="-24;-11;-22;-14;-24" dur="1.15s" repeatCount="indefinite"/></rect>
+              <rect x="72" y="-18" width="12" height="36" rx="3" fill="#A31010" opacity=".9"><animate attributeName="height" values="36;16;30;20;36" dur="0.85s" repeatCount="indefinite"/><animate attributeName="y" values="-18;-8;-15;-10;-18" dur="0.85s" repeatCount="indefinite"/></rect>
+            </g>
+          </svg>
+        </div>
+        <div class="tc-icon">🎵</div>
+        <div class="tc-content">
+          <p class="tc-num">01 / 03</p>
+          <h3 class="tc-title">Rex — The Music</h3>
+          <p class="tc-desc">Sonic storytelling that fuses Afrobeat roots with contemporary production. Rex crafts soundscapes that move bodies and stir souls across borders.</p>
+          <span class="tc-cta" onclick="navigate('music')">Explore The Sound →</span>
+        </div>
+      </div>
+
+      <!-- AFRICAN KING CARD -->
+      <div class="trinity-card tc-kente reveal delay-1" onclick="navigate('kente')" style="cursor:pointer">
+        <div class="tc-kente-stripe"></div>
+        <div class="tc-bg" style="background-image:url('/static/images/kente-shadow.webp');background-size:cover;background-position:center;"></div>
+        <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(212,160,64,.18) 0%,rgba(163,16,16,.15) 40%,rgba(28,0,40,.82) 100%);pointer-events:none;"></div>
+        <div class="tc-icon" style="z-index:4;">👑</div>
+        <div class="tc-content">
+          <p class="tc-num">02 / 03</p>
+          <h3 class="tc-title">Rex — The African King</h3>
+          <p class="tc-desc">Championing the sacred Ghanaian Kente cloth — its patterns, its power, its prestige. Wearable royalty for the modern world, built on ancient wisdom.</p>
+          <span class="tc-cta" onclick="navigate('kente')">Enter The Kingdom →</span>
+        </div>
+      </div>
+
+      <!-- THE CREATOR CARD -->
+      <div class="trinity-card tc-books reveal-right delay-2" onclick="navigate('books')" style="cursor:pointer">
+        <div class="tc-kente-stripe"></div>
+        <div class="tc-bg" style="background-image:url('/static/images/the-market.jpg');background-size:cover;background-position:center top;"></div>
+        <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(61,10,110,.25) 0%,rgba(163,16,16,.18) 40%,rgba(28,0,40,.85) 100%);pointer-events:none;"></div>
+        <div class="tc-icon" style="z-index:4;">🎨</div>
+        <div class="tc-content">
+          <p class="tc-num">03 / 03</p>
+          <h3 class="tc-title">Rex — The Creator</h3>
+          <p class="tc-desc">Illustrations that breathe life into pages. Rex brings stories to vivid existence with a visual language that is unmistakably African, universally resonant.</p>
+          <span class="tc-cta" onclick="navigate('books')">View The Gallery →</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="kente-stripe"></div>
+
+  <!-- STAGE / VIDEO SECTION -->
+  <section class="stage-section adinkra-overlay">
+    <div class="stage-header" style="position:relative;z-index:1">
+      <p class="section-label reveal">On Stage &amp; On Screen</p>
+      <h2 class="section-title reveal delay-1">Rex Live</h2>
+      <p class="section-sub reveal delay-2" style="margin:auto;text-align:center">Step into Rex's world. Watch the artist in his element — performing, creating, and celebrating Ghanaian culture in full motion.</p>
+    </div>
+    <!-- Intro phone — portrait video in phone frame -->
+    <div class="intro-phone-wrap reveal">
+      <div class="intro-phone">
+        <div class="phone-frame">
+          <div class="phone-btn-vol-up"></div>
+          <div class="phone-btn-vol-dn"></div>
+          <div class="phone-btn-power"></div>
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <video controls preload="metadata"
+              poster="https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/intro-p.jpg">
+              <source src="https://res.cloudinary.com/esqfiuib/video/upload/q_auto/intro-p.mp4" type="video/mp4">
+            </video>
+            <div class="phone-home-bar"></div>
+          </div>
+        </div>
+        <p class="intro-caption">This Is Rex</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND BROCHURE -->
+  <section class="brochure-section adinkra-overlay" id="brochure">
+    <div class="brochure-inner" style="position:relative;z-index:1">
+      <a class="brochure-cover reveal-left" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793743560/REX_BOATENG2_-_brand_broch.pdf" target="_blank" rel="noopener" aria-label="Open the Rex brand brochure (PDF)">
+        <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_900/v1793743560/REX_BOATENG2_-_brand_broch.jpg" alt="Rex Means King - Official Brand Brochure cover" loading="lazy">
+      </a>
+      <div class="brochure-text reveal-right">
+        <p class="section-label">Official Brand Brochure</p>
+        <h2 class="section-title">Rex Means King</h2>
+        <p class="brochure-desc">The story, the sound and the symbols behind the brand. Explore the full Rex brand brochure - read it online or keep a copy.</p>
+        <p class="brochure-meta">PDF &middot; 8.5 MB</p>
+        <div class="brochure-actions">
+          <a class="btn-primary" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793743560/REX_BOATENG2_-_brand_broch.pdf" target="_blank" rel="noopener">View Brochure</a>
+          <a class="btn-outline" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:REX_Brand_Brochure/v1793743560/REX_BOATENG2_-_brand_broch.pdf" download>Download PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE DIVIDER -->
+  <div class="quote-divider reveal">
+    <p class="quote-text">Music is the thread, Kente the fabric, illustration the pattern — together they weave the tapestry of my purpose.</p>
+    <p class="quote-attr">— Rex</p>
+  </div>
+
+  <!-- ABOUT STRIP -->
+  <section class="about-strip adinkra-overlay">
+    <div class="about-visual reveal-left" style="position:relative;z-index:1">
+      <div class="about-img-box">
+        <img src="/images/rex-the-musician.jpg" alt="Rex — The Musician" onerror="this.style.display='none';this.parentElement.style.minHeight='400px'">
+        <div class="about-geo"></div>
+      </div>
+    </div>
+    <div class="about-text reveal-right delay-1" style="position:relative;z-index:1">
+      <p class="section-label">The Man Behind The Vision</p>
+      <h2 class="section-title">A Creative<br>Without Limits</h2>
+      <p class="about-body">Rex is a Ghanaian visionary who refuses to be defined by a single craft. Through music production, he tells stories that transcend borders. Through Kente fashion and business, he carries the dignity of African royalty into modern markets. Through book illustration, he gives visual voice to worlds both imagined and real.</p>
+      <p class="about-body">His mission: to penetrate global markets while remaining rooted in the soul of Ghana — using music as the heartbeat that drives it all.</p>
+      <button class="btn-primary" onclick="navigate('music')">Discover Rex's World →</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="kente-stripe" style="margin-bottom:3rem"></div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div>
+        <p class="footer-tagline">Music · Kente · Illustration<br>Ghana to the World.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#" onclick="navigate('home');return false">Home</a>
+        <a href="#" onclick="navigate('music');return false">Rex — The Music</a>
+        <a href="#" onclick="navigate('kente');return false">Rex — The African King</a>
+        <a href="#" onclick="navigate('books');return false">Rex — The Creator</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Spotify</a>
+        <a href="#">SoundCloud</a>
+        <a href="#" onclick="navigate('home');setTimeout(function(){document.getElementById('brochure').scrollIntoView({behavior:'smooth'})},150);return false">Brand Brochure</a>
+        <a href="#" onclick="navigate('books');setTimeout(function(){document.getElementById('yes-series').scrollIntoView({behavior:'smooth'})},150);return false">The YES Series</a>
+        <a href="#">Contact Rex</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Rex — All rights reserved.</p>
+      <p>Made with pride in Ghana 🇬🇭</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== PAGE: MUSIC ======================== -->
+<div id="page-music" class="page">
+  <div class="inner-hero adinkra-overlay">
+    <div class="inner-hero-bg"></div>
+    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(37,0,16,.95) 0%,rgba(37,0,16,.35) 60%,transparent)"></div>
+    <div class="inner-hero-content">
+      <span class="inner-hero-overline">Chapter One</span>
+      <h1 class="inner-hero-title" style="background:linear-gradient(135deg,var(--ivory),var(--scarlet),var(--gold-lt));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Rex — The Music</h1>
+      <p class="inner-hero-sub">Beats built from the soul. Rhythms forged in Ghana's fire.</p>
+    </div>
+  </div>
+  <div class="kente-stripe"></div>
+  <!-- ── PERFORMANCE CAROUSEL ─────────────────────────────────────────────────
+       After uploading Rex's videos to Cloudinary, update the `performances`
+       array in the script below.  The thumbnail URL is auto-generated from the
+       video file — just swap /video/upload/ for
+       /video/upload/so_auto,f_jpg,q_auto,w_800/ and change the extension to .jpg
+  ─────────────────────────────────────────────────────────────────────────── -->
+  <section class="perf-showcase adinkra-overlay">
+    <div style="position:relative;z-index:1">
+      <div class="perf-header">
+        <p class="section-label reveal">Live Performances</p>
+        <h2 class="section-title reveal delay-1">Rex On Stage</h2>
+        <p class="section-sub reveal delay-2">Every show tells a story. Watch Rex command the stage with Afrobeat energy and Ghanaian soul.</p>
+      </div>
+
+      <div class="perf-carousel-wrap reveal">
+        <button class="perf-arrow" onclick="perfPrev()" aria-label="Previous">&#8592;</button>
+        <div class="perf-stage" id="perf-stage"></div>
+        <button class="perf-arrow" onclick="perfNext()" aria-label="Next">&#8594;</button>
+      </div>
+
+      <div class="perf-indicators" id="perf-dots"></div>
+
+      <div style="text-align:center;margin-top:2.5rem">
+        <button class="btn-primary">Stream on Spotify &amp; Apple Music →</button>
+      </div>
+    </div>
+  </section>
+  <!-- DISCOGRAPHY -->
+  <section class="discography adinkra-overlay" id="discography">
+    <div class="disc-head">
+      <p class="section-label reveal">Listen</p>
+      <h2 class="section-title reveal delay-1">The Music</h2>
+      <p class="section-sub reveal delay-2" style="margin:auto;text-align:center">Every release, on every platform. Tap a platform to listen.</p>
+      <div class="stream-row reveal delay-2" id="artist-links" style="justify-content:center"></div>
+    </div>
+    <div class="song-grid" id="song-grid"></div>
+  </section>
+
+  <section class="music-collab adinkra-overlay">
+    <div style="position:relative;z-index:1">
+      <p class="section-label reveal">Behind The Sound</p>
+      <h2 class="section-title reveal delay-1">What Rex Offers</h2>
+      <div class="collab-grid">
+        <div class="collab-card reveal delay-1"><div class="collab-icon">🎛️</div><div class="collab-name">Music Production</div><div class="collab-role">Original beats &amp; soundscapes</div></div>
+        <div class="collab-card reveal delay-2"><div class="collab-icon">🎤</div><div class="collab-name">Artist Features</div><div class="collab-role">Collabs &amp; guest appearances</div></div>
+        <div class="collab-card reveal delay-3"><div class="collab-icon">🎼</div><div class="collab-name">Songwriting</div><div class="collab-role">Lyrics, melody &amp; composition</div></div>
+        <div class="collab-card reveal delay-1"><div class="collab-icon">🎷</div><div class="collab-name">Live Performances</div><div class="collab-role">Stage presence &amp; energy</div></div>
+        <div class="collab-card reveal delay-2"><div class="collab-icon">📻</div><div class="collab-name">Radio / Podcast</div><div class="collab-role">Interviews &amp; brand deals</div></div>
+        <div class="collab-card reveal delay-3"><div class="collab-icon">🌍</div><div class="collab-name">Cultural Fusion</div><div class="collab-role">African sounds, global reach</div></div>
+      </div>
+    </div>
+  </section>
+  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+</div>
+
+<!-- ======================== PAGE: KENTE ======================== -->
+<div id="page-kente" class="page">
+  <div class="inner-hero adinkra-overlay">
+    <div class="inner-hero-bg"></div>
+    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(30,26,0,.95) 0%,rgba(30,26,0,.4) 60%,transparent)"></div>
+    <div class="inner-hero-content">
+      <span class="inner-hero-overline">Chapter Two</span>
+      <h1 class="inner-hero-title">Rex — The African King</h1>
+      <p class="inner-hero-sub">Kente: The cloth of kings. Worn with purpose, shared with the world.</p>
+    </div>
+  </div>
+  <div class="kente-stripe"></div>
+
+  <section class="kente-collection adinkra-overlay">
+    <div style="position:relative;z-index:1">
+      <p class="section-label reveal">The Cloth of Kings</p>
+      <h2 class="section-title reveal delay-1">Kente Collection</h2>
+      <p class="section-sub reveal delay-2">Each pattern tells a story. Each colour carries a meaning. Discover the living art of Ghanaian Kente — reimagined for today's world.</p>
+
+      <!-- ═══════════════════════════════════════════════════════════════════
+           KENTE MOSAIC IMAGE PATHS
+           Each cell has a .km-img-wrap with aspect-ratio set inline.
+           Change the aspect-ratio value on any cell to resize it freely,
+           e.g. style="aspect-ratio:1/1"  →  square
+                style="aspect-ratio:2/1"  →  wide landscape (default for span-2)
+                style="aspect-ratio:3/4"  →  portrait
+                style="aspect-ratio:4/3"  →  gentle landscape
+           To add a new pattern, copy any km-item block and paste it below.
+      ═══════════════════════════════════════════════════════════════════ -->
+      <div class="kente-mosaic reveal">
+
+        <!-- CELL 1 ── wide (span 2) ── aspect-ratio 2/1 keeps row even ── UPDATE PATH ↓ -->
+        <div class="km-item">
+          <div class="km-img-wrap" style="aspect-ratio:2/1">
+            <img src="/static/images/kente-shadow.webp" alt="Royalty Pattern">
+            <div class="km-ph"></div>
+          </div>
+          <div class="km-label">Royalty Pattern</div>
+        </div>
+
+        <!-- CELL 2 ── 1 col ── UPDATE PATH ↓ -->
+        <div class="km-item">
+          <div class="km-img-wrap" style="aspect-ratio:1/1">
+            <img src="/static/images/kente-black-red.jpg" alt="Heritage Weave">
+            <div class="km-ph"></div>
+          </div>
+          <div class="km-label">Heritage Weave</div>
+        </div>
+
+        <!-- CELL 3 ── 1 col ── UPDATE PATH ↓ -->
+        <div class="km-item">
+          <div class="km-img-wrap" style="aspect-ratio:1/1">
+            <img src="/static/images/kente-green-black.jpg" alt="Sacred Cloth">
+            <div class="km-ph"></div>
+          </div>
+          <div class="km-label">Sacred Cloth</div>
+        </div>
+
+        <!-- CELL 4 ── 1 col ── UPDATE PATH ↓ -->
+        <div class="km-item">
+          <div class="km-img-wrap" style="aspect-ratio:1/1">
+            <img src="/static/images/kente-pink.jpg" alt="Gold Standard">
+            <div class="km-ph"></div>
+          </div>
+          <div class="km-label">Gold Standard</div>
+        </div>
+
+        <!-- CELL 5 ── wide (span 2) ── aspect-ratio 2/1 ── UPDATE PATH ↓ -->
+        <div class="km-item">
+          <div class="km-img-wrap" style="aspect-ratio:2/1">
+            <img src="/static/images/kente-new-1.jpg" alt="Modern Fusion">
+            <div class="km-ph"></div>
+          </div>
+          <div class="km-label">Modern Fusion</div>
+        </div>
+
+        <!-- CELL 6 ── 1 col ── UPDATE PATH ↓ -->
+        <div class="km-item">
+          <div class="km-img-wrap" style="aspect-ratio:1/1">
+            <img src="/static/images/kente-red.jpg" alt="Classic Ashanti">
+            <div class="km-ph"></div>
+          </div>
+          <div class="km-label">Classic Ashanti</div>
+        </div>
+
+          <div class="km-item">
+          <div class="km-img-wrap" style="aspect-ratio:4/3">
+            <img src="/static/images/rex-in-chair.png" alt="Classic Ashanti">
+            <div class="km-ph"></div>
+          </div>
+          <div class="km-label">Rex In Chair</div>
+        </div>
+
+          <div class="km-item">
+          <div class="km-img-wrap" style="aspect-ratio:3/3">
+            <img src="/static/images/k-yellow-rex.jpg" alt="Classic Ashanti">
+            <div class="km-ph"></div>
+          </div>
+          <div class="km-label">Yellow Kente Design</div>
+        </div>
+
+          <div class="km-item">
+          <div class="km-img-wrap" style="aspect-ratio:3/3">
+            <img src="/static/images/k-blue-rex.jpg" alt="Classic Ashanti">
+            <div class="km-ph"></div>
+          </div>
+          <div class="km-label">Blue Kente Design</div>
+        </div>
+
+        <!-- ── ADD MORE CELLS BELOW ─────────────────────────────────────────
+             <div class="km-item">
+               <div class="km-img-wrap" style="aspect-ratio:1/1">
+                 <img src="/static/images/your-kente.jpg" alt="Pattern Name">
+                 <div class="km-ph"></div>
+               </div>
+               <div class="km-label">Pattern Name</div>
+             </div>
+        ──────────────────────────────────────────────────────────────────── -->
+
+      </div>
+    </div>
+  </section>
+
+  <section class="kente-info adinkra-overlay">
+    <div class="kente-heritage reveal-left" style="position:relative;z-index:1">
+      <h3>Why Kente?</h3>
+      <p>Kente is more than fabric — it is identity, history, and pride woven into every thread. Originating with the Ashanti and Ewe peoples of Ghana, Kente patterns are a language of their own, communicating status, occasion, and philosophy.</p>
+      <p>Rex's mission is to carry this royal tradition into global fashion, business, and cultural conversations — ensuring the world recognises Kente not just as beautiful cloth, but as living heritage.</p>
+      <div class="kente-stat">
+        <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">Patterns Available</span></div>
+        <div class="stat-item"><span class="stat-num">5★</span><span class="stat-label">Artisan Quality</span></div>
+        <div class="stat-item"><span class="stat-num">GH</span><span class="stat-label">Made in Ghana</span></div>
+      </div>
+    </div>
+    <div class="kente-shop-strip reveal-right delay-1" style="position:relative;z-index:1">
+      <h3 style="font-family:'Cinzel',serif;color:var(--gold-lt);margin-bottom:1.2rem;font-size:1.1rem;letter-spacing:.05em">Shop &amp; Commission</h3>
+      <div class="kshop-btn">👔 Browse Kente Collections</div>
+      <div class="kshop-btn">✂️ Custom Commissions</div>
+      <div class="kshop-btn">🎁 Corporate &amp; Event Gifting</div>
+      <div class="kshop-btn">📦 Worldwide Shipping Available</div>
+      <div class="kshop-btn">📞 Book a Consultation with Rex</div>
+    </div>
+  </section>
+  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+</div>
+
+<!-- ======================== PAGE: BOOKS (ILLUSTRATIONS) ======================== -->
+<div id="page-books" class="page">
+  <div class="inner-hero adinkra-overlay">
+    <div class="inner-hero-bg"></div>
+    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(20,0,37,.95) 0%,rgba(20,0,37,.4) 60%,transparent)"></div>
+    <div class="inner-hero-content">
+      <span class="inner-hero-overline">Chapter Three</span>
+      <h1 class="inner-hero-title">Rex — The Creator</h1>
+      <p class="inner-hero-sub">Pen to world. African visions brought to vivid life.</p>
+    </div>
+  </div>
+  <div class="kente-stripe"></div>
+
+  <section class="illus-filters adinkra-overlay reveal">
+    <div style="position:relative;z-index:1">
+      <p class="section-label">The Gallery</p>
+      <h2 class="section-title reveal delay-1">Illustration Works</h2>
+      <p class="section-sub reveal delay-2">A visual language rooted in Ghana's colours, myths and modernity. Each piece is an original exploration — character, culture, and craft distilled onto the page.</p>
+      <div class="filter-tabs">
+        <button class="ftab active">All Works</button>
+        <button class="ftab">Characters</button>
+        <button class="ftab">Landscapes</button>
+        <button class="ftab">Cultural</button>
+        <button class="ftab">Afrofuturism</button>
+        <button class="ftab">Children's</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED ILLUSTRATION -->
+  <section class="illus-featured reveal">
+    <div class="featured-frame">
+      <div class="featured-art">
+        <div class="featured-art-fallback">
+          <span>Add image at /static/images/african-king-animals.jpg</span>
+        </div>
+        <img src="/static/images/african-king-animals.jpg"
+             alt="African King &amp; Animals — Rex Illustration"
+             onerror="this.style.opacity='0'"
+             style="position:absolute;inset:0;z-index:1;">
+        <div class="featured-caption">
+          <div>
+            <h3>African King &amp; Animals</h3>
+            <p>Character Illustration · Mixed Media · 2024</p>
+          </div>
+          <span class="featured-tag">Featured Work</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="illus-styles reveal">
+    <div class="style-chip"><div class="style-chip-dot" style="background:#A31010"></div><div class="style-chip-name">Afro-Cultural</div></div>
+    <div class="style-chip"><div class="style-chip-dot" style="background:#D4A040"></div><div class="style-chip-name">Bold Line Art</div></div>
+    <div class="style-chip"><div class="style-chip-dot" style="background:#3D0A6E"></div><div class="style-chip-name">Afrofuturism</div></div>
+    <div class="style-chip"><div class="style-chip-dot" style="background:#CC2530"></div><div class="style-chip-name">Character Design</div></div>
+    <div class="style-chip"><div class="style-chip-dot" style="background:#F5CE60"></div><div class="style-chip-name">Children's Illustration</div></div>
+  </div>
+
+  <!-- MASONRY GALLERY — update src paths as illustrations become available -->
+  <section class="illus-gallery adinkra-overlay">
+    <div style="position:relative;z-index:1">
+      <p class="section-label reveal">Portfolio</p>
+      <h2 class="section-title reveal delay-1">Selected Illustrations</h2>
+      <div class="masonry-grid" style="margin-top:2.5rem">
+
+        <!-- 01 · The Caterpillar And The Ant · portrait tall  ── UPDATE PATH ↓ -->
+        <div class="illus-item reveal delay-1">
+          <div class="illus-img-wrap" style="aspect-ratio:400/520">
+            <img src="/static/images/cat-and-ant.jpg" alt="The Caterpillar And The Ant" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
+            <div class="illus-ph"><span class="illus-ph-num">01</span><span class="illus-ph-label">The Caterpillar And The Ant</span><span class="illus-ph-hint">cat-and-ant.jpg</span></div>
+          </div>
+          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">The Caterpillar And The Ant</div><div class="illus-overlay-cat">Character · Children's</div></div>
+        </div>
+
+        <!-- 02 · The Market Woman · landscape  ── UPDATE PATH ↓ -->
+        <div class="illus-item reveal delay-2">
+          <div class="illus-img-wrap" style="aspect-ratio:400/280">
+            <img src="/static/images/the-market.jpg" alt="The Market Woman" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
+            <div class="illus-ph"><span class="illus-ph-num">02</span><span class="illus-ph-label">The Market Woman</span><span class="illus-ph-hint">the-market.jpg</span></div>
+          </div>
+          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">The Market Woman</div><div class="illus-overlay-cat">Landscape · Cityscape</div></div>
+        </div>
+
+        <!-- 03 · A King Is Born · portrait tall  ── UPDATE PATH ↓ -->
+        <div class="illus-item reveal delay-3">
+          <div class="illus-img-wrap" style="aspect-ratio:400/560">
+            <img src="/static/images/a-king-is-born.jpg" alt="A King Is Born" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
+            <div class="illus-ph"><span class="illus-ph-num">03</span><span class="illus-ph-label">A King Is Born</span><span class="illus-ph-hint">a-king-is-born.jpg</span></div>
+          </div>
+          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">A King Is Born</div><div class="illus-overlay-cat">Cultural · Symbolic</div></div>
+        </div>
+
+        <!-- 04 · African Woman · portrait very tall  ── UPDATE PATH ↓ -->
+        <div class="illus-item reveal delay-1">
+          <div class="illus-img-wrap" style="aspect-ratio:400/560">
+            <img src="/static/images/african-woman.jpg" alt="African Woman" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
+            <div class="illus-ph"><span class="illus-ph-num">04</span><span class="illus-ph-label">African Woman</span><span class="illus-ph-hint">african-woman.jpg</span></div>
+          </div>
+          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">African Woman</div><div class="illus-overlay-cat">Character · Afrofuturism</div></div>
+        </div>
+
+        <!-- 05 · Free Style · landscape  ── UPDATE PATH ↓ -->
+        <div class="illus-item reveal delay-2">
+          <div class="illus-img-wrap" style="aspect-ratio:400/360">
+            <img src="/static/images/free-style.jpg" alt="The Art" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
+            <div class="illus-ph"><span class="illus-ph-num">05</span><span class="illus-ph-label">The Art</span><span class="illus-ph-hint">free-style.jpg</span></div>
+          </div>
+          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">The Art</div><div class="illus-overlay-cat">Landscape · Nature</div></div>
+        </div>
+
+        <!-- 06 · The Tree Of Life · portrait  ── UPDATE PATH ↓ -->
+        <div class="illus-item reveal delay-3">
+          <div class="illus-img-wrap" style="aspect-ratio:400/500">
+            <img src="/static/images/the-tree.jpg" alt="The Tree Of Life" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
+            <div class="illus-ph"><span class="illus-ph-num">06</span><span class="illus-ph-label">The Tree Of Life</span><span class="illus-ph-hint">the-tree.jpg</span></div>
+          </div>
+          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">The Tree Of Life</div><div class="illus-overlay-cat">Children's · Cultural</div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- YES SERIES -->
+  <section class="yes-section adinkra-overlay" id="yes-series">
+    <div class="yes-head">
+      <p class="section-label reveal">The Stories</p>
+      <h2 class="section-title reveal delay-1">The YES Series</h2>
+      <p class="section-sub reveal delay-2" style="margin:auto;text-align:center">Two parts, one story. Tap a cover to read it, or download your copy.</p>
+    </div>
+    <div class="yes-grid">
+      <div class="yes-card reveal delay-1">
+        <a class="yes-cover" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener" aria-label="Open YES Series Part One (PDF)">
+          <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_700/v1793801786/YES_STORIES_COVER_pt_1.jpg" alt="YES Series Part One cover" loading="lazy">
+        </a>
+        <p class="yes-part">Part One</p>
+        <div class="yes-actions">
+          <a class="btn-primary" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener">Read</a>
+          <a class="btn-outline" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:YES_Series_Part_One/v1793801786/YES_STORIES_COVER_pt_1.pdf" download>Download</a>
+        </div>
+      </div>
+      <div class="yes-card reveal delay-2">
+        <a class="yes-cover" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener" aria-label="Open YES Series Part Two (PDF)">
+          <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_700/v1793801793/YES_STORIES_COVER_pt2.jpg" alt="YES Series Part Two cover" loading="lazy">
+        </a>
+        <p class="yes-part">Part Two</p>
+        <div class="yes-actions">
+          <a class="btn-primary" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener">Read</a>
+          <a class="btn-outline" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:YES_Series_Part_Two/v1793801793/YES_STORIES_COVER_pt2.pdf" download>Download</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="books-process adinkra-overlay">
+    <div style="position:relative;z-index:1">
+      <p class="section-label reveal">Behind The Art</p>
+      <h2 class="section-title reveal delay-1">Rex's Creative Process</h2>
+      <div class="process-steps">
+        <div class="pstep reveal delay-1" data-step="1"><div class="pstep-icon">🌱</div><div class="pstep-title">Concept &amp; Vision</div><div class="pstep-desc">Every illustration begins with a story — exploring themes, emotion and cultural context before a single line is drawn.</div></div>
+        <div class="pstep reveal delay-2" data-step="2"><div class="pstep-icon">✏️</div><div class="pstep-title">Sketch &amp; Explore</div><div class="pstep-desc">Rough sketches give freedom. Rex explores character, composition and colour in loose, expressive form.</div></div>
+        <div class="pstep reveal delay-3" data-step="3"><div class="pstep-icon">🎨</div><div class="pstep-title">Colour &amp; Culture</div><div class="pstep-desc">A palette rooted in Ghanaian tradition — the bold reds, golds and deep purples of the royal palette bring each piece alive.</div></div>
+        <div class="pstep reveal delay-4" data-step="4"><div class="pstep-icon">🖼️</div><div class="pstep-title">Deliver &amp; Display</div><div class="pstep-desc">Final artwork delivered print-ready, publication-ready, and exhibition-ready — for books, galleries and brands worldwide.</div></div>
+      </div>
+      <div style="text-align:center;margin-top:3rem"><button class="btn-primary" onclick="openCommission()">Commission an Illustration →</button></div>
+    </div>
+  </section>
+  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+</div>
+
+
+<!-- Commission Modal -->
+<div id="commission-modal" style="display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:1rem;">
+  <div style="background:linear-gradient(145deg,#1c0028,#280840);border:1px solid rgba(212,160,64,.45);padding:2.5rem 2rem;max-width:400px;width:100%;position:relative;text-align:center;">
+    <button onclick="closeCommission()" style="position:absolute;top:1rem;right:1.2rem;background:none;border:none;color:rgba(212,160,64,.7);font-size:1.3rem;cursor:pointer;line-height:1;">✕</button>
+    <p style="font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.35em;color:var(--gold-lt);margin-bottom:.8rem;opacity:.85">GET IN TOUCH</p>
+    <h3 style="font-family:'Cinzel',serif;font-size:1.3rem;color:var(--ivory);margin-bottom:.6rem;letter-spacing:.04em">Commission an Illustration</h3>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--parchment);opacity:.78;margin-bottom:2rem;line-height:1.65">Choose how you'd like to reach Rex and begin your creative journey.</p>
+    <div style="display:flex;flex-direction:column;gap:.85rem;">
+      <!-- WhatsApp -->
+      <a href="https://wa.me/233555296608?text=Hi%20Rex%2C%20I%20would%20like%20to%20Commission%20an%20illustration."
+         target="_blank"
+         style="display:flex;align-items:center;justify-content:center;gap:.75rem;padding:.95rem 1.5rem;background:linear-gradient(135deg,#25D366,#128C7E);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.18em;color:#fff;text-decoration:none;transition:opacity .3s;border:none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WHATSAPP REX
+      </a>
+      <!-- Email -->
+      <a href="mailto:?subject=Commission%20an%20Illustration&body=Hi%20Rex%2C%20I%20would%20like%20to%20Commission%20an%20illustration."
+         style="display:flex;align-items:center;justify-content:center;gap:.75rem;padding:.95rem 1.5rem;background:transparent;border:1px solid rgba(212,160,64,.45);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.18em;color:var(--gold-lt);text-decoration:none;transition:all .3s;">
+        ✉ EMAIL REX
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div id="video-modal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);align-items:center;justify-content:center;">
+  <div style="max-width:800px;width:90%;position:relative">
+    <div style="aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,160,64,.4)">
+      <p style="font-family:'Cinzel',serif;color:var(--gold-lt);letter-spacing:.2em;font-size:.8rem;text-align:center;padding:2rem">EMBED YOUR VIDEO HERE<br><br><span style="font-size:.7rem;opacity:.6;font-family:'Raleway',sans-serif">Replace this placeholder with an iframe embed from YouTube, Vimeo, or your own video host.</span></p>
+    </div>
+    <button onclick="closeVideo()" style="position:absolute;top:-40px;right:0;background:none;border:1px solid var(--gold);color:var(--gold-lt);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.2em;padding:.4rem 1rem;cursor:pointer;">✕ CLOSE</button>
+  </div>
+</div>
+
+<script>
+const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+const cur  = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+if (isTouch) { cur.style.display='none'; ring.style.display='none'; document.body.style.cursor='auto'; }
+if (!isTouch) {
+  document.addEventListener('mousemove', e => {
+    cur.style.left=e.clientX+'px'; cur.style.top=e.clientY+'px';
+    ring.style.left=e.clientX+'px'; ring.style.top=e.clientY+'px';
+  });
+  document.querySelectorAll('a,button,.trinity-badge,.tc-cta,.track-item,.collab-card,.kshop-btn,.km-item,.trinity-card,.nav-logo,.illus-item,.featured-frame,.ftab,.style-chip').forEach(el => {
+    el.addEventListener('mouseenter', () => { cur.style.width='18px'; cur.style.height='18px'; cur.style.background='var(--gold-lt)'; ring.style.width='54px'; ring.style.height='54px'; });
+    el.addEventListener('mouseleave', () => { cur.style.width='12px'; cur.style.height='12px'; cur.style.background='var(--gold)'; ring.style.width='36px'; ring.style.height='36px'; });
+  });
+}
+
+function makeParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['#A31010','#CC2530','#D4A040','#F5CE60','#3D0A6E','#5a0a90'];
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 5 + 2;
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*10}s;`;
+    container.appendChild(p);
+  }
+}
+makeParticles();
+
+let currentPage = 'home';
+function navigate(page) {
+  // Pause any performance video when leaving the music page
+  document.querySelectorAll('#perf-stage video').forEach(v => { v.pause(); });
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.remove('active-nav');
+    if (a.dataset.page === page) a.classList.add('active-nav');
+  });
+  document.body.dataset.page = page;
+  window.scrollTo(0, 0);
+  currentPage = page;
+  initReveal();
+  // Initialise carousel when entering the music page
+  if (page === 'music') renderPerf();
+}
+function scrollToTrinity() { document.getElementById('trinity')?.scrollIntoView({ behavior: 'smooth' }); }
+function toggleMobile() {
+  const m = document.getElementById('mobile-menu');
+  m.style.display = m.style.display === 'none' ? 'block' : 'none';
+}
+
+const observers = {};
+function initReveal() {
+  if (observers[currentPage]) { observers[currentPage].disconnect(); delete observers[currentPage]; }
+  const els = document.querySelectorAll('#page-' + currentPage + ' .reveal, #page-' + currentPage + ' .reveal-left, #page-' + currentPage + ' .reveal-right');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => { if (!el.classList.contains('visible')) obs.observe(el); });
+  observers[currentPage] = obs;
+}
+
+function openCommission()  { document.getElementById('commission-modal').style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+function closeCommission() { document.getElementById('commission-modal').style.display = 'none'; document.body.style.overflow = ''; }
+document.getElementById('commission-modal').addEventListener('click', function(e) { if (e.target === this) closeCommission(); });
+
+function openVideo()  { document.getElementById('video-modal').style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+function closeVideo() { document.getElementById('video-modal').style.display = 'none'; document.body.style.overflow = ''; }
+document.getElementById('video-modal').addEventListener('click', function(e) { if (e.target === this) closeVideo(); });
+
+document.querySelectorAll('.ftab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelectorAll('.illus-item').forEach((item, i) => {
+      item.style.opacity = '0'; item.style.transform = 'scale(0.95)';
+      setTimeout(() => { item.style.opacity='1'; item.style.transform='scale(1)'; item.style.transition='opacity .4s ease, transform .4s ease'; }, i*60+80);
+    });
+  });
+});
+
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.background = window.scrollY > 50 ? 'rgba(28,0,40,0.99)' : 'rgba(28,0,40,0.96)';
+});
+
+/* ── PERFORMANCE CAROUSEL ───────────────────────────────────────────────────
+   Add more objects to this array as Rex uploads new performances.
+   Cloudinary auto-generates the thumbnail from the video — no separate
+   image upload needed. Just change the file extension to .jpg and add
+   so_auto,f_jpg,q_auto,w_800 to the transformation segment.
+   MOV files are served as MP4 by Cloudinary — just change the extension.
+*/
+/* ── HOW TO ADD A PERFORMANCE ─────────────────────────────────────────────
+   Copy one of the objects below and fill in your values.
+   mode: 'phone'  → portrait video → renders inside a phone frame  (9:16)
+   mode: 'tablet' → landscape video → renders inside a tablet frame (16:9)
+   The carousel picks the right frame automatically from the mode flag.
+──────────────────────────────────────────────────────────────────────── */
+const performances = [
+  {
+    title: 'Performance In Washington DC',
+    meta:  'Washington · 2026',
+    mode:  'phone',                    // ← portrait video
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/staircase-shot-p.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/staircase-shot-p.jpg',
+  },
+  {
+    title: 'Performance at Zen Garden',
+    meta:  'Accra · 2025',
+    mode:  'phone',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-2-p.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-2-p.jpg',
+  },
+  {
+    title: 'Master of the Tambourine',
+    meta:  'Accra · 2025',
+    mode:  'tablet',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/rem-tamborine-L.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/rem-tamborine-L.jpg',
+  },
+  {
+    title: 'Rex with a Fan',
+    meta:  'Accra · 2025',
+    mode:  'phone',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-lady-p.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-lady-p.jpg',
+  },
+  {
+    title: 'Thriller Series',
+    meta:  'Accra · 2025',
+    mode:  'tablet',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-triller-L.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-triller-L.jpg',
+  },
+  {
+    title: 'Somewhere In Accra',
+    meta:  'Accra · 2025',
+    mode:  'phone',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-2-p.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-2-p.jpg',
+  },
+  // ── TEMPLATE — copy + paste for new performances ──────────────────────
+  // {
+  //   title: 'Performance Title',
+  //   meta:  'City · Year',
+  //   mode:  'phone',               // 'phone' (portrait) | 'tablet' (landscape)
+  //   video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/FILENAME.mp4',
+  //   thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/FILENAME.jpg',
+  // },
+];
+
+let perfIndex = 0;
+
+/* ── Phone frame builders ─────────────────────────────────────────────── */
+function buildPhoneActive(p) {
+  return `<div class="perf-card perf-active" data-mode="phone">
+    <div class="phone-frame">
+      <div class="phone-btn-vol-up"></div>
+      <div class="phone-btn-vol-dn"></div>
+      <div class="phone-btn-power"></div>
+      <div class="phone-screen">
+        <div class="phone-notch"></div>
+        <video controls preload="metadata" poster="${p.thumb}">
+          <source src="${p.video}" type="video/mp4">
+        </video>
+        <div class="phone-home-bar"></div>
+      </div>
+    </div>
+    <div class="perf-card-info">
+      <p class="perf-card-title">${p.title}</p>
+      <p class="perf-card-meta">${p.meta}</p>
+    </div>
+  </div>`;
+}
+
+function buildPhoneSide(p, idx, side) {
+  return `<div class="perf-card perf-side perf-side-${side}" data-mode="phone" onclick="goToPerf(${idx})" title="${p.title}">
+    <div class="phone-frame">
+      <div class="phone-btn-vol-up"></div>
+      <div class="phone-btn-vol-dn"></div>
+      <div class="phone-btn-power"></div>
+      <div class="phone-screen">
+        <div class="phone-notch"></div>
+        <div class="perf-thumb">
+          <img src="${p.thumb}" alt="${p.title}" loading="lazy">
+          <div class="perf-thumb-overlay"><div class="perf-thumb-play"></div></div>
+        </div>
+        <div class="phone-home-bar"></div>
+      </div>
+    </div>
+    <div class="perf-card-info">
+      <p class="perf-card-title">${p.title}</p>
+      <p class="perf-card-meta">${p.meta}</p>
+    </div>
+  </div>`;
+}
+
+/* ── Tablet frame builders ────────────────────────────────────────────── */
+function buildTabletActive(p) {
+  return `<div class="perf-card perf-active" data-mode="tablet">
+    <div class="tablet-frame">
+      <div class="tablet-btn-pwr"></div>
+      <div class="tablet-btn-vol-up"></div>
+      <div class="tablet-btn-vol-dn"></div>
+      <div class="tablet-spkr tablet-spkr-left"><span></span><span></span><span></span></div>
+      <div class="tablet-spkr tablet-spkr-right"><span></span><span></span><span></span></div>
+      <div class="tablet-cam"></div>
+      <div class="tablet-screen">
+        <video controls preload="metadata" poster="${p.thumb}">
+          <source src="${p.video}" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <div class="perf-card-info">
+      <p class="perf-card-title">${p.title}</p>
+      <p class="perf-card-meta">${p.meta}</p>
+    </div>
+  </div>`;
+}
+
+function buildTabletSide(p, idx, side) {
+  return `<div class="perf-card perf-side perf-side-${side}" data-mode="tablet" onclick="goToPerf(${idx})" title="${p.title}">
+    <div class="tablet-frame">
+      <div class="tablet-spkr tablet-spkr-left"><span></span><span></span></div>
+      <div class="tablet-spkr tablet-spkr-right"><span></span><span></span></div>
+      <div class="tablet-screen">
+        <div class="perf-thumb">
+          <img src="${p.thumb}" alt="${p.title}" loading="lazy">
+          <div class="perf-thumb-overlay"><div class="perf-thumb-play"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="perf-card-info">
+      <p class="perf-card-title">${p.title}</p>
+      <p class="perf-card-meta">${p.meta}</p>
+    </div>
+  </div>`;
+}
+
+/* ── Dispatchers — pick frame based on p.mode ─────────────────────────── */
+function buildActiveCard(p) {
+  return p.mode === 'tablet' ? buildTabletActive(p) : buildPhoneActive(p);
+}
+function buildSideCard(p, idx, side) {
+  return p.mode === 'tablet' ? buildTabletSide(p, idx, side) : buildPhoneSide(p, idx, side);
+}
+
+function renderPerf() {
+  const stage = document.getElementById('perf-stage');
+  const dots  = document.getElementById('perf-dots');
+  if (!stage) return;
+
+  stage.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; });
+
+  const total = performances.length;
+  const prev  = (perfIndex - 1 + total) % total;
+  const next  = (perfIndex + 1) % total;
+
+  stage.innerHTML =
+    buildSideCard(performances[prev],        prev, 'left')  +
+    buildActiveCard(performances[perfIndex])                  +
+    buildSideCard(performances[next],        next, 'right');
+
+  if (dots) {
+    dots.innerHTML = performances.map((_, i) =>
+      `<button class="perf-dot${i === perfIndex ? ' active' : ''}"
+               onclick="goToPerf(${i})" aria-label="Performance ${i + 1}"></button>`
+    ).join('');
+  }
+}
+
+function goToPerf(idx) {
+  document.querySelectorAll('#perf-stage video').forEach(v => { v.pause(); });
+  perfIndex = ((idx % performances.length) + performances.length) % performances.length;
+  renderPerf();
+}
+function perfPrev() { goToPerf(perfIndex - 1); }
+function perfNext() { goToPerf(perfIndex + 1); }
+
+// Keyboard navigation (left/right arrows) when on music page
+document.addEventListener('keydown', e => {
+  if (document.body.dataset.page !== 'music') return;
+  if (e.key === 'ArrowLeft')  perfPrev();
+  if (e.key === 'ArrowRight') perfNext();
+});
+
+/* ── ADINKRA SCATTER ────────────────────────────────────────────────────────
+   Cycles through all 5 symbols, places 8 per .adinkra-overlay section.
+   Opacity 0.12–0.28: clearly visible without being distracting.
+   Add more SVG filenames to adinkraSymbols[] to include additional symbols. */
+const adinkraSymbols = [
+  '/static/images/akoma.svg',
+  '/static/images/akoben.svg',
+  '/static/images/gye-nyame.svg',
+  '/static/images/adinkrahene.svg',
+  '/static/images/aban.svg'
+];
+function scatterAdinkra(containerEl, count) {
+  containerEl.style.position = 'relative';
+  for (let i = 0; i < count; i++) {
+    const img = document.createElement('img');
+    img.src = adinkraSymbols[i % adinkraSymbols.length];
+    const size = 28 + Math.random() * 52;
+    img.style.cssText = [
+      'position:absolute',
+      `width:${size}px`,
+      `left:${5 + Math.random() * 85}%`,
+      `top:${5 + Math.random() * 85}%`,
+      `opacity:${(0.12 + Math.random() * 0.16).toFixed(2)}`,
+      `transform:rotate(${Math.random() * 360}deg)`,
+      'pointer-events:none',
+      'z-index:0',
+      'user-select:none',
+      'transition:opacity 0.6s ease'
+    ].join(';');
+    containerEl.appendChild(img);
+  }
+}
+document.querySelectorAll('.adinkra-overlay').forEach(el => scatterAdinkra(el, 8));
+
+window.addEventListener('load', () => {
+  initReveal();
+  renderPerf(); // initialise carousel (runs even if music page is hidden — safe)
+});
+</script>
+
+<script>
+/* ======= RELEASES & STREAMING LINKS - edit here only =======
+   Leave a link as '' and its button is hidden automatically.
+   Add every song to `songs` (newest first). The first one is shown in What's New. */
+const ARTIST_LINKS = {
+  'Spotify':       '',   // Rex Music artist page on Spotify
+  'Apple Music':   '',   // Rex Music artist page on Apple Music
+  'YouTube Music': '',   // Rex Music artist page on YouTube Music
+  'Audiomack':     ''
+};
+const songs = [
+  {
+    title: 'Odo Mu Anigye',
+    year: '2026',
+    cover: '/static/images/odo-mu-anigye.webp',
+    blurb: "Rex's brand new single is out now. Stream it on your favourite platform.",
+    links: {
+      'Spotify':       'https://open.spotify.com/track/23qTOQrUAAWSS07k7rlytS',
+      'Apple Music':   'https://music.apple.com/us/song/odo-mu-anigye/6823618031',
+      'YouTube Music': 'https://music.youtube.com/playlist?list=OLAK5uy_nJ1eeWAObq3NzUAYROiXTkgOiMy3ds-rQ&si=ojXpjhWHr9xr9mD-',
+      'Audiomack':     ''
+    }
+  },
+   {
+    title: 'Bad Boy',
+    year: '2026',
+    cover: '/static/images/bad-boy.webp',
+    blurb: "Rex's brand new single is out now. Stream it on your favourite platform.",
+    links: {
+      'Spotify':       'https://open.spotify.com/track/5agIYPs5kJPYckTgPh8obc?si=5b91c28592e74768',
+      'Apple Music':   'https://music.apple.com/us/song/bad-boi/1739375388',
+      'YouTube Music': '',
+      'Audiomack':     'https://audiomack.com/rexxx-music-1/song/bad-boi'
+    }
+  }
+];
+const ICONS = {
+  'Spotify': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.6 9.3c3.6-1 7.5-.7 10.8 1.1M7.4 12.7c3-.8 6-.5 8.7 1M8.2 15.8c2.3-.6 4.7-.4 6.7.8"/></svg>',
+  'Apple Music': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/></svg>',
+  'YouTube Music': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.8"/><path class="solid" d="M10.6 9.8v4.4l3.7-2.2z"/></svg>',
+  'Audiomack': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>'
+};
+function renderLinks(el, links, primaryFirst) {
+  if (!el) return;
+  let i = 0;
+  Object.keys(links).forEach(function (name) {
+    if (!links[name]) return;
+    const a = document.createElement('a');
+    a.className = 'stream-btn' + (primaryFirst && i === 0 ? ' primary' : '');
+    a.href = links[name]; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('data-p', name);
+    a.setAttribute('aria-label', 'Listen on ' + name);
+    a.title = name;
+    a.innerHTML = ICONS[name] || name;
+    el.appendChild(a); i++;
+  });
+}
+(function initReleases() {
+  const s = songs[0];
+  if (s) {
+    const c = document.getElementById('wn-cover'); if (c) c.src = s.cover;
+    const t = document.getElementById('wn-title'); if (t) t.textContent = s.title;
+    const d = document.getElementById('wn-desc'); if (d) d.textContent = s.blurb;
+    renderLinks(document.getElementById('wn-links'), s.links, true);
+  }
+  renderLinks(document.getElementById('artist-links'), ARTIST_LINKS, false);
+  const grid = document.getElementById('song-grid');
+  if (grid) songs.forEach(function (song) {
+    const card = document.createElement('div');
+    card.className = 'song-card reveal';
+    const img = document.createElement('img');
+    img.className = 'song-cover'; img.src = song.cover; img.alt = song.title + ' cover art'; img.loading = 'lazy';
+    const h = document.createElement('div'); h.className = 'song-title'; h.textContent = song.title;
+    const y = document.createElement('div'); y.className = 'song-year'; y.textContent = song.year;
+    const row = document.createElement('div'); row.className = 'stream-row';
+    renderLinks(row, song.links, false);
+    card.append(img, h, y, row); grid.appendChild(card);
+    card.classList.add('visible');
+  });
+})();
+</script>
+</body>
+</html>
