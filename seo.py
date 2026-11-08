@@ -13,8 +13,14 @@ OG_IMAGE = SITE + "/static/images/rex-main-logo-nbg.webp"
 TEMPLATE = Path("templates/index.html")
 
 # Real profiles only. Add the Spotify / Apple Music / YouTube artist URLs here when you have them.
+# SAME_AS = [
+#     "https://www.instagram.com/_rexmeansking/",
+# ]
 SAME_AS = [
     "https://www.instagram.com/_rexmeansking/",
+    "https://open.spotify.com/artist/3UqdRlGOC1RShlcC3uhJHv",
+    "https://music.apple.com/us/artist/rexxx-music/1739375387",
+    "https://www.youtube.com/@Officialrexxxmusic",
 ]
 
 PAGES = {
