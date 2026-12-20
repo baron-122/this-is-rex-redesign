@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="SshConfigs">
-    <configs>
-      <sshConfig host="46.101.63.158" id="d7273ff4-6edd-4d35-bd72-c6e5c2a8fcd9" keyPath="$USER_HOME$/.ssh/baron-ssh" port="22" nameFormat="DESCRIPTIVE" username="baron" useOpenSSHConfig="true" />
-    </configs>
-  </component>
-</project>
