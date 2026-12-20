@@ -1034,7 +1034,7 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
   --border:   rgba(242,235,221,.14);
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--x-bg); }
 body {
   background: var(--x-bg);
   color: var(--x-text);
@@ -1077,6 +1077,7 @@ nav {
   transition: background-color .35s var(--x-ease), backdrop-filter .35s var(--x-ease);
 }
 nav::after { display: none !important; }
+body:not(.x-scrolled) nav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .nav-logo img { height: 44px !important; }
 .nav-links { gap: 2.2rem !important; }
@@ -1275,12 +1276,12 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
 }
 
 /* ---------- 1 · COVER ---------- */
-#page-home section.x-cover { padding: 0; height: 100svh; min-height: 560px; overflow: hidden; background: #0b1a3a; }
+#page-home section.x-cover { padding: 0; height: 100vh; height: 100lvh; min-height: 560px; overflow: hidden; background: #0b1a3a; }
 .x-cover picture, .x-cover img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .x-cover img { object-fit: cover; object-position: 50% 14%; transform: scale(1.08); animation: x-settle 2.4s var(--x-ease) forwards; }
 .x-cover::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: 1; background: linear-gradient(rgba(13,11,9,.55), rgba(13,11,9,0)); pointer-events: none; }
-.x-cover::after { content: ""; position: absolute; inset: auto 0 0 0; height: 140px; z-index: 1; background: linear-gradient(rgba(13,11,9,0), var(--x-bg)); pointer-events: none; }
-.x-cover-cue { position: absolute; z-index: 2; left: 50%; bottom: 1.75rem; translate: -50% 0; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(242,235,221,.5); background: rgba(13,11,9,.25); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--x-text); display: grid; place-items: center; opacity: 0; animation: x-in .8s var(--x-ease) 1.2s forwards, x-bob 2.4s var(--x-ease-io) 2s infinite; }
+.x-cover::after { content: ""; position: absolute; inset: auto 0 0 0; height: 90px; z-index: 1; background: linear-gradient(rgba(13,11,9,0), rgba(13,11,9,.55)); pointer-events: none; }
+.x-cover-cue { position: absolute; z-index: 2; left: 50%; bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px) + (100lvh - 100svh)); translate: -50% 0; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(242,235,221,.5); background: rgba(13,11,9,.25); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--x-text); display: grid; place-items: center; opacity: 0; animation: x-in .8s var(--x-ease) 1.2s forwards, x-bob 2.4s var(--x-ease-io) 2s infinite; }
 .x-cover-cue svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes x-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
@@ -1288,7 +1289,8 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
 .x-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .x-intro-text { grid-column: 1; grid-row: 1; }
 .x-slides { grid-column: 2; grid-row: 1; position: relative; }
-.x-intro .x-hero-title { font-size: clamp(2.6rem, 5.6vw, 6rem); }
+.x-intro .x-hero-title { font-size: clamp(2.1rem, 4vw, 4.2rem); margin-bottom: 1.1rem; }
+.x-intro .x-hero-sub { font-size: clamp(1.05rem, 1.25vw, 1.25rem); margin: 0; }
 /* headline waits until the section is on screen */
 .x-intro:not(.x-in) .x-line > span, .x-intro:not(.x-in) .x-fade { animation-play-state: paused; }
 
@@ -1316,16 +1318,59 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
 /* phone: the slider becomes a full-screen crossfade with the words on top */
 @media (max-width: 900px) {
   #page-home section.x-intro { display: block; min-height: 100svh; padding: 0; overflow: hidden; }
-  .x-slides { position: absolute; inset: 0; }
+  .x-slides { position: absolute; inset: 0 0 auto 0; height: 70svh; }
   .x-track { display: block; height: 100%; transform: none !important; border-radius: 0; }
   .x-slide { position: absolute; inset: 0; aspect-ratio: auto; max-height: none; border-radius: 0; opacity: 0; transition: opacity 1.2s var(--x-ease-io); }
   .x-slide.is-active { opacity: 1; }
   .x-slide img { object-position: 50% 20%; }
-  .x-slides::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(13,11,9,0) 35%, rgba(13,11,9,.6) 62%, rgba(13,11,9,.95) 100%); pointer-events: none; }
+  .x-slides::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(rgba(13,11,9,0), var(--x-bg)); pointer-events: none; }
   .x-slide-btn { display: none; }
   .x-slide-ui { position: absolute; z-index: 2; left: var(--x-pad); right: var(--x-pad); top: calc(76px + .75rem); margin: 0; justify-content: flex-start; }
-  .x-intro-text { position: relative; z-index: 2; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 6rem var(--x-pad) 3rem; }
-  .x-intro .x-hero-sub { color: rgba(242,235,221,.85); }
+  .x-intro-text { position: relative; z-index: 2; padding: calc(70svh - 1rem) var(--x-pad) 3rem; }
+  .x-intro .x-hero-title { font-size: clamp(1.9rem, 8.4vw, 2.6rem); line-height: 1.02; }
+  .x-intro .x-hero-sub { font-size: 1.02rem; }
+}
+
+/* ---------- VIDEO PLAYER (portrait + landscape) ---------- */
+.x-player { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 80svh; border-radius: 16px; overflow: hidden; background: #000; isolation: isolate; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 40px 90px -45px rgba(0,0,0,.9); }
+.x-player-bg { position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: cover; filter: blur(38px) brightness(.45) saturate(1.2); z-index: 0; }
+.x-player[data-orient="landscape"] .x-player-bg { display: none; }
+.x-player-media { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+.x-player[data-orient="landscape"] .x-player-media { object-fit: cover; }
+.x-player[data-orient="landscape"].is-playing .x-player-media { object-fit: contain; background: #000; }
+.x-play { position: absolute; z-index: 3; left: 50%; top: 50%; translate: -50% -50%; width: 84px; height: 84px; border-radius: 50%; border: 0; background: var(--x-gold); color: #17110a; display: grid; place-items: center; box-shadow: 0 12px 40px -10px rgba(0,0,0,.7); transition: transform .25s var(--x-ease), background-color .2s; }
+.x-play svg { width: 30px; height: 30px; fill: currentColor; margin-left: 4px; }
+.x-play:hover { transform: scale(1.06); background: var(--x-gold-2); }
+.x-play:active { transform: scale(.95); }
+.x-player-cap { position: absolute; z-index: 2; inset: auto 0 0 0; padding: 3.5rem 1.5rem 1.3rem; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.72)); pointer-events: none; }
+.x-player-title { margin: 0; font-size: clamp(1.1rem, 1.6vw, 1.5rem); font-weight: 650; color: #fff; }
+.x-player-meta { margin: .2rem 0 0; font-size: .95rem; color: rgba(255,255,255,.72); }
+.x-player.is-playing .x-play, .x-player.is-playing .x-player-cap { opacity: 0; pointer-events: none; transition: opacity .3s; }
+
+/* Music page: section + reel of all performances */
+.x-perf { padding: clamp(4rem, 8vw, 7rem) var(--x-pad) !important; background: var(--x-bg) !important; }
+.x-perf::before, .x-perf::after { display: none !important; }
+.x-perf-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.6rem; }
+.x-perf-head .x-h2 { margin: 0; }
+.x-perf-nav { display: flex; gap: .6rem; }
+.x-reel { display: flex; gap: 1rem; margin-top: 1.25rem; overflow-x: auto; padding: .3rem .1rem 1rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: rgba(242,235,221,.2) transparent; }
+.x-reel-item { flex: none; display: grid; gap: .45rem; padding: 0; border: 0; background: none; color: var(--x-text); text-align: left; scroll-snap-align: start; opacity: .62; transition: opacity .25s; }
+.x-reel-item:hover, .x-reel-item.is-active { opacity: 1; }
+.x-reel { --rh: clamp(150px, 14vw, 190px); }
+.x-reel-thumb { display: block; height: var(--rh); border-radius: 10px; overflow: hidden; background: #000; outline: 2px solid transparent; outline-offset: 3px; transition: outline-color .25s; }
+.x-reel-item[data-orient="portrait"] { width: calc(var(--rh) * 9 / 16); }
+.x-reel-item[data-orient="landscape"] { width: calc(var(--rh) * 16 / 9); }
+.x-reel-thumb { width: 100%; }
+.x-reel-item.is-active .x-reel-thumb { outline-color: var(--x-gold); }
+.x-reel-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.x-reel-title { font-size: .9rem; font-weight: 600; line-height: 1.25; }
+.x-reel-meta { font-size: .85rem; color: var(--x-muted); margin-top: -.25rem; }
+.x-live .x-player { max-width: 720px; justify-self: end; }
+
+@media (max-width: 700px) {
+  .x-player[data-orient="portrait"] { aspect-ratio: 4 / 5; max-height: 72svh; }
+  .x-play { width: 70px; height: 70px; }
+  .x-perf-nav { display: none; }
 }
 
 /* ---------- RESPONSIVE ---------- */
@@ -1431,10 +1476,6 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
         <span class="x-line"><span>illustrations.</span></span>
       </h1>
       <p class="x-hero-sub x-fade" style="--d:.55s">An international Ghanaian musician and star performer, taking the stage around the world.</p>
-<!--      <div class="x-actions x-fade" style="&#45;&#45;d:.7s">-->
-<!--        <a class="x-btn x-btn-solid" href="#whats-new" onclick="document.getElementById('whats-new').scrollIntoView({behavior:'smooth'});return false">Hear the new single</a>-->
-<!--        <button class="x-btn x-btn-line" type="button" onclick="openContact('kente')">Order kente</button>-->
-<!--      </div>-->
     </div>
   </section>
 
@@ -1480,12 +1521,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
       <p class="x-body x-rv" style="--i:1">A minute with Rex, on stage and off.</p>
       <a class="x-link x-rv" style="--i:2" href="/music" onclick="navigate('music');return false">More performances</a>
     </div>
-    <div class="x-live-video x-rv x-rv-clip">
-      <video controls playsinline preload="metadata"
-        poster="https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/intro-p.jpg">
-        <source src="https://res.cloudinary.com/esqfiuib/video/upload/q_auto/intro-p.mp4" type="video/mp4">
-      </video>
-    </div>
+    <div class="x-player x-rv" id="x-intro-player" data-orient="portrait"></div>
   </section>
 
   <!-- 5 · KENTE -->
@@ -1575,22 +1611,16 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
        video file — just swap /video/upload/ for
        /video/upload/so_auto,f_jpg,q_auto,w_800/ and change the extension to .jpg
   ─────────────────────────────────────────────────────────────────────────── -->
-  <section class="perf-showcase adinkra-overlay">
-    <div style="position:relative;z-index:1">
-      <div class="perf-header">
-        <p class="section-label reveal">Live Performances</p>
-        <h2 class="section-title reveal delay-1">Rex On Stage</h2>
-        <p class="section-sub reveal delay-2">Every show tells a story. Watch Rex command the stage with Afrobeat energy and Ghanaian soul.</p>
+    <section class="perf-showcase x-perf" aria-labelledby="x-perf-title">
+    <div class="x-perf-head">
+      <h2 class="x-h2 x-rv" id="x-perf-title">On stage</h2>
+      <div class="x-perf-nav x-rv" style="--i:1">
+        <button class="x-slide-btn" type="button" onclick="perfPrev()" aria-label="Previous performance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="x-slide-btn" type="button" onclick="perfNext()" aria-label="Next performance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
-
-      <div class="perf-carousel-wrap reveal">
-        <button class="perf-arrow" onclick="perfPrev()" aria-label="Previous">&#8592;</button>
-        <div class="perf-stage" id="perf-stage"></div>
-        <button class="perf-arrow" onclick="perfNext()" aria-label="Next">&#8594;</button>
-      </div>
-
-      <div class="perf-indicators" id="perf-dots"></div>
     </div>
+    <div class="x-player x-rv" id="perf-stage" style="--i:1"></div>
+    <div class="x-reel" id="perf-dots" role="list" aria-label="All performances"></div>
   </section>
   <!-- DISCOGRAPHY -->
   <section class="discography adinkra-overlay" id="discography">
@@ -2146,138 +2176,79 @@ const performances = [
 
 let perfIndex = 0;
 
-/* ── Phone frame builders ─────────────────────────────────────────────── */
-function buildPhoneActive(p) {
-  return `<div class="perf-card perf-active" data-mode="phone">
-    <div class="phone-frame">
-      <div class="phone-btn-vol-up"></div>
-      <div class="phone-btn-vol-dn"></div>
-      <div class="phone-btn-power"></div>
-      <div class="phone-screen">
-        <div class="phone-notch"></div>
-        <video controls preload="metadata" poster="${p.thumb}">
-          <source src="${p.video}" type="video/mp4">
-        </video>
-        <div class="phone-home-bar"></div>
-      </div>
-    </div>
-    <div class="perf-card-info">
-      <p class="perf-card-title">${p.title}</p>
-      <p class="perf-card-meta">${p.meta}</p>
-    </div>
-  </div>`;
+/* ── Player: one stage for portrait and landscape videos ──────────────────
+   Landscape fills the frame. Portrait stands at full height in the middle,
+   with a soft blurred copy of its poster filling the sides.
+   Nothing plays until the visitor presses play. */
+function perfOrient(p) { return p.mode === 'tablet' ? 'landscape' : 'portrait'; }
+
+function playerHTML(p) {
+  return `
+    <img class="x-player-bg" src="${p.thumb}" alt="" aria-hidden="true">
+    <img class="x-player-media x-player-poster" src="${p.thumb}" alt="">
+    <button class="x-play" type="button" aria-label="Play ${p.title}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
+    <div class="x-player-cap"><p class="x-player-title">${p.title}</p><p class="x-player-meta">${p.meta}</p></div>`;
 }
 
-function buildPhoneSide(p, idx, side) {
-  return `<div class="perf-card perf-side perf-side-${side}" data-mode="phone" onclick="goToPerf(${idx})" title="${p.title}">
-    <div class="phone-frame">
-      <div class="phone-btn-vol-up"></div>
-      <div class="phone-btn-vol-dn"></div>
-      <div class="phone-btn-power"></div>
-      <div class="phone-screen">
-        <div class="phone-notch"></div>
-        <div class="perf-thumb">
-          <img src="${p.thumb}" alt="${p.title}" loading="lazy">
-          <div class="perf-thumb-overlay"><div class="perf-thumb-play"></div></div>
-        </div>
-        <div class="phone-home-bar"></div>
-      </div>
-    </div>
-    <div class="perf-card-info">
-      <p class="perf-card-title">${p.title}</p>
-      <p class="perf-card-meta">${p.meta}</p>
-    </div>
-  </div>`;
-}
-
-/* ── Tablet frame builders ────────────────────────────────────────────── */
-function buildTabletActive(p) {
-  return `<div class="perf-card perf-active" data-mode="tablet">
-    <div class="tablet-frame">
-      <div class="tablet-btn-pwr"></div>
-      <div class="tablet-btn-vol-up"></div>
-      <div class="tablet-btn-vol-dn"></div>
-      <div class="tablet-spkr tablet-spkr-left"><span></span><span></span><span></span></div>
-      <div class="tablet-spkr tablet-spkr-right"><span></span><span></span><span></span></div>
-      <div class="tablet-cam"></div>
-      <div class="tablet-screen">
-        <video controls preload="metadata" poster="${p.thumb}">
-          <source src="${p.video}" type="video/mp4">
-        </video>
-      </div>
-    </div>
-    <div class="perf-card-info">
-      <p class="perf-card-title">${p.title}</p>
-      <p class="perf-card-meta">${p.meta}</p>
-    </div>
-  </div>`;
-}
-
-function buildTabletSide(p, idx, side) {
-  return `<div class="perf-card perf-side perf-side-${side}" data-mode="tablet" onclick="goToPerf(${idx})" title="${p.title}">
-    <div class="tablet-frame">
-      <div class="tablet-spkr tablet-spkr-left"><span></span><span></span></div>
-      <div class="tablet-spkr tablet-spkr-right"><span></span><span></span></div>
-      <div class="tablet-screen">
-        <div class="perf-thumb">
-          <img src="${p.thumb}" alt="${p.title}" loading="lazy">
-          <div class="perf-thumb-overlay"><div class="perf-thumb-play"></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="perf-card-info">
-      <p class="perf-card-title">${p.title}</p>
-      <p class="perf-card-meta">${p.meta}</p>
-    </div>
-  </div>`;
-}
-
-/* ── Dispatchers — pick frame based on p.mode ─────────────────────────── */
-function buildActiveCard(p) {
-  return p.mode === 'tablet' ? buildTabletActive(p) : buildPhoneActive(p);
-}
-function buildSideCard(p, idx, side) {
-  return p.mode === 'tablet' ? buildTabletSide(p, idx, side) : buildPhoneSide(p, idx, side);
+function mountPlayer(el, p) {
+  el.dataset.orient = perfOrient(p);
+  el.classList.remove('is-playing');
+  el.innerHTML = playerHTML(p);
+  el.querySelector('.x-play').addEventListener('click', function () {
+    const v = document.createElement('video');
+    v.className = 'x-player-media';
+    v.controls = true; v.playsInline = true; v.preload = 'auto'; v.poster = p.thumb;
+    v.setAttribute('aria-label', p.title);
+    v.innerHTML = `<source src="${p.video}" type="video/mp4">`;
+    el.querySelector('.x-player-poster').replaceWith(v);
+    el.classList.add('is-playing');
+    v.play().catch(function () {});
+    v.addEventListener('ended', function () { el.classList.remove('is-playing'); });
+  });
 }
 
 function renderPerf() {
   const stage = document.getElementById('perf-stage');
-  const dots  = document.getElementById('perf-dots');
+  const reel  = document.getElementById('perf-dots');
   if (!stage) return;
-
-  stage.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; });
-
-  const total = performances.length;
-  const prev  = (perfIndex - 1 + total) % total;
-  const next  = (perfIndex + 1) % total;
-
-  stage.innerHTML =
-    buildSideCard(performances[prev],        prev, 'left')  +
-    buildActiveCard(performances[perfIndex])                  +
-    buildSideCard(performances[next],        next, 'right');
-
-  if (dots) {
-    dots.innerHTML = performances.map((_, i) =>
-      `<button class="perf-dot${i === perfIndex ? ' active' : ''}"
-               onclick="goToPerf(${i})" aria-label="Performance ${i + 1}"></button>`
-    ).join('');
+  stage.querySelectorAll('video').forEach(v => v.pause());
+  mountPlayer(stage, performances[perfIndex]);
+  if (reel) {
+    reel.innerHTML = performances.map((p, i) => `
+      <button class="x-reel-item${i === perfIndex ? ' is-active' : ''}" data-orient="${perfOrient(p)}" type="button" role="listitem"
+              onclick="goToPerf(${i})" aria-label="${p.title}"${i === perfIndex ? ' aria-current="true"' : ''}>
+        <span class="x-reel-thumb"><img src="${p.thumb}" alt="" loading="lazy"></span>
+        <span class="x-reel-title">${p.title}</span>
+        <span class="x-reel-meta">${p.meta}</span>
+      </button>`).join('');
+    const a = reel.querySelector('.is-active');
+    if (a && reel.scrollWidth > reel.clientWidth) reel.scrollTo({ left: a.offsetLeft - reel.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
   }
 }
 
 function goToPerf(idx) {
-  document.querySelectorAll('#perf-stage video').forEach(v => { v.pause(); });
   perfIndex = ((idx % performances.length) + performances.length) % performances.length;
   renderPerf();
 }
 function perfPrev() { goToPerf(perfIndex - 1); }
 function perfNext() { goToPerf(perfIndex + 1); }
 
-// Keyboard navigation (left/right arrows) when on music page
 document.addEventListener('keydown', e => {
   if (document.body.dataset.page !== 'music') return;
+  if (e.target.closest && e.target.closest('video, input, textarea')) return;
   if (e.key === 'ArrowLeft')  perfPrev();
   if (e.key === 'ArrowRight') perfNext();
 });
+
+/* Any video stops when it scrolls out of view or the page changes */
+if ('IntersectionObserver' in window) {
+  const stopper = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) e.target.querySelectorAll('video').forEach(v => v.pause());
+  }), { threshold: 0.2 });
+  document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('.x-player').forEach(p => stopper.observe(p)));
+}
 
 /* ── ADINKRA SCATTER ────────────────────────────────────────────────────────
    Cycles through all 5 symbols, places 8 per .adinkra-overlay section.
@@ -2510,6 +2481,14 @@ function openCommission() { openContact('commission'); }
     slides.forEach(function (s) { var im = s.querySelector('img'); if (im) im.loading = 'eager'; });
     show(0);
   }
+
+  // Home "This is Rex" film uses the same player as the Music page
+  var ip = document.getElementById('x-intro-player');
+  if (ip && typeof mountPlayer === 'function') mountPlayer(ip, {
+    title: 'This is Rex', meta: 'On stage and off', mode: 'phone',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/intro-p.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_900/intro-p.jpg'
+  });
 
   // Cover art leans toward the pointer (fine pointers only)
   if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
