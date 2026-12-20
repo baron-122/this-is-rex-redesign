@@ -88,7 +88,7 @@ def head_block(path):
 <meta name="description" content="{_e(p['description'])}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#1c0028">
+<meta name="theme-color" content="#0d0b09">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rex">
 <meta property="og:title" content="{_e(p['title'])}">

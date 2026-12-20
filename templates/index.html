@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- SEO:START -->
 <title>Rex | Ghanaian Music, Kente &amp; Illustration</title>
 <!-- SEO:END -->
@@ -1034,7 +1034,8 @@ footer { background: #160020; border-top: 1px solid var(--border); padding: 4rem
   --border:   rgba(242,235,221,.14);
 }
 
-html { scroll-behavior: smooth; background: var(--x-bg); }
+html { scroll-behavior: smooth; background: var(--x-bg); overflow-x: hidden; overflow-y: auto; }
+body { overflow: visible !important; overflow-x: clip !important; }
 body {
   background: var(--x-bg);
   color: var(--x-text);
@@ -1070,8 +1071,8 @@ a, button { cursor: pointer; }
 
 /* ---------- NAV ---------- */
 nav {
-  height: 76px !important;
-  padding: 0 var(--x-pad) !important;
+  height: calc(76px + env(safe-area-inset-top, 0px)) !important;
+  padding: env(safe-area-inset-top, 0px) var(--x-pad) 0 !important;
   background: transparent !important;
   border: 0 !important;
   transition: background-color .35s var(--x-ease), backdrop-filter .35s var(--x-ease);
@@ -1276,59 +1277,44 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
 }
 
 /* ---------- 1 · COVER ---------- */
-#page-home section.x-cover { padding: 0; height: 100vh; height: 100lvh; min-height: 560px; overflow: hidden; background: #0b1a3a; }
+#page-home section.x-cover { padding: 0; height: 100vh; height: var(--x-full-h, 100lvh); min-height: 560px; overflow: hidden; background: #0b1a3a; }
 .x-cover picture, .x-cover img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .x-cover img { object-fit: cover; object-position: 50% 14%; transform: scale(1.08); animation: x-settle 2.4s var(--x-ease) forwards; }
 .x-cover::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: 1; background: linear-gradient(rgba(13,11,9,.55), rgba(13,11,9,0)); pointer-events: none; }
 .x-cover::after { content: ""; position: absolute; inset: auto 0 0 0; height: 90px; z-index: 1; background: linear-gradient(rgba(13,11,9,0), rgba(13,11,9,.55)); pointer-events: none; }
-.x-cover-cue { position: absolute; z-index: 2; left: 50%; bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px) + (100lvh - 100svh)); translate: -50% 0; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(242,235,221,.5); background: rgba(13,11,9,.25); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--x-text); display: grid; place-items: center; opacity: 0; animation: x-in .8s var(--x-ease) 1.2s forwards, x-bob 2.4s var(--x-ease-io) 2s infinite; }
+.x-cover-cue { position: absolute; z-index: 2; left: 50%; bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px) + var(--x-bar-gap, 0px)); translate: -50% 0; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(242,235,221,.5); background: rgba(13,11,9,.25); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--x-text); display: grid; place-items: center; opacity: 0; animation: x-in .8s var(--x-ease) 1.2s forwards, x-bob 2.4s var(--x-ease-io) 2s infinite; }
 .x-cover-cue svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes x-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
-/* ---------- 2 · INTRO + SLIDER ---------- */
-.x-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-.x-intro-text { grid-column: 1; grid-row: 1; }
-.x-slides { grid-column: 2; grid-row: 1; position: relative; }
-.x-intro .x-hero-title { font-size: clamp(2.1rem, 4vw, 4.2rem); margin-bottom: 1.1rem; }
-.x-intro .x-hero-sub { font-size: clamp(1.05rem, 1.25vw, 1.25rem); margin: 0; }
+/* ---------- 2 · INTRO: full-screen photos, changed by scrolling ---------- */
+/* The section is several screens tall; its stage stays pinned while each
+   photo fades and drifts upward into the next. The words stay put. */
+#page-home section.x-intro { padding: 0; height: calc(var(--n, 6) * 85vh + 15vh); }
+.x-stage { position: sticky; top: 0; height: 100vh; height: var(--x-full-h, 100lvh); overflow: hidden; background: var(--x-bg); }
+.x-slides { position: absolute; inset: 0; }
+.x-slide { position: absolute; inset: 0; margin: 0; opacity: 0; will-change: opacity, transform; }
+.x-slide:first-child { opacity: 1; }
+.x-slide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+.x-stage::after { content: ""; position: absolute; inset: auto 0 0 0; height: 46%; z-index: 40; pointer-events: none;
+  background: linear-gradient(rgba(13,11,9,0), rgba(13,11,9,.55) 45%, rgba(13,11,9,.92)); }
+.x-intro-text { position: absolute; z-index: 50; left: var(--x-pad); right: var(--x-pad);
+  bottom: calc(clamp(1.5rem, 4vw, 3.25rem) + env(safe-area-inset-bottom, 0px) + var(--x-bar-gap, 0px)); max-width: 46rem; }
+.x-intro .x-hero-title { font-size: clamp(1.7rem, 3.4vw, 3.4rem); line-height: 1.02; margin: 0 0 .7rem; }
+.x-intro .x-hero-sub { font-size: clamp(.95rem, 1.1vw, 1.15rem); color: rgba(242,235,221,.82); margin: 0; max-width: 34ch; }
+.x-progress { position: absolute; z-index: 50; right: var(--x-pad); top: 50%; translate: 0 -50%; display: grid; gap: .5rem; }
+.x-progress span { width: 3px; height: 26px; border-radius: 2px; background: rgba(242,235,221,.28); transition: background-color .3s, height .3s var(--x-ease); }
+.x-progress span.is-active { background: var(--x-gold); height: 40px; }
 /* headline waits until the section is on screen */
 .x-intro:not(.x-in) .x-line > span, .x-intro:not(.x-in) .x-fade { animation-play-state: paused; }
-
-.x-track-wrap, .x-slides { overflow: hidden; }
-.x-track { display: flex; transition: transform .9s var(--x-ease-io); border-radius: 18px; }
-.x-slide { flex: 0 0 100%; margin: 0; aspect-ratio: 4/5; max-height: 78svh; overflow: hidden; border-radius: 18px; }
-.x-slide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; transform: scale(1.06); transition: transform 1.4s var(--x-ease); }
-.x-slide.is-active img { transform: scale(1); }
-.x-slide-ui { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.1rem; }
-.x-slide-btn { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(242,235,221,.35); background: transparent; color: var(--x-text); display: grid; place-items: center; transition: border-color .2s, transform .18s var(--x-ease); }
-.x-slide-btn:hover { border-color: var(--x-text); }
-.x-slide-btn:active { transform: scale(.94); }
-.x-slide-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.x-dots { display: flex; gap: .5rem; }
-.x-dots button { width: 28px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: rgba(242,235,221,.25); position: relative; overflow: hidden; }
-.x-dots button::after { content: ""; position: absolute; inset: 0; background: var(--x-gold); transform: scaleX(0); transform-origin: left; }
-.x-dots button.is-active::after { animation: x-progress var(--x-dur, 5s) linear forwards; }
-.x-slides.is-paused .x-dots button.is-active::after { animation-play-state: paused; }
-@keyframes x-progress { to { transform: scaleX(1); } }
-.x-dots button::before { content: ""; position: absolute; inset: -12px -2px; } /* bigger tap target */
 
 /* craft hover image for Music is the square single cover */
 .x-craft:first-child .x-craft-img { aspect-ratio: 1; }
 
-/* phone: the slider becomes a full-screen crossfade with the words on top */
-@media (max-width: 900px) {
-  #page-home section.x-intro { display: block; min-height: 100svh; padding: 0; overflow: hidden; }
-  .x-slides { position: absolute; inset: 0 0 auto 0; height: 70svh; }
-  .x-track { display: block; height: 100%; transform: none !important; border-radius: 0; }
-  .x-slide { position: absolute; inset: 0; aspect-ratio: auto; max-height: none; border-radius: 0; opacity: 0; transition: opacity 1.2s var(--x-ease-io); }
-  .x-slide.is-active { opacity: 1; }
-  .x-slide img { object-position: 50% 20%; }
-  .x-slides::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(rgba(13,11,9,0), var(--x-bg)); pointer-events: none; }
-  .x-slide-btn { display: none; }
-  .x-slide-ui { position: absolute; z-index: 2; left: var(--x-pad); right: var(--x-pad); top: calc(76px + .75rem); margin: 0; justify-content: flex-start; }
-  .x-intro-text { position: relative; z-index: 2; padding: calc(70svh - 1rem) var(--x-pad) 3rem; }
-  .x-intro .x-hero-title { font-size: clamp(1.9rem, 8.4vw, 2.6rem); line-height: 1.02; }
-  .x-intro .x-hero-sub { font-size: 1.02rem; }
+@media (max-width: 600px) {
+  .x-intro .x-hero-title { font-size: clamp(1.45rem, 7vw, 2rem); }
+  .x-intro .x-hero-sub { font-size: .92rem; }
+  .x-progress { right: .9rem; }
+  .x-progress span { height: 18px; } .x-progress span.is-active { height: 30px; }
 }
 
 /* ---------- VIDEO PLAYER (portrait + landscape) ---------- */
@@ -1401,7 +1387,6 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
   html { scroll-behavior: auto; }
   .x-cover img, .x-cover-cue { animation: none !important; transform: none !important; opacity: 1 !important; }
   .x-track, .x-slide, .x-slide img { transition: none !important; }
-  .x-dots button.is-active::after { animation: none !important; transform: scaleX(1); }
 }
 footer.x-footer { background: var(--x-bg) !important; margin: 0 !important; }
 footer.x-footer::before, footer.x-footer::after { display: none !important; }
@@ -1452,30 +1437,26 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
     </button>
   </section>
 
-  <!-- 2 · INTRO + PHOTO SLIDER -->
-  <section class="x-intro" id="x-intro" aria-labelledby="x-hero-title">
-    <div class="x-slides" aria-roledescription="carousel" aria-label="Photos of Rex">
-      <div class="x-track">
-        <figure class="x-slide is-active" aria-label="1 of 4"><img src="/static/images/rex-makes-1.webp" alt="Rex in a black and gold jacket over kente, in front of pink flowers" loading="lazy"></figure>
-        <figure class="x-slide" aria-label="2 of 4"><img src="/static/images/rex-makes-2.webp" alt="Rex looking over his shoulder in an embroidered black jacket" loading="lazy"></figure>
-        <figure class="x-slide" aria-label="3 of 4"><img src="/static/images/rex-makes-3.webp" alt="Rex from behind in a red beaded jacket, facing the sea" loading="lazy"></figure>
-        <figure class="x-slide" aria-label="4 of 4"><img src="/static/images/rex-makes-4.webp" alt="Black and white portrait of Rex by the sea" loading="lazy"></figure>
+  <!-- 2 · INTRO: full-screen photos that change as you scroll -->
+  <section class="x-intro" id="x-intro" style="--n:6" aria-labelledby="x-hero-title">
+    <div class="x-stage">
+      <div class="x-slides" aria-label="Photos of Rex">
+        <figure class="x-slide is-active"><img src="/static/images/rex-makes-1.webp" alt="Rex in a black and gold jacket over kente, in front of pink flowers"></figure>
+        <figure class="x-slide"><img src="/static/images/rex-makes-2.webp" alt="Rex looking over his shoulder in an embroidered black jacket" loading="lazy"></figure>
+        <figure class="x-slide"><img src="/static/images/rex-makes-3.webp" alt="Rex from behind in a red beaded jacket, facing the sea" loading="lazy"></figure>
+        <figure class="x-slide"><img src="/static/images/rex-makes-4.webp" alt="Black and white portrait of Rex by the sea" loading="lazy"></figure>
+        <figure class="x-slide"><img src="/static/images/rex-makes-5.webp" alt="Rex smiling in a red beaded jacket by the sea" loading="lazy"></figure>
+        <figure class="x-slide"><img src="/static/images/rex-makes-6.webp" alt="Rex in a red beaded jacket standing on a boat" loading="lazy"></figure>
       </div>
-      <div class="x-slide-ui">
-        <button class="x-slide-btn" type="button" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <div class="x-dots" role="tablist" aria-label="Choose a photo">
-          <button type="button" class="is-active" aria-label="Photo 1"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button><button type="button" aria-label="Photo 4"></button>
-        </div>
-        <button class="x-slide-btn" type="button" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="x-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="x-intro-text">
+        <h1 class="x-hero-title" id="x-hero-title">
+          <span class="x-line"><span>Rex makes music,</span></span>
+          <span class="x-line"><span>kente and</span></span>
+          <span class="x-line"><span>illustrations.</span></span>
+        </h1>
+        <p class="x-hero-sub x-fade" style="--d:.55s">An international Ghanaian musician and star performer, taking the stage around the world.</p>
       </div>
-    </div>
-    <div class="x-intro-text">
-      <h1 class="x-hero-title" id="x-hero-title">
-        <span class="x-line"><span>Rex makes music,</span></span>
-        <span class="x-line"><span>kente and</span></span>
-        <span class="x-line"><span>illustrations.</span></span>
-      </h1>
-      <p class="x-hero-sub x-fade" style="--d:.55s">An international Ghanaian musician and star performer, taking the stage around the world.</p>
     </div>
   </section>
 
@@ -2449,37 +2430,53 @@ function openCommission() { openContact('commission'); }
   var intro = document.getElementById('x-intro');
   if (intro) {
     if (reduce || !('IntersectionObserver' in window)) intro.classList.add('x-in');
-    else new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { intro.classList.add('x-in'); o.disconnect(); } }); }, { threshold: 0.3 }).observe(intro);
+    else new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { intro.classList.add('x-in'); o.disconnect(); } }); }, { threshold: 0, rootMargin: '0px 0px -35% 0px' }).observe(intro);
   }
 
-  // Photo slider: slides sideways on desktop, crossfades full screen on phones
-  var sbox = document.querySelector('.x-slides');
-  if (sbox) {
-    var track = sbox.querySelector('.x-track');
-    var slides = [].slice.call(sbox.querySelectorAll('.x-slide'));
-    var dots = [].slice.call(sbox.querySelectorAll('.x-dots button'));
-    var DUR = 5000, i = 0, timer = null, hovering = false;
-    sbox.style.setProperty('--x-dur', DUR + 'ms');
-    function show(n) {
-      i = (n + slides.length) % slides.length;
-      track.style.transform = 'translateX(' + (-100 * i) + '%)';
-      slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
-      dots.forEach(function (d, k) { d.classList.remove('is-active'); if (k === i) { void d.offsetWidth; d.classList.add('is-active'); d.setAttribute('aria-current', 'true'); } else d.removeAttribute('aria-current'); });
-      restart();
+  // Full-screen height that also covers Safari's status bar and floating toolbar
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100lvh;pointer-events:none;visibility:hidden';
+  document.body.appendChild(probe);
+  function sizeScreen() {
+    var lvh = probe.getBoundingClientRect().height || 0;
+    var full = Math.max(lvh, window.innerHeight, document.documentElement.clientHeight);
+    document.documentElement.style.setProperty('--x-full-h', Math.ceil(full) + 'px');
+    // how much of the bottom a visible toolbar is covering right now
+    document.documentElement.style.setProperty('--x-bar-gap', Math.max(0, Math.round(full - window.innerHeight)) + 'px');
+  }
+  sizeScreen();
+  window.addEventListener('resize', sizeScreen);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', sizeScreen);
+
+  // Intro photos: each one fades and drifts upward into the next as you scroll
+  var stage = document.querySelector('.x-intro');
+  if (stage) {
+    var slides = [].slice.call(stage.querySelectorAll('.x-slide'));
+    var bars = [].slice.call(stage.querySelectorAll('.x-progress span'));
+    var n = slides.length, ticking = false, last = -1;
+    function paint() {
+      ticking = false;
+      var r = stage.getBoundingClientRect();
+      var run = Math.max(1, r.height - window.innerHeight);
+      var p = Math.min(1, Math.max(0, -r.top / run));
+      var f = p * (n - 1);                 // 0 … n-1, fractional
+      slides.forEach(function (sl, k) {
+        var d = f - k;                     // <0 coming up from below, >0 leaving upward
+        // the incoming photo fades in over a solid outgoing one, then the old one drifts away
+        var o = d >= 0 ? (d < 1 ? 1 : 0) : Math.min(1, Math.max(0, (d + 0.45) / 0.35));
+        if (k === 0) o = d < 1 ? 1 : 0;
+        sl.style.opacity = o.toFixed(3);
+        sl.style.transform = reduce ? '' : 'translate3d(0,' + (-Math.max(-0.45, Math.min(1, d)) * 8).toFixed(2) + 'vh,0) scale(' + (1 + Math.max(0, -d) * 0.08).toFixed(3) + ')';
+        sl.style.zIndex = o > 0 ? String(10 + k) : '0';
+      });
+      var cur = Math.round(f);
+      if (cur !== last) { bars.forEach(function (b, k) { b.classList.toggle('is-active', k === cur); }); last = cur; }
     }
-    function restart() { clearTimeout(timer); if (!reduce && !hovering && !document.hidden) timer = setTimeout(function () { show(i + 1); }, DUR); }
-    sbox.querySelectorAll('.x-slide-btn').forEach(function (b) { b.addEventListener('click', function () { show(i + Number(b.dataset.dir)); }); });
-    dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); }); });
-    sbox.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovering = true; sbox.classList.add('is-paused'); clearTimeout(timer); } });
-    sbox.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hovering = false; sbox.classList.remove('is-paused'); restart(); } });
-    document.addEventListener('visibilitychange', restart);
-    // swipe on touch screens
-    var x0 = null;
-    sbox.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    sbox.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
-    // load the other photos once the first is on screen
-    slides.forEach(function (s) { var im = s.querySelector('img'); if (im) im.loading = 'eager'; });
-    show(0);
+    function onScrollIntro() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+    window.addEventListener('scroll', onScrollIntro, { passive: true });
+    window.addEventListener('resize', onScrollIntro);
+    slides.forEach(function (sl) { var im = sl.querySelector('img'); if (im) im.loading = 'eager'; });
+    paint();
   }
 
   // Home "This is Rex" film uses the same player as the Music page
