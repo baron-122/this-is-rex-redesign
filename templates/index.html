@@ -1051,7 +1051,7 @@ a, button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--x-gold); outline-offset: 3px; border-radius: 4px; }
 
 /* the old decorative layers */
-.adinkra-overlay > img[src*=".svg"] { display: none !important; }
+.adinkra-overlay > img[src*=".svg"]:not(.x-sym) { display: none !important; }
 .hero-particles, .particle { display: none !important; }
 
 /* shared type on every page */
@@ -1125,7 +1125,7 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
 .x-h2 { font-size: clamp(2.2rem, 5.2vw, 4.6rem); font-weight: 750; line-height: 1.02; letter-spacing: -.03em; color: var(--x-text); margin: 0 0 1rem; }
 .x-body { font-size: clamp(1.05rem, 1.25vw, 1.25rem); color: var(--x-muted); max-width: 34ch; margin: 0 0 1.75rem; line-height: 1.5; }
 .x-kicker { color: var(--x-gold); font-weight: 600; font-size: 1rem; margin: 0 0 .6rem; }
-#page-home section { padding: clamp(4.5rem, 10vw, 9rem) var(--x-pad); position: relative; }
+#page-home section, #page-kente section, #page-music section, #page-books section { padding: clamp(4.5rem, 10vw, 9rem) var(--x-pad); position: relative; }
 
 /* ---------- 1 · OPENING ---------- */
 .x-hero {
@@ -1277,7 +1277,7 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
 }
 
 /* ---------- 1 · COVER ---------- */
-#page-home section.x-cover { padding: 0; height: 100vh; height: var(--x-full-h, 100lvh); min-height: 560px; overflow: hidden; background: #0b1a3a; }
+#page-home section.x-cover, #page-kente section.x-cover, #page-books section.x-cover { padding: 0; height: 100vh; height: var(--x-full-h, 100lvh); min-height: 560px; overflow: hidden; background: #0b1a3a; }
 .x-cover picture, .x-cover img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .x-cover img { object-fit: cover; object-position: 50% 14%; transform: scale(1.08); animation: x-settle 2.4s var(--x-ease) forwards; }
 .x-cover::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: 1; background: linear-gradient(rgba(13,11,9,.55), rgba(13,11,9,0)); pointer-events: none; }
@@ -1289,7 +1289,7 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
 /* ---------- 2 · INTRO: full-screen photos, changed by scrolling ---------- */
 /* The section is several screens tall; its stage stays pinned while each
    photo fades and drifts upward into the next. The words stay put. */
-#page-home section.x-intro { padding: 0; height: calc(var(--n, 6) * 85vh + 15vh); }
+#page-home section.x-intro { padding: 0; height: calc(var(--n, 6) * 60vh + 40vh); }
 .x-stage { position: sticky; top: 0; height: 100vh; height: var(--x-full-h, 100lvh); overflow: hidden; background: var(--x-bg); }
 .x-slides { position: absolute; inset: 0; }
 .x-slide { position: absolute; inset: 0; margin: 0; opacity: 0; will-change: opacity, transform; }
@@ -1301,9 +1301,9 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
   bottom: calc(clamp(1.5rem, 4vw, 3.25rem) + env(safe-area-inset-bottom, 0px) + var(--x-bar-gap, 0px)); max-width: 46rem; }
 .x-intro .x-hero-title { font-size: clamp(1.7rem, 3.4vw, 3.4rem); line-height: 1.02; margin: 0 0 .7rem; }
 .x-intro .x-hero-sub { font-size: clamp(.95rem, 1.1vw, 1.15rem); color: rgba(242,235,221,.82); margin: 0; max-width: 34ch; }
-.x-progress { position: absolute; z-index: 50; right: var(--x-pad); top: 50%; translate: 0 -50%; display: grid; gap: .5rem; }
-.x-progress span { width: 3px; height: 26px; border-radius: 2px; background: rgba(242,235,221,.28); transition: background-color .3s, height .3s var(--x-ease); }
-.x-progress span.is-active { background: var(--x-gold); height: 40px; }
+.x-progress { position: absolute; z-index: 50; right: var(--x-pad); top: 50%; translate: 0 -50%; display: grid; gap: .4rem; }
+.x-progress span { width: 3px; height: 16px; border-radius: 2px; background: rgba(242,235,221,.28); transition: background-color .3s, height .3s var(--x-ease); }
+.x-progress span.is-active { background: var(--x-gold); height: 30px; }
 /* headline waits until the section is on screen */
 .x-intro:not(.x-in) .x-line > span, .x-intro:not(.x-in) .x-fade { animation-play-state: paused; }
 
@@ -1314,7 +1314,7 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
   .x-intro .x-hero-title { font-size: clamp(1.45rem, 7vw, 2rem); }
   .x-intro .x-hero-sub { font-size: .92rem; }
   .x-progress { right: .9rem; }
-  .x-progress span { height: 18px; } .x-progress span.is-active { height: 30px; }
+  .x-progress span { height: 11px; } .x-progress span.is-active { height: 22px; }
 }
 
 /* ---------- VIDEO PLAYER (portrait + landscape) ---------- */
@@ -1359,6 +1359,195 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
   .x-perf-nav { display: none; }
 }
 
+/* ---------- SIGNATURE: kente + adinkra ---------- */
+/* Each page keeps its own kente (body[data-page] sets --kente-img).
+   Kente shows in three places only: the opening's edge, the frame of the
+   featured artwork, and the close. Adinkra symbols sit in the margins of
+   the plain sections, never over photos or behind words. */
+.x-kente-band { height: clamp(10px, 1vw, 14px); background-image: var(--kente-img); background-repeat: repeat-x; background-size: auto 140px; background-position: center; }
+.x-cover-band { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; }
+.x-contact { position: relative; }
+.x-contact-band { position: absolute; left: 0; right: 0; top: 0; }
+.x-kente-frame img { padding: 0 !important; }
+.x-release-cover.x-kente-frame { justify-self: center; width: 100%; max-width: 584px; }
+.x-release-cover.x-kente-frame img { border-radius: 4px; outline: clamp(10px, 1.1vw, 14px) solid transparent; }
+.x-release-cover.x-kente-frame { padding: clamp(10px, 1.1vw, 14px); background-image: var(--kente-img); background-size: auto 180px; border-radius: 8px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.85); }
+.x-release-cover.x-kente-frame img { outline: 0; box-shadow: none; border-radius: 3px; }
+.inner-hero + .kente-stripe { height: clamp(10px, 1vw, 14px) !important; background-size: auto 140px !important; }
+
+.x-adinkra { position: relative; isolation: isolate; overflow: clip; }
+.x-sym {
+  position: absolute; z-index: -1; pointer-events: none; user-select: none;
+  filter: invert(1) sepia(1) saturate(2.6) hue-rotate(-6deg) brightness(.92);
+  opacity: 0; rotate: calc(var(--r) - 14deg); scale: .92;
+  transition: opacity 1.4s var(--x-ease), rotate 1.8s var(--x-ease), scale 1.8s var(--x-ease);
+  transition-delay: var(--sd, 0s);
+}
+.x-sym.is-on { opacity: var(--o); rotate: var(--r); scale: 1; }
+.x-contact .x-sym, .x-cover .x-sym, .inner-hero .x-sym { display: none; }
+
+/* ---------- PAGE KENTE: one cloth per page ---------- */
+body[data-page="home"]  { --kente-img: url('/static/images/kente-home.webp'); }
+body[data-page="music"] { --kente-img: url('/static/images/kente-music.webp'); }
+body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.webp'); }
+.x-kente-band { background-size: auto 220px; }
+.x-release-cover.x-kente-frame { background-size: auto 260px; }
+
+/* nav: the page's kente instead of a gold line */
+.nav-links a::after { height: 5px !important; bottom: -9px !important; border-radius: 2px; background: var(--kente-img) center / auto 110px repeat-x !important; }
+/* each link carries the kente of the page it opens */
+.nav-links a[data-page="home"]::after  { background-image: url('/static/images/kente-home.webp') !important; }
+.nav-links a[data-page="music"]::after { background-image: url('/static/images/kente-music.webp') !important; }
+.nav-links a[data-page="kente"]::after { background-image: url('/static/images/kente-african-king.webp') !important; }
+.nav-links a[data-page="books"]::after { background-image: url('/static/images/kente-art.jpg') !important; }
+
+/* ---------- AFRICAN KING PAGE ---------- */
+.x-k-cover img { object-position: 50% 6%; }
+.x-k-cover::after { height: 60%; background: linear-gradient(rgba(13,11,9,0), rgba(13,11,9,.55) 45%, rgba(13,11,9,.92)) !important; }
+.x-k-cover-text { position: absolute; z-index: 3; left: var(--x-pad); right: var(--x-pad); bottom: calc(clamp(2.5rem, 6vw, 4.5rem) + env(safe-area-inset-bottom, 0px) + var(--x-bar-gap, 0px)); max-width: 44rem; }
+.x-k-title { font-size: clamp(2.4rem, 6vw, 6rem); font-weight: 800; letter-spacing: -.045em; line-height: .98; margin: 0 0 1rem; color: var(--x-text); }
+.x-k-title .x-line:nth-child(2) > span { color: var(--x-gold); animation-delay: .1s; }
+.x-k-sub { font-size: clamp(1rem, 1.3vw, 1.25rem); color: rgba(242,235,221,.85); max-width: 34ch; margin: 0 0 1.6rem; }
+
+.x-k-worn-grid { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto auto; gap: clamp(.8rem, 2vw, 1.5rem); margin-top: clamp(1.5rem, 4vw, 3rem); }
+.x-k-fig { margin: 0; position: relative; overflow: hidden; border-radius: 14px; }
+.x-k-fig img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--x-ease); }
+.x-k-fig:hover img { transform: scale(1.03); }
+.x-k-fig-a { grid-row: 1 / span 2; aspect-ratio: 3 / 4; }
+.x-k-fig-a img { object-position: 50% 20%; }
+.x-k-fig-b, .x-k-fig-c { aspect-ratio: 5 / 4; }
+.x-k-fig-b img { object-position: 50% 25%; } .x-k-fig-c img { object-position: 50% 15%; }
+.x-k-fig figcaption { position: absolute; left: 1rem; bottom: .9rem; font-size: .95rem; font-weight: 600; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+.x-k-fig::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.45)); pointer-events: none; }
+.x-k-fig figcaption { z-index: 1; }
+
+.x-k-patterns { background: var(--x-bg-2); }
+.x-k-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: end; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+.x-k-head .x-h2, .x-k-head .x-body { margin: 0; }
+.x-k-swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.5rem); }
+.x-k-swatch { margin: 0; }
+.x-k-swatch img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 12px; transition: transform .7s var(--x-ease), box-shadow .5s var(--x-ease); }
+.x-k-swatch:hover img { transform: translateY(-4px) scale(1.015); box-shadow: 0 24px 50px -28px rgba(0,0,0,.9); }
+.x-k-swatch figcaption { margin-top: .75rem; font-weight: 600; font-size: 1rem; }
+
+.x-k-steplist { list-style: none; margin: clamp(1.75rem, 4vw, 3rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 3rem); counter-reset: none; }
+.x-k-steplist li { border-top: 1px solid var(--x-line); padding-top: 1.4rem; }
+.x-k-num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--x-gold); color: #17110a; font-weight: 700; margin-bottom: 1rem; }
+.x-k-steplist h3 { font-size: clamp(1.25rem, 1.8vw, 1.6rem); font-weight: 700; margin: 0 0 .5rem; color: var(--x-text); }
+.x-k-steplist p { margin: 0; color: var(--x-muted); max-width: 30ch; }
+
+.x-k-meaning { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; border-top: 1px solid var(--x-line); }
+.x-k-meaning-img { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; }
+.x-k-meaning-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 900px) {
+  .x-k-head, .x-k-meaning { grid-template-columns: 1fr; }
+  .x-k-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .x-k-steplist { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .x-k-worn-grid { grid-template-columns: 1fr 1fr; }
+  .x-k-fig-a { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 5; }
+  .x-k-fig-b, .x-k-fig-c { aspect-ratio: 3 / 4; }
+  .x-k-title { font-size: clamp(2.1rem, 10.5vw, 3rem); }
+  .x-k-cover-text .x-actions .x-btn { flex: 1 1 auto; }
+}
+
+/* ---------- MUSIC PAGE ---------- */
+#page-music section.x-m-cover { padding: 0; position: relative; min-height: 600px; height: 100vh; height: var(--x-full-h, 100lvh);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); overflow: hidden; background: var(--x-bg); }
+.x-m-cover-text { align-self: end; padding: 0 var(--x-pad) calc(clamp(3rem, 7vw, 5.5rem) + env(safe-area-inset-bottom, 0px)); position: relative; z-index: 3; }
+.x-m-cover-photo { margin: 0; position: relative; overflow: hidden; clip-path: inset(0 0 0 100%); animation: x-wipe 1.3s var(--x-ease-io) .1s forwards; }
+.x-m-cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; transform: scale(1.08); animation: x-settle 2s var(--x-ease) .1s forwards; }
+.x-m-cover-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--x-bg), rgba(13,11,9,0) 30%); }
+@keyframes x-wipe { to { clip-path: inset(0 0 0 0); } }
+
+.x-m-artist .x-body { margin: 0 0 .9rem; }
+.x-m-artist-links { display: flex; flex-wrap: wrap; gap: .6rem; }
+.x-m-pill { display: inline-flex; align-items: center; gap: .55rem; min-height: 46px; padding: 0 1.1rem 0 .9rem; border-radius: 999px; border: 1.5px solid rgba(242,235,221,.3); color: var(--x-text); text-decoration: none; font-weight: 600; transition: border-color .2s, background-color .2s, transform .18s var(--x-ease); }
+.x-m-pill:hover { border-color: var(--x-text); background: rgba(242,235,221,.05); }
+.x-m-pill:active { transform: scale(.97); }
+.x-m-pill svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.x-m-pill svg .solid { fill: currentColor; stroke: none; }
+
+.x-m-tracks { list-style: none; margin: 0; padding: 0; }
+.x-m-track { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); padding: clamp(1rem, 2vw, 1.5rem) 0; border-top: 1px solid var(--x-line); }
+.x-m-track:last-child { border-bottom: 1px solid var(--x-line); }
+.x-m-track-cover { width: clamp(84px, 11vw, 150px); aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 18px 40px -22px rgba(0,0,0,.9); transition: transform .5s var(--x-ease); }
+.x-m-track:hover .x-m-track-cover { transform: rotate(-2deg) scale(1.03); }
+.x-m-track-info { display: grid; gap: .2rem; }
+.x-m-track-no { color: var(--x-gold); font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.x-m-track-title { margin: 0; font-size: clamp(1.4rem, 3vw, 2.6rem); font-weight: 750; letter-spacing: -.025em; color: var(--x-text); line-height: 1.05; }
+.x-m-track-year { color: var(--x-muted); font-size: .95rem; }
+.x-m-track-links { display: flex; gap: .5rem; }
+.x-m-track-links .stream-btn { width: 48px !important; height: 48px !important; border-radius: 50% !important; border: 1.5px solid rgba(242,235,221,.3) !important; background: transparent !important; color: var(--x-text) !important; display: inline-grid !important; place-items: center; }
+.x-m-track-links .stream-btn:hover { border-color: var(--x-text) !important; }
+.x-m-track-links .stream-btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.x-m-track-links .stream-btn svg .solid { fill: currentColor; stroke: none; }
+.x-perf { background: var(--x-bg-2) !important; }
+
+.x-m-offers { list-style: none; margin: clamp(1.5rem, 4vw, 3rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 5rem); }
+.x-m-offers li { border-top: 1px solid var(--x-line); padding: 1.4rem 0 1.6rem; }
+.x-m-offers h3 { margin: 0 0 .35rem; font-size: clamp(1.5rem, 2.6vw, 2.3rem); font-weight: 750; letter-spacing: -.025em; color: var(--x-text); }
+.x-m-offers p { margin: 0; color: var(--x-muted); }
+
+/* ---------- CREATOR PAGE ---------- */
+.x-c-cover img { object-position: 50% 40%; }
+@media (max-width: 600px) { .x-c-cover img { object-position: 50% 30%; } .x-c-hide-phone { display: none; } }
+@media (min-width: 601px) { .x-c-hide-wide { display: none; } }
+.x-c-cover::before { height: 210px !important; background: linear-gradient(rgba(13,11,9,.82), rgba(13,11,9,.35) 60%, rgba(13,11,9,0)) !important; }
+.x-c-cover::after { height: 65%; background: linear-gradient(rgba(13,11,9,0), rgba(13,11,9,.6) 45%, rgba(13,11,9,.94)) !important; }
+.x-c-grid { list-style: none; margin: clamp(1.5rem, 4vw, 3rem) 0 0; padding: 0; columns: 3 300px; column-gap: clamp(.9rem, 2vw, 1.5rem); }
+.x-c-item { break-inside: avoid; margin: 0 0 clamp(1.2rem, 2.5vw, 2rem); }
+.x-c-open { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 12px; overflow: hidden; cursor: zoom-in; }
+.x-c-open img { width: 100%; height: auto; display: block; transition: transform .8s var(--x-ease), filter .4s; }
+.x-c-open:hover img { transform: scale(1.03); }
+.x-c-cap { display: flex; justify-content: space-between; gap: 1rem; margin: .7rem 0 0; font-size: .98rem; }
+.x-c-cap span:first-child { font-weight: 600; color: var(--x-text); }
+.x-c-cap span:last-child { color: var(--x-muted); }
+
+.x-c-yes { background: var(--x-bg-2); }
+.x-c-books { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: clamp(1.5rem, 5vw, 4rem); justify-content: center; }
+.x-c-book h3 { margin: 1.1rem 0 .9rem; font-size: 1.35rem; font-weight: 700; color: var(--x-text); }
+.x-c-book-cover { display: block; padding: 10px; border-radius: 8px; background-image: var(--kente-img); background-size: auto 260px; box-shadow: 0 30px 70px -35px rgba(0,0,0,.9); transition: transform .5s var(--x-ease); }
+.x-c-book-cover:hover { transform: translateY(-6px) rotate(-1deg); }
+.x-c-book-cover img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 3px; background: var(--x-bg); }
+.x-c-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* lightbox */
+.x-lb { position: fixed; inset: 0; z-index: 400; background: rgba(8,6,5,.94); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: calc(1.5rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); opacity: 0; transition: opacity .3s var(--x-ease); }
+.x-lb[hidden] { display: none; }
+.x-lb.is-open { opacity: 1; }
+.x-lb-fig { margin: 0; display: grid; justify-items: center; gap: .8rem; max-height: 100%; }
+.x-lb-fig img { max-width: 100%; max-height: calc(100svh - 7rem); object-fit: contain; border-radius: 8px; scale: .97; transition: scale .4s var(--x-ease); }
+.x-lb.is-open .x-lb-fig img { scale: 1; }
+.x-lb-fig figcaption { display: flex; gap: 1rem; color: var(--x-muted); }
+.x-lb-fig figcaption span:first-child { color: var(--x-text); font-weight: 600; }
+.x-lb-close, .x-lb-nav { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(242,235,221,.35); background: rgba(13,11,9,.5); color: var(--x-text); display: grid; place-items: center; }
+.x-lb-close:hover, .x-lb-nav:hover { border-color: var(--x-text); }
+.x-lb-close { position: absolute; top: calc(1rem + env(safe-area-inset-top, 0px)); right: 1rem; z-index: 2; }
+.x-lb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 900px) {
+  #page-music section.x-m-cover { display: block; }
+  .x-m-cover-photo { position: absolute; inset: 0; clip-path: none; animation: none; }
+  .x-m-cover-photo img { object-position: 50% 15%; }
+  .x-m-cover-photo::after { background: linear-gradient(rgba(13,11,9,0) 30%, rgba(13,11,9,.6) 60%, rgba(13,11,9,.95)); }
+  .x-m-cover-text { position: absolute; left: 0; right: 0; bottom: var(--x-bar-gap, 0px); }
+  .x-m-offers, .x-c-steps { grid-template-columns: 1fr; }
+  .x-c-grid { columns: 2 160px; }
+}
+@media (max-width: 600px) {
+  .x-m-track { grid-template-columns: auto minmax(0, 1fr); }
+  .x-m-track-links { grid-column: 1 / -1; }
+  .x-c-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .x-c-book .x-actions .x-btn { flex: 1 1 100%; min-height: 44px; }
+  .x-lb { grid-template-columns: 1fr; padding-inline: .75rem; }
+  .x-lb-nav { position: absolute; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+  .x-lb-prev { left: 1rem; } .x-lb-next { right: 1rem; }
+  .x-lb-fig img { max-height: calc(100svh - 10rem); }
+}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 900px) {
   .x-hero { grid-template-columns: 1fr; align-items: start; min-height: auto; padding-top: calc(76px + 1.5rem) !important; }
@@ -1385,6 +1574,9 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
   .x-kente-row { overflow-x: auto; width: auto; }
   .x-craft-word, .x-craft-img, .x-arrow, .x-release-cover img { transition: none !important; }
   html { scroll-behavior: auto; }
+  .x-m-cover-photo, .x-m-cover-photo img { animation: none !important; clip-path: none !important; transform: none !important; }
+  .x-lb, .x-lb-fig img { transition: none !important; }
+  .x-sym { transition: none !important; rotate: var(--r) !important; scale: 1 !important; }
   .x-cover img, .x-cover-cue { animation: none !important; transform: none !important; opacity: 1 !important; }
   .x-track, .x-slide, .x-slide img { transition: none !important; }
 }
@@ -1432,13 +1624,14 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
            srcset="/static/images/landing-rex-p-900.webp 900w, /static/images/landing-rex-p.webp 1718w"
            sizes="100vw" alt="Rex by the sea in a black and gold embroidered jacket" fetchpriority="high">
     </picture>
+    <div class="x-kente-band x-cover-band" aria-hidden="true"></div>
     <button class="x-cover-cue" type="button" aria-label="Scroll down" onclick="document.getElementById('x-intro').scrollIntoView({behavior:'smooth'})">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
     </button>
   </section>
 
   <!-- 2 · INTRO: full-screen photos that change as you scroll -->
-  <section class="x-intro" id="x-intro" style="--n:6" aria-labelledby="x-hero-title">
+  <section class="x-intro" id="x-intro" style="--n:13" aria-labelledby="x-hero-title">
     <div class="x-stage">
       <div class="x-slides" aria-label="Photos of Rex">
         <figure class="x-slide is-active"><img src="/static/images/rex-makes-1.webp" alt="Rex in a black and gold jacket over kente, in front of pink flowers"></figure>
@@ -1447,8 +1640,15 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
         <figure class="x-slide"><img src="/static/images/rex-makes-4.webp" alt="Black and white portrait of Rex by the sea" loading="lazy"></figure>
         <figure class="x-slide"><img src="/static/images/rex-makes-5.webp" alt="Rex smiling in a red beaded jacket by the sea" loading="lazy"></figure>
         <figure class="x-slide"><img src="/static/images/rex-makes-6.webp" alt="Rex in a red beaded jacket standing on a boat" loading="lazy"></figure>
+        <figure class="x-slide"><img src="/static/images/rex-makes-7.webp" alt="Rex on a stool in a white shirt with a kente stole" loading="lazy"></figure>
+        <figure class="x-slide"><img src="/static/images/rex-makes-8.webp" alt="Rex smiling in green sunglasses and a white fleece" loading="lazy"></figure>
+        <figure class="x-slide"><img src="/static/images/rex-makes-9.webp" alt="Rex smiling, peeking out from behind a patterned jacket" loading="lazy"></figure>
+        <figure class="x-slide"><img src="/static/images/rex-makes-10.webp" alt="Rex seated in a white shirt and kente stole, looking aside" loading="lazy"></figure>
+        <figure class="x-slide"><img src="/static/images/rex-makes-11.webp" alt="Rex leaning on a pool rail in a red beaded jacket" loading="lazy"></figure>
+        <figure class="x-slide"><img src="/static/images/rex-makes-12.webp" alt="Close portrait of Rex in sunglasses by the sea" loading="lazy"></figure>
+        <figure class="x-slide"><img src="/static/images/rex-makes-13.webp" alt="Rex seated by a window in a brown leather shirt" loading="lazy"></figure>
       </div>
-      <div class="x-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="x-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="x-intro-text">
         <h1 class="x-hero-title" id="x-hero-title">
           <span class="x-line"><span>Rex makes music,</span></span>
@@ -1461,8 +1661,8 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
   </section>
 
   <!-- 2 · NEW RELEASE -->
-  <section class="x-release" id="whats-new" aria-labelledby="wn-title">
-    <div class="x-release-cover x-rv">
+  <section class="x-release x-adinkra" id="whats-new" aria-labelledby="wn-title">
+    <div class="x-release-cover x-kente-frame x-rv">
       <img class="cover-art" id="wn-cover" alt="Odo Mu Anigye cover art">
     </div>
     <div class="x-release-text">
@@ -1474,7 +1674,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
   </section>
 
   <!-- 3 · THREE CRAFTS -->
-  <section class="x-crafts" id="trinity" aria-label="What Rex does">
+  <section class="x-crafts x-adinkra" id="trinity" aria-label="What Rex does">
     <a class="x-craft x-rv" href="/music" onclick="navigate('music');return false">
       <span class="x-craft-word">Music</span>
       <span class="x-craft-line">Singles, live shows and the band</span>
@@ -1496,7 +1696,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
   </section>
 
   <!-- 4 · LIVE -->
-  <section class="x-live" aria-labelledby="x-live-title">
+  <section class="x-live x-adinkra" aria-labelledby="x-live-title">
     <div class="x-live-text">
       <h2 class="x-h2 x-rv" id="x-live-title">This is Rex</h2>
       <p class="x-body x-rv" style="--i:1">A minute with Rex, on stage and off.</p>
@@ -1523,7 +1723,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
   </section>
 
   <!-- 6 · ILLUSTRATION -->
-  <section class="x-art" aria-labelledby="x-art-title">
+  <section class="x-art x-adinkra" aria-labelledby="x-art-title">
     <h2 class="x-h2 x-rv" id="x-art-title">Drawn by Rex</h2>
     <div class="x-art-grid">
       <figure class="x-rv"><img src="/static/images/a-king-is-born.jpg" alt="Cover of the book A King is Born" loading="lazy"><figcaption>A King is Born</figcaption></figure>
@@ -1534,7 +1734,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
   </section>
 
   <!-- 7 · BROCHURE -->
-  <section class="x-brochure" id="brochure" aria-labelledby="x-bro-title">
+  <section class="x-brochure x-adinkra" id="brochure" aria-labelledby="x-bro-title">
     <a class="x-brochure-cover x-rv" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793743560/REX_BOATENG2_-_brand_broch.pdf" target="_blank" rel="noopener" aria-label="Open the Rex brand brochure (PDF)">
       <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_900/v1793743560/REX_BOATENG2_-_brand_broch.jpg" alt="Cover of the Rex Means King brand brochure" loading="lazy">
     </a>
@@ -1550,6 +1750,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
 
   <!-- 8 · CONTACT -->
   <section class="x-contact" aria-labelledby="x-contact-title">
+    <div class="x-kente-band x-contact-band" aria-hidden="true"></div>
     <h2 class="x-contact-title x-rv" id="x-contact-title">Book Rex, order kente or commission a drawing.</h2>
     <div class="x-actions x-rv" style="--i:1">
       <button class="x-btn x-btn-solid" type="button" onclick="openContact('general')">Contact Rex</button>
@@ -1557,7 +1758,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
     </div>
   </section>
 
-  <footer class="x-footer">
+  <footer class="x-footer x-adinkra">
     <div class="x-footer-top">
       <img class="x-footer-logo" src="/static/images/rex-main-logo-nbg.webp" alt="Rex">
       <div class="x-footer-nav" role="navigation" aria-label="Footer">
@@ -1576,23 +1777,37 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
 
 <!-- ======================== PAGE: MUSIC ======================== -->
 <div id="page-music" class="page">
-  <div class="inner-hero adinkra-overlay">
-    <div class="inner-hero-bg"></div>
-    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(37,0,16,.95) 0%,rgba(37,0,16,.35) 60%,transparent)"></div>
-    <div class="inner-hero-content">
-      <span class="inner-hero-overline">Chapter One</span>
-      <h1 class="inner-hero-title" style="background:linear-gradient(135deg,var(--ivory),var(--scarlet),var(--gold-lt));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Rex — The Music</h1>
-      <p class="inner-hero-sub">Beats built from the soul. Rhythms forged in Ghana's fire.</p>
+
+  <!-- 1 · OPENING -->
+  <section class="x-m-cover" aria-labelledby="m-title">
+    <div class="x-m-cover-text">
+      <h1 class="x-k-title" id="m-title">
+        <span class="x-line"><span>Rex,</span></span>
+        <span class="x-line"><span>live.</span></span>
+      </h1>
+      <p class="x-k-sub x-fade" style="--d:.45s">Lead singer of a live band, with new singles out on every platform.</p>
+      <div class="x-actions x-fade" style="--d:.6s">
+        <a class="x-btn x-btn-solid" href="https://open.spotify.com/artist/3UqdRlGOC1RShlcC3uhJHv" target="_blank" rel="noopener">Listen on Spotify</a>
+        <a class="x-btn x-btn-line" href="#on-stage" onclick="document.getElementById('on-stage').scrollIntoView({behavior:'smooth'});return false">Watch him live</a>
+      </div>
     </div>
-  </div>
-  <div class="kente-stripe"></div>
-  <!-- ── PERFORMANCE CAROUSEL ─────────────────────────────────────────────────
-       After uploading Rex's videos to Cloudinary, update the `performances`
-       array in the script below.  The thumbnail URL is auto-generated from the
-       video file — just swap /video/upload/ for
-       /video/upload/so_auto,f_jpg,q_auto,w_800/ and change the extension to .jpg
-  ─────────────────────────────────────────────────────────────────────────── -->
-    <section class="perf-showcase x-perf" aria-labelledby="x-perf-title">
+    <figure class="x-m-cover-photo"><img src="/images/rex-the-musician.jpg" alt="Rex singing on stage in a kente jacket and a white hat"></figure>
+    <div class="x-kente-band x-cover-band" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2 · RELEASES -->
+  <section class="x-m-listen x-adinkra" id="discography" aria-labelledby="m-listen-title">
+    <div class="x-k-head">
+      <h2 class="x-h2 x-rv" id="m-listen-title">Listen</h2>
+      <div class="x-m-artist x-rv" style="--i:1">
+        <p class="x-body">Follow Rex as Rexxx Music.</p>
+        <div class="x-m-artist-links" id="artist-links"></div>
+      </div>
+    </div>
+    <ol class="x-m-tracks" id="song-grid" aria-label="Releases"></ol>
+  </section>
+
+  <section class="perf-showcase x-perf x-adinkra" id="on-stage" aria-labelledby="x-perf-title">
     <div class="x-perf-head">
       <h2 class="x-h2 x-rv" id="x-perf-title">On stage</h2>
       <div class="x-perf-nav x-rv" style="--i:1">
@@ -1603,354 +1818,253 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
     <div class="x-player x-rv" id="perf-stage" style="--i:1"></div>
     <div class="x-reel" id="perf-dots" role="list" aria-label="All performances"></div>
   </section>
-  <!-- DISCOGRAPHY -->
-  <section class="discography adinkra-overlay" id="discography">
-    <div class="disc-head">
-      <p class="section-label reveal">Listen</p>
-      <h2 class="section-title reveal delay-1">The Music</h2>
-      <p class="section-sub reveal delay-2" style="margin:auto;text-align:center">Every release, on every platform. Tap a platform to listen.</p>
-      <div class="stream-row reveal delay-2" id="artist-links" style="justify-content:center"></div>
-    </div>
-    <div class="song-grid" id="song-grid"></div>
+
+  <!-- 4 · WORK WITH REX -->
+  <section class="x-m-work x-adinkra" aria-labelledby="m-work-title">
+    <h2 class="x-h2 x-rv" id="m-work-title">Work with Rex</h2>
+    <ul class="x-m-offers">
+      <li class="x-rv"><h3>Live shows</h3><p>Rex and his band for events, venues and cruises.</p></li>
+      <li class="x-rv" style="--i:1"><h3>Features</h3><p>Guest vocals and collaborations with other artists.</p></li>
+      <li class="x-rv" style="--i:2"><h3>Songwriting</h3><p>Lyrics and melody for new songs.</p></li>
+      <li class="x-rv" style="--i:3"><h3>Interviews</h3><p>Radio, podcasts and brand partnerships.</p></li>
+    </ul>
   </section>
 
-  <section class="music-collab adinkra-overlay">
-    <div style="position:relative;z-index:1">
-      <p class="section-label reveal">Behind The Sound</p>
-      <h2 class="section-title reveal delay-1">What Rex Offers</h2>
-      <div class="collab-grid">
-        <div class="collab-card reveal delay-1"><div class="collab-icon">🎛️</div><div class="collab-name">Music Production</div><div class="collab-role">Original beats &amp; soundscapes</div></div>
-        <div class="collab-card reveal delay-2"><div class="collab-icon">🎤</div><div class="collab-name">Artist Features</div><div class="collab-role">Collabs &amp; guest appearances</div></div>
-        <div class="collab-card reveal delay-3"><div class="collab-icon">🎼</div><div class="collab-name">Songwriting</div><div class="collab-role">Lyrics, melody &amp; composition</div></div>
-        <div class="collab-card reveal delay-1"><div class="collab-icon">🎷</div><div class="collab-name">Live Performances</div><div class="collab-role">Stage presence &amp; energy</div></div>
-        <div class="collab-card reveal delay-2"><div class="collab-icon">📻</div><div class="collab-name">Radio / Podcast</div><div class="collab-role">Interviews &amp; brand deals</div></div>
-        <div class="collab-card reveal delay-3"><div class="collab-icon">🌍</div><div class="collab-name">Cultural Fusion</div><div class="collab-role">African sounds, global reach</div></div>
-      </div>
+  <!-- 5 · CLOSE -->
+  <section class="x-contact" aria-labelledby="m-contact-title">
+    <div class="x-kente-band x-contact-band" aria-hidden="true"></div>
+    <h2 class="x-contact-title x-rv" id="m-contact-title">Book Rex for your next show.</h2>
+    <div class="x-actions x-rv" style="--i:1">
+      <button class="x-btn x-btn-solid" type="button" onclick="openContact('general')">Contact Rex</button>
+      <a class="x-btn x-btn-line" href="https://www.youtube.com/@Officialrexxxmusic" target="_blank" rel="noopener">YouTube</a>
     </div>
   </section>
-  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+
+  <footer class="x-footer x-adinkra">
+    <div class="x-footer-top">
+      <img class="x-footer-logo" src="/static/images/rex-main-logo-nbg.webp" alt="Rex">
+      <div class="x-footer-nav" role="navigation" aria-label="Footer">
+        <a href="/music" onclick="navigate('music');return false">Music</a>
+        <a href="/african-king" onclick="navigate('kente');return false">Kente</a>
+        <a href="/creator" onclick="navigate('books');return false">Illustration</a>
+        <a href="https://open.spotify.com/artist/3UqdRlGOC1RShlcC3uhJHv" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/us/artist/rexxx-music/1739375387" target="_blank" rel="noopener">Apple Music</a>
+        <a href="https://www.youtube.com/@Officialrexxxmusic" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/_rexmeansking/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <p class="x-footer-small">© 2026 Rex Boateng · Made in Ghana</p>
+  </footer>
 </div>
 
-<!-- ======================== PAGE: KENTE ======================== -->
+<!-- ======================== PAGE: KENTE (THE AFRICAN KING) ======================== -->
 <div id="page-kente" class="page">
-  <div class="inner-hero adinkra-overlay">
-    <div class="inner-hero-bg"></div>
-    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(30,26,0,.95) 0%,rgba(30,26,0,.4) 60%,transparent)"></div>
-    <div class="inner-hero-content">
-      <span class="inner-hero-overline">Chapter Two</span>
-      <h1 class="inner-hero-title">Rex — The African King</h1>
-      <p class="inner-hero-sub">Kente: The cloth of kings. Worn with purpose, shared with the world.</p>
-    </div>
-  </div>
-  <div class="kente-stripe"></div>
 
-  <section class="kente-collection adinkra-overlay">
-    <div style="position:relative;z-index:1">
-      <p class="section-label reveal">The Cloth of Kings</p>
-      <h2 class="section-title reveal delay-1">Kente Collection</h2>
-      <p class="section-sub reveal delay-2">Each pattern tells a story. Each colour carries a meaning. Discover the living art of Ghanaian Kente — reimagined for today's world.</p>
-
-      <!-- ═══════════════════════════════════════════════════════════════════
-           KENTE MOSAIC IMAGE PATHS
-           Each cell has a .km-img-wrap with aspect-ratio set inline.
-           Change the aspect-ratio value on any cell to resize it freely,
-           e.g. style="aspect-ratio:1/1"  →  square
-                style="aspect-ratio:2/1"  →  wide landscape (default for span-2)
-                style="aspect-ratio:3/4"  →  portrait
-                style="aspect-ratio:4/3"  →  gentle landscape
-           To add a new pattern, copy any km-item block and paste it below.
-      ═══════════════════════════════════════════════════════════════════ -->
-      <div class="kente-mosaic reveal">
-
-        <!-- CELL 1 ── wide (span 2) ── aspect-ratio 2/1 keeps row even ── UPDATE PATH ↓ -->
-        <div class="km-item">
-          <div class="km-img-wrap" style="aspect-ratio:2/1">
-            <img src="/static/images/kente-shadow.webp" alt="Royalty Pattern">
-            <div class="km-ph"></div>
-          </div>
-          <div class="km-label">Royalty Pattern</div>
-        </div>
-
-        <!-- CELL 2 ── 1 col ── UPDATE PATH ↓ -->
-        <div class="km-item">
-          <div class="km-img-wrap" style="aspect-ratio:1/1">
-            <img src="/static/images/kente-black-red.jpg" alt="Heritage Weave">
-            <div class="km-ph"></div>
-          </div>
-          <div class="km-label">Heritage Weave</div>
-        </div>
-
-        <!-- CELL 3 ── 1 col ── UPDATE PATH ↓ -->
-        <div class="km-item">
-          <div class="km-img-wrap" style="aspect-ratio:1/1">
-            <img src="/static/images/kente-green-black.jpg" alt="Sacred Cloth">
-            <div class="km-ph"></div>
-          </div>
-          <div class="km-label">Sacred Cloth</div>
-        </div>
-
-        <!-- CELL 4 ── 1 col ── UPDATE PATH ↓ -->
-        <div class="km-item">
-          <div class="km-img-wrap" style="aspect-ratio:1/1">
-            <img src="/static/images/kente-pink.jpg" alt="Gold Standard">
-            <div class="km-ph"></div>
-          </div>
-          <div class="km-label">Gold Standard</div>
-        </div>
-
-        <!-- CELL 5 ── wide (span 2) ── aspect-ratio 2/1 ── UPDATE PATH ↓ -->
-        <div class="km-item">
-          <div class="km-img-wrap" style="aspect-ratio:2/1">
-            <img src="/static/images/kente-new-1.jpg" alt="Modern Fusion">
-            <div class="km-ph"></div>
-          </div>
-          <div class="km-label">Modern Fusion</div>
-        </div>
-
-        <!-- CELL 6 ── 1 col ── UPDATE PATH ↓ -->
-        <div class="km-item">
-          <div class="km-img-wrap" style="aspect-ratio:1/1">
-            <img src="/static/images/kente-red.jpg" alt="Classic Ashanti">
-            <div class="km-ph"></div>
-          </div>
-          <div class="km-label">Classic Ashanti</div>
-        </div>
-
-          <div class="km-item">
-          <div class="km-img-wrap" style="aspect-ratio:4/3">
-            <img src="/static/images/rex-in-chair.png" alt="Classic Ashanti">
-            <div class="km-ph"></div>
-          </div>
-          <div class="km-label">Rex In Chair</div>
-        </div>
-
-          <div class="km-item">
-          <div class="km-img-wrap" style="aspect-ratio:3/3">
-            <img src="/static/images/k-yellow-rex.jpg" alt="Classic Ashanti">
-            <div class="km-ph"></div>
-          </div>
-          <div class="km-label">Yellow Kente Design</div>
-        </div>
-
-          <div class="km-item">
-          <div class="km-img-wrap" style="aspect-ratio:3/3">
-            <img src="/static/images/k-blue-rex.jpg" alt="Classic Ashanti">
-            <div class="km-ph"></div>
-          </div>
-          <div class="km-label">Blue Kente Design</div>
-        </div>
-
-        <!-- ── ADD MORE CELLS BELOW ─────────────────────────────────────────
-             <div class="km-item">
-               <div class="km-img-wrap" style="aspect-ratio:1/1">
-                 <img src="/static/images/your-kente.jpg" alt="Pattern Name">
-                 <div class="km-ph"></div>
-               </div>
-               <div class="km-label">Pattern Name</div>
-             </div>
-        ──────────────────────────────────────────────────────────────────── -->
-
+  <!-- 1 · OPENING -->
+  <section class="x-cover x-k-cover" aria-labelledby="k-title">
+    <picture><img src="/static/images/rex-kente-2.webp" alt="Rex in a gold kente jacket against a dark background"></picture>
+    <div class="x-k-cover-text">
+      <h1 class="x-k-title" id="k-title">
+        <span class="x-line"><span>Kente,</span></span>
+        <span class="x-line"><span>made to order.</span></span>
+      </h1>
+      <p class="x-k-sub x-fade" style="--d:.45s">Authentic Ghanaian kente cloth and designs from Rex, the African King.</p>
+      <div class="x-actions x-fade" style="--d:.6s">
+        <button class="x-btn x-btn-solid" type="button" onclick="openContact('kente')">Order on WhatsApp</button>
+        <a class="x-btn x-btn-line" href="#k-patterns" onclick="document.getElementById('k-patterns').scrollIntoView({behavior:'smooth'});return false">See the patterns</a>
       </div>
+    </div>
+    <div class="x-kente-band x-cover-band" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2 · WORN BY REX -->
+  <section class="x-k-worn x-adinkra" aria-labelledby="k-worn-title">
+    <h2 class="x-h2 x-rv" id="k-worn-title">Worn by Rex</h2>
+    <div class="x-k-worn-grid">
+      <figure class="x-k-fig x-k-fig-a x-rv"><img src="/static/images/rex-kente-1.webp" alt="Rex in a green and gold kente jacket with long gold fringes" loading="lazy"><figcaption>Fringed kente jacket</figcaption></figure>
+      <figure class="x-k-fig x-k-fig-b x-rv" style="--i:1"><img src="/static/images/rex-kente-3.webp" alt="Rex seated in a kente cardigan against a yellow backdrop" loading="lazy"><figcaption>Kente cardigan</figcaption></figure>
+      <figure class="x-k-fig x-k-fig-c x-rv" style="--i:2"><img src="/static/images/k-yellow-rex.jpg" alt="Rex in a yellow kente design" loading="lazy"><figcaption>Yellow kente design</figcaption></figure>
     </div>
   </section>
 
-  <section class="kente-info adinkra-overlay">
-    <div class="kente-heritage reveal-left" style="position:relative;z-index:1">
-      <h3>Why Kente?</h3>
-      <p>Kente is more than fabric — it is identity, history, and pride woven into every thread. Originating with the Ashanti and Ewe peoples of Ghana, Kente patterns are a language of their own, communicating status, occasion, and philosophy.</p>
-      <p>Rex's mission is to carry this royal tradition into global fashion, business, and cultural conversations — ensuring the world recognises Kente not just as beautiful cloth, but as living heritage.</p>
-      <div class="kente-stat">
-        <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">Patterns Available</span></div>
-        <div class="stat-item"><span class="stat-num">5★</span><span class="stat-label">Artisan Quality</span></div>
-        <div class="stat-item"><span class="stat-num">GH</span><span class="stat-label">Made in Ghana</span></div>
-      </div>
+  <!-- 3 · THE PATTERNS -->
+  <section class="x-k-patterns x-adinkra" id="k-patterns" aria-labelledby="k-pat-title">
+    <div class="x-k-head">
+      <h2 class="x-h2 x-rv" id="k-pat-title">The patterns</h2>
+      <p class="x-body x-rv" style="--i:1">A few of the weaves Rex works with. Ask for any of them, or bring your own colours.</p>
     </div>
-    <div class="kente-shop-strip reveal-right delay-1" style="position:relative;z-index:1">
-      <h3 style="font-family:'Cinzel',serif;color:var(--gold-lt);margin-bottom:1.2rem;font-size:1.1rem;letter-spacing:.05em">Shop &amp; Commission</h3>
-      <div class="kshop-btn">👔 Browse Kente Collections</div>
-      <div class="kshop-btn">✂️ Custom Commissions</div>
-      <div class="kshop-btn">🎁 Corporate &amp; Event Gifting</div>
-      <div class="kshop-btn">📦 Worldwide Shipping Available</div>
-      <div class="kshop-btn" onclick="openContact('kente')">📞 Book a Consultation with Rex</div>
-      <div class="kente-contact-cta"><button class="btn-primary" onclick="openContact('kente')">Get in Touch →</button></div>
+    <!-- To add a pattern: copy one <figure> below and change the image, alt text and name. -->
+    <div class="x-k-swatches">
+      <figure class="x-k-swatch x-rv"><img src="/static/images/kente-shadow.webp" alt="Royalty Pattern kente" loading="lazy"><figcaption>Royalty Pattern</figcaption></figure>
+      <figure class="x-k-swatch x-rv" style="--i:1"><img src="/static/images/kente-black-red.jpg" alt="Heritage Weave kente" loading="lazy"><figcaption>Heritage Weave</figcaption></figure>
+      <figure class="x-k-swatch x-rv" style="--i:2"><img src="/static/images/kente-green-black.jpg" alt="Sacred Cloth kente" loading="lazy"><figcaption>Sacred Cloth</figcaption></figure>
+      <figure class="x-k-swatch x-rv"><img src="/static/images/kente-pink.jpg" alt="Gold Standard kente" loading="lazy"><figcaption>Gold Standard</figcaption></figure>
+      <figure class="x-k-swatch x-rv" style="--i:1"><img src="/static/images/kente-new-1.jpg" alt="Modern Fusion kente" loading="lazy"><figcaption>Modern Fusion</figcaption></figure>
+      <figure class="x-k-swatch x-rv" style="--i:2"><img src="/static/images/kente-red.jpg" alt="Classic Ashanti kente" loading="lazy"><figcaption>Classic Ashanti</figcaption></figure>
     </div>
   </section>
-  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+
+  <!-- 4 · HOW ORDERING WORKS -->
+  <section class="x-k-steps x-adinkra" aria-labelledby="k-steps-title">
+    <h2 class="x-h2 x-rv" id="k-steps-title">How to order</h2>
+    <ol class="x-k-steplist">
+      <li class="x-rv"><span class="x-k-num">1</span><h3>Pick a pattern</h3><p>Choose one above, or describe the colours and the occasion you have in mind.</p></li>
+      <li class="x-rv" style="--i:1"><span class="x-k-num">2</span><h3>Message Rex</h3><p>Send your idea on WhatsApp. Rex talks you through the cloth, size and use.</p></li>
+      <li class="x-rv" style="--i:2"><span class="x-k-num">3</span><h3>Get it made</h3><p>Rex confirms the details and the timing, then has your kente made.</p></li>
+    </ol>
+  </section>
+
+  <!-- 5 · MEANING -->
+  <section class="x-k-meaning" aria-labelledby="k-mean-title">
+    <div class="x-k-meaning-img x-rv x-rv-clip"><img src="/static/images/kente-art.jpg" alt="Folds of bright kente cloth" loading="lazy"></div>
+    <div>
+      <h2 class="x-h2 x-rv" id="k-mean-title">The cloth of kings</h2>
+      <p class="x-body x-rv" style="--i:1">Kente comes from the Ashanti and Ewe peoples of Ghana. Every pattern and colour carries a meaning, which is why it is worn for the moments that matter.</p>
+    </div>
+  </section>
+
+  <!-- 6 · CLOSE -->
+  <section class="x-contact" aria-labelledby="k-contact-title">
+    <div class="x-kente-band x-contact-band" aria-hidden="true"></div>
+    <h2 class="x-contact-title x-rv" id="k-contact-title">Ready for your kente?</h2>
+    <div class="x-actions x-rv" style="--i:1">
+      <button class="x-btn x-btn-solid" type="button" onclick="openContact('kente')">Order on WhatsApp</button>
+      <a class="x-btn x-btn-line" href="https://www.instagram.com/_rexmeansking/" target="_blank" rel="noopener">See more on Instagram</a>
+    </div>
+  </section>
+
+  <footer class="x-footer x-adinkra">
+    <div class="x-footer-top">
+      <img class="x-footer-logo" src="/static/images/rex-main-logo-nbg.webp" alt="Rex">
+      <div class="x-footer-nav" role="navigation" aria-label="Footer">
+        <a href="/music" onclick="navigate('music');return false">Music</a>
+        <a href="/african-king" onclick="navigate('kente');return false">Kente</a>
+        <a href="/creator" onclick="navigate('books');return false">Illustration</a>
+        <a href="https://open.spotify.com/artist/3UqdRlGOC1RShlcC3uhJHv" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/us/artist/rexxx-music/1739375387" target="_blank" rel="noopener">Apple Music</a>
+        <a href="https://www.youtube.com/@Officialrexxxmusic" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/_rexmeansking/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <p class="x-footer-small">© 2026 Rex Boateng · Made in Ghana</p>
+  </footer>
 </div>
 
 <!-- ======================== PAGE: BOOKS (ILLUSTRATIONS) ======================== -->
 <div id="page-books" class="page">
-  <div class="inner-hero adinkra-overlay">
-    <div class="inner-hero-bg"></div>
-    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(20,0,37,.95) 0%,rgba(20,0,37,.4) 60%,transparent)"></div>
-    <div class="inner-hero-content">
-      <span class="inner-hero-overline">Chapter Three</span>
-      <h1 class="inner-hero-title">Rex — The Creator</h1>
-      <p class="inner-hero-sub">Pen to world. African visions brought to vivid life.</p>
-    </div>
-  </div>
-  <div class="kente-stripe"></div>
 
-  <section class="illus-filters adinkra-overlay reveal">
-    <div style="position:relative;z-index:1">
-      <p class="section-label">The Gallery</p>
-      <h2 class="section-title reveal delay-1">Illustration Works</h2>
-      <p class="section-sub reveal delay-2">A visual language rooted in Ghana's colours, myths and modernity. Each piece is an original exploration — character, culture, and craft distilled onto the page.</p>
-      <div class="filter-tabs">
-        <button class="ftab active">All Works</button>
-        <button class="ftab">Characters</button>
-        <button class="ftab">Landscapes</button>
-        <button class="ftab">Cultural</button>
-        <button class="ftab">Afrofuturism</button>
-        <button class="ftab">Children's</button>
+  <!-- 1 · OPENING -->
+  <section class="x-cover x-c-cover" aria-labelledby="c-title">
+    <picture>
+      <source media="(min-width: 601px)" srcset="/static/images/illus-king-animals.webp">
+      <img src="/static/images/illus-cat-and-ant.webp" alt="An illustration by Rex" fetchpriority="high">
+    </picture>
+    <div class="x-k-cover-text">
+      <h1 class="x-k-title" id="c-title">
+        <span class="x-line"><span>Drawn by hand,</span></span>
+        <span class="x-line"><span>rooted in Ghana.</span></span>
+      </h1>
+      <p class="x-k-sub x-fade" style="--d:.45s">Book covers, characters and stories, illustrated by Rex.</p>
+      <div class="x-actions x-fade" style="--d:.6s">
+        <button class="x-btn x-btn-solid" type="button" onclick="openContact('commission')">Commission a drawing</button>
+        <a class="x-btn x-btn-line" href="#c-work" onclick="document.getElementById('c-work').scrollIntoView({behavior:'smooth'});return false">See the work</a>
       </div>
     </div>
+    <div class="x-kente-band x-cover-band" aria-hidden="true"></div>
   </section>
 
-  <!-- FEATURED ILLUSTRATION -->
-  <section class="illus-featured reveal">
-    <div class="featured-frame">
-      <div class="featured-art">
-        <div class="featured-art-fallback">
-          <span>Add image at /static/images/african-king-animals.jpg</span>
-        </div>
-        <img src="/static/images/african-king-animals.jpg"
-             alt="African King &amp; Animals — Rex Illustration"
-             onerror="this.style.opacity='0'"
-             style="position:absolute;inset:0;z-index:1;">
-        <div class="featured-caption">
-          <div>
-            <h3>African King &amp; Animals</h3>
-            <p>Character Illustration · Mixed Media · 2024</p>
-          </div>
-          <span class="featured-tag">Featured Work</span>
-        </div>
-      </div>
-    </div>
+  <!-- 2 · THE WORK -->
+  <section class="x-c-work x-adinkra" id="c-work" aria-labelledby="c-work-title">
+    <h2 class="x-h2 x-rv" id="c-work-title">The work</h2>
+    <!-- To add a piece: copy one <li> and change the image, title and kind (in data-* and the caption). -->
+    <ul class="x-c-grid">
+      <li class="x-c-item x-rv" style="--i:0"><button type="button" class="x-c-open" data-src="/static/images/illus-market.webp" data-title="The Market Woman" data-kind="Painting" aria-label="View The Market Woman larger"><img src="/static/images/illus-market.webp" alt="The Market Woman, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Market Woman</span><span>Painting</span></p></li>
+      <li class="x-c-item x-c-hide-phone x-rv" style="--i:1"><button type="button" class="x-c-open" data-src="/static/images/illus-cat-and-ant.webp" data-title="The Caterpillar and the Ant" data-kind="Children’s story" aria-label="View The Caterpillar and the Ant larger"><img src="/static/images/illus-cat-and-ant.webp" alt="The Caterpillar and the Ant, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Caterpillar and the Ant</span><span>Children’s story</span></p></li>
+      <li class="x-c-item x-rv" style="--i:1"><button type="button" class="x-c-open" data-src="/static/images/illus-woman.webp" data-title="African Woman" data-kind="Character" aria-label="View African Woman larger"><img src="/static/images/illus-woman.webp" alt="African Woman, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>African Woman</span><span>Character</span></p></li>
+      <li class="x-c-item x-rv" style="--i:2"><button type="button" class="x-c-open" data-src="/static/images/illus-king-is-born.webp" data-title="A King is Born" data-kind="Book cover" aria-label="View A King is Born larger"><img src="/static/images/illus-king-is-born.webp" alt="A King is Born, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>A King is Born</span><span>Book cover</span></p></li>
+      <li class="x-c-item x-rv" style="--i:0"><button type="button" class="x-c-open" data-src="/static/images/illus-free-style.webp" data-title="The Art" data-kind="Painting" aria-label="View The Art larger"><img src="/static/images/illus-free-style.webp" alt="The Art, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Art</span><span>Painting</span></p></li>
+      <li class="x-c-item x-rv" style="--i:1"><button type="button" class="x-c-open" data-src="/static/images/illus-tree.webp" data-title="The Tree of Life" data-kind="Children’s story" aria-label="View The Tree of Life larger"><img src="/static/images/illus-tree.webp" alt="The Tree of Life, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Tree of Life</span><span>Children’s story</span></p></li>
+      <li class="x-c-item x-c-hide-wide x-rv" style="--i:2"><button type="button" class="x-c-open" data-src="/static/images/illus-king-animals.webp" data-title="African King &amp; Animals" data-kind="Character" aria-label="View African King &amp; Animals larger"><img src="/static/images/illus-king-animals.webp" alt="African King &amp; Animals, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>African King &amp; Animals</span><span>Character</span></p></li>
+      <li class="x-c-item x-rv" style="--i:0"><button type="button" class="x-c-open" data-src="/static/images/illus-wash-it.webp" data-title="Wash It" data-kind="Book cover" aria-label="View Wash It larger"><img src="/static/images/illus-wash-it.webp" alt="Wash It, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>Wash It</span><span>Book cover</span></p></li>
+    </ul>
   </section>
 
-  <div class="illus-styles reveal">
-    <div class="style-chip"><div class="style-chip-dot" style="background:#A31010"></div><div class="style-chip-name">Afro-Cultural</div></div>
-    <div class="style-chip"><div class="style-chip-dot" style="background:#D4A040"></div><div class="style-chip-name">Bold Line Art</div></div>
-    <div class="style-chip"><div class="style-chip-dot" style="background:#3D0A6E"></div><div class="style-chip-name">Afrofuturism</div></div>
-    <div class="style-chip"><div class="style-chip-dot" style="background:#CC2530"></div><div class="style-chip-name">Character Design</div></div>
-    <div class="style-chip"><div class="style-chip-dot" style="background:#F5CE60"></div><div class="style-chip-name">Children's Illustration</div></div>
-  </div>
-
-  <!-- MASONRY GALLERY — update src paths as illustrations become available -->
-  <section class="illus-gallery adinkra-overlay">
-    <div style="position:relative;z-index:1">
-      <p class="section-label reveal">Portfolio</p>
-      <h2 class="section-title reveal delay-1">Selected Illustrations</h2>
-      <div class="masonry-grid" style="margin-top:2.5rem">
-
-        <!-- 01 · The Caterpillar And The Ant · portrait tall  ── UPDATE PATH ↓ -->
-        <div class="illus-item reveal delay-1">
-          <div class="illus-img-wrap" style="aspect-ratio:400/520">
-            <img src="/static/images/cat-and-ant.jpg" alt="The Caterpillar And The Ant" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
-            <div class="illus-ph"><span class="illus-ph-num">01</span><span class="illus-ph-label">The Caterpillar And The Ant</span><span class="illus-ph-hint">cat-and-ant.jpg</span></div>
-          </div>
-          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">The Caterpillar And The Ant</div><div class="illus-overlay-cat">Character · Children's</div></div>
-        </div>
-
-        <!-- 02 · The Market Woman · landscape  ── UPDATE PATH ↓ -->
-        <div class="illus-item reveal delay-2">
-          <div class="illus-img-wrap" style="aspect-ratio:400/280">
-            <img src="/static/images/the-market.jpg" alt="The Market Woman" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
-            <div class="illus-ph"><span class="illus-ph-num">02</span><span class="illus-ph-label">The Market Woman</span><span class="illus-ph-hint">the-market.jpg</span></div>
-          </div>
-          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">The Market Woman</div><div class="illus-overlay-cat">Landscape · Cityscape</div></div>
-        </div>
-
-        <!-- 03 · A King Is Born · portrait tall  ── UPDATE PATH ↓ -->
-        <div class="illus-item reveal delay-3">
-          <div class="illus-img-wrap" style="aspect-ratio:400/560">
-            <img src="/static/images/a-king-is-born.jpg" alt="A King Is Born" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
-            <div class="illus-ph"><span class="illus-ph-num">03</span><span class="illus-ph-label">A King Is Born</span><span class="illus-ph-hint">a-king-is-born.jpg</span></div>
-          </div>
-          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">A King Is Born</div><div class="illus-overlay-cat">Cultural · Symbolic</div></div>
-        </div>
-
-        <!-- 04 · African Woman · portrait very tall  ── UPDATE PATH ↓ -->
-        <div class="illus-item reveal delay-1">
-          <div class="illus-img-wrap" style="aspect-ratio:400/560">
-            <img src="/static/images/african-woman.jpg" alt="African Woman" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
-            <div class="illus-ph"><span class="illus-ph-num">04</span><span class="illus-ph-label">African Woman</span><span class="illus-ph-hint">african-woman.jpg</span></div>
-          </div>
-          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">African Woman</div><div class="illus-overlay-cat">Character · Afrofuturism</div></div>
-        </div>
-
-        <!-- 05 · Free Style · landscape  ── UPDATE PATH ↓ -->
-        <div class="illus-item reveal delay-2">
-          <div class="illus-img-wrap" style="aspect-ratio:400/360">
-            <img src="/static/images/free-style.jpg" alt="The Art" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
-            <div class="illus-ph"><span class="illus-ph-num">05</span><span class="illus-ph-label">The Art</span><span class="illus-ph-hint">free-style.jpg</span></div>
-          </div>
-          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">The Art</div><div class="illus-overlay-cat">Landscape · Nature</div></div>
-        </div>
-
-        <!-- 06 · The Tree Of Life · portrait  ── UPDATE PATH ↓ -->
-        <div class="illus-item reveal delay-3">
-          <div class="illus-img-wrap" style="aspect-ratio:400/500">
-            <img src="/static/images/the-tree.jpg" alt="The Tree Of Life" loading="lazy" onerror="this.src='/static/images/kente-shadow.webp'">
-            <div class="illus-ph"><span class="illus-ph-num">06</span><span class="illus-ph-label">The Tree Of Life</span><span class="illus-ph-hint">the-tree.jpg</span></div>
-          </div>
-          <div class="illus-overlay"><div class="illus-overlay-zoom">🔍</div><div class="illus-overlay-title">The Tree Of Life</div><div class="illus-overlay-cat">Children's · Cultural</div></div>
-        </div>
-
-      </div>
+  <!-- 3 · YES SERIES -->
+  <section class="x-c-yes x-adinkra" id="yes-series" aria-labelledby="c-yes-title">
+    <div class="x-k-head">
+      <h2 class="x-h2 x-rv" id="c-yes-title">The YES Series</h2>
+      <p class="x-body x-rv" style="--i:1">Two parts, one story. Read it here or download your copy.</p>
     </div>
-  </section>
-
-  <!-- YES SERIES -->
-  <section class="yes-section adinkra-overlay" id="yes-series">
-    <div class="yes-head">
-      <p class="section-label reveal">The Stories</p>
-      <h2 class="section-title reveal delay-1">The YES Series</h2>
-      <p class="section-sub reveal delay-2" style="margin:auto;text-align:center">Two parts, one story. Tap a cover to read it, or download your copy.</p>
-    </div>
-    <div class="yes-grid">
-      <div class="yes-card reveal delay-1">
-        <a class="yes-cover" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener" aria-label="Open YES Series Part One (PDF)">
+    <div class="x-c-books">
+      <div class="x-c-book x-rv">
+        <a class="x-c-book-cover x-kente-frame" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener" aria-label="Read YES Series Part One (PDF)">
           <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_700/v1793801786/YES_STORIES_COVER_pt_1.jpg" alt="YES Series Part One cover" loading="lazy">
         </a>
-        <p class="yes-part">Part One</p>
-        <div class="yes-actions">
-          <a class="btn-primary" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener">Read</a>
-          <a class="btn-outline" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:YES_Series_Part_One/v1793801786/YES_STORIES_COVER_pt_1.pdf" download>Download</a>
+        <h3>Part One</h3>
+        <div class="x-actions">
+          <a class="x-btn x-btn-solid" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener">Read</a>
+          <a class="x-btn x-btn-line" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:YES_Series_Part_One/v1793801786/YES_STORIES_COVER_pt_1.pdf" download>Download</a>
         </div>
       </div>
-      <div class="yes-card reveal delay-2">
-        <a class="yes-cover" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener" aria-label="Open YES Series Part Two (PDF)">
+      <div class="x-c-book x-rv">
+        <a class="x-c-book-cover x-kente-frame" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener" aria-label="Read YES Series Part Two (PDF)">
           <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_700/v1793801793/YES_STORIES_COVER_pt2.jpg" alt="YES Series Part Two cover" loading="lazy">
         </a>
-        <p class="yes-part">Part Two</p>
-        <div class="yes-actions">
-          <a class="btn-primary" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener">Read</a>
-          <a class="btn-outline" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:YES_Series_Part_Two/v1793801793/YES_STORIES_COVER_pt2.pdf" download>Download</a>
+        <h3>Part Two</h3>
+        <div class="x-actions">
+          <a class="x-btn x-btn-solid" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener">Read</a>
+          <a class="x-btn x-btn-line" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:YES_Series_Part_Two/v1793801793/YES_STORIES_COVER_pt2.pdf" download>Download</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="books-process adinkra-overlay">
-    <div style="position:relative;z-index:1">
-      <p class="section-label reveal">Behind The Art</p>
-      <h2 class="section-title reveal delay-1">Rex's Creative Process</h2>
-      <div class="process-steps">
-        <div class="pstep reveal delay-1" data-step="1"><div class="pstep-icon">🌱</div><div class="pstep-title">Concept &amp; Vision</div><div class="pstep-desc">Every illustration begins with a story — exploring themes, emotion and cultural context before a single line is drawn.</div></div>
-        <div class="pstep reveal delay-2" data-step="2"><div class="pstep-icon">✏️</div><div class="pstep-title">Sketch &amp; Explore</div><div class="pstep-desc">Rough sketches give freedom. Rex explores character, composition and colour in loose, expressive form.</div></div>
-        <div class="pstep reveal delay-3" data-step="3"><div class="pstep-icon">🎨</div><div class="pstep-title">Colour &amp; Culture</div><div class="pstep-desc">A palette rooted in Ghanaian tradition — the bold reds, golds and deep purples of the royal palette bring each piece alive.</div></div>
-        <div class="pstep reveal delay-4" data-step="4"><div class="pstep-icon">🖼️</div><div class="pstep-title">Deliver &amp; Display</div><div class="pstep-desc">Final artwork delivered print-ready, publication-ready, and exhibition-ready — for books, galleries and brands worldwide.</div></div>
-      </div>
-      <div style="text-align:center;margin-top:3rem"><button class="btn-primary" onclick="openCommission()">Commission an Illustration →</button></div>
+  <!-- 4 · PROCESS -->
+  <section class="x-k-steps x-adinkra" aria-labelledby="c-steps-title">
+    <h2 class="x-h2 x-rv" id="c-steps-title">How a commission works</h2>
+    <ol class="x-k-steplist x-c-steps">
+      <li class="x-rv"><span class="x-k-num">1</span><h3>The idea</h3><p>Tell Rex the story, the characters and where the art will be used.</p></li>
+      <li class="x-rv" style="--i:1"><span class="x-k-num">2</span><h3>Sketches</h3><p>Rex sketches the scene and you choose a direction.</p></li>
+      <li class="x-rv" style="--i:2"><span class="x-k-num">3</span><h3>Colour</h3><p>The chosen sketch is painted in full colour.</p></li>
+      <li class="x-rv" style="--i:3"><span class="x-k-num">4</span><h3>Final files</h3><p>You receive the artwork ready to print or publish.</p></li>
+    </ol>
+  </section>
+
+  <!-- 5 · CLOSE -->
+  <section class="x-contact" aria-labelledby="c-contact-title">
+    <div class="x-kente-band x-contact-band" aria-hidden="true"></div>
+    <h2 class="x-contact-title x-rv" id="c-contact-title">Have a story that needs pictures?</h2>
+    <div class="x-actions x-rv" style="--i:1">
+      <button class="x-btn x-btn-solid" type="button" onclick="openContact('commission')">Commission Rex</button>
+      <a class="x-btn x-btn-line" href="https://www.instagram.com/_rexmeansking/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </section>
-  <footer><div class="kente-stripe" style="margin-bottom:2rem"></div><div style="text-align:center;padding-bottom:2rem"><div class="nav-logo" style="display:inline-block;margin-bottom:.5rem"><img src="/static/images/rex-main-logo-nbg.webp" alt="REX logo"></div><p style="font-size:.75rem;color:var(--parchment);opacity:.55;letter-spacing:.15em">© 2026 Rex — Made with pride in Ghana 🇬🇭</p></div></footer>
+
+  <footer class="x-footer x-adinkra">
+    <div class="x-footer-top">
+      <img class="x-footer-logo" src="/static/images/rex-main-logo-nbg.webp" alt="Rex">
+      <div class="x-footer-nav" role="navigation" aria-label="Footer">
+        <a href="/music" onclick="navigate('music');return false">Music</a>
+        <a href="/african-king" onclick="navigate('kente');return false">Kente</a>
+        <a href="/creator" onclick="navigate('books');return false">Illustration</a>
+        <a href="https://open.spotify.com/artist/3UqdRlGOC1RShlcC3uhJHv" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/us/artist/rexxx-music/1739375387" target="_blank" rel="noopener">Apple Music</a>
+        <a href="https://www.youtube.com/@Officialrexxxmusic" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/_rexmeansking/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <p class="x-footer-small">© 2026 Rex Boateng · Made in Ghana</p>
+  </footer>
 </div>
 
+<!-- Illustration viewer -->
+<div class="x-lb" id="x-lb" role="dialog" aria-modal="true" aria-labelledby="x-lb-title" hidden>
+  <button class="x-lb-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="x-lb-nav x-lb-prev" type="button" aria-label="Previous illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  <figure class="x-lb-fig"><img id="x-lb-img" alt=""><figcaption><span id="x-lb-title"></span><span id="x-lb-kind"></span></figcaption></figure>
+  <button class="x-lb-nav x-lb-next" type="button" aria-label="Next illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
 
-<!-- Commission Modal -->
 <div id="commission-modal" style="display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:1rem;">
   <div style="background:linear-gradient(145deg,#1c0028,#280840);border:1px solid rgba(212,160,64,.45);padding:2.5rem 2rem;max-width:400px;width:100%;position:relative;text-align:center;">
     <button onclick="closeCommission()" style="position:absolute;top:1rem;right:1.2rem;background:none;border:none;color:rgba(212,160,64,.7);font-size:1.3rem;cursor:pointer;line-height:1;">✕</button>
@@ -2276,9 +2390,9 @@ window.addEventListener('load', () => {
    Leave a link as '' and its button is hidden automatically.
    Add every song to `songs` (newest first). The first one is shown in What's New. */
 const ARTIST_LINKS = {
-  'Spotify':       '',   // Rex Music artist page on Spotify
-  'Apple Music':   '',   // Rex Music artist page on Apple Music
-  'YouTube Music': '',   // Rex Music artist page on YouTube Music
+  'Spotify':       'https://open.spotify.com/artist/3UqdRlGOC1RShlcC3uhJHv',
+  'Apple Music':   'https://music.apple.com/us/artist/rexxx-music/1739375387',
+  'YouTube Music': 'https://www.youtube.com/@Officialrexxxmusic',
   'Audiomack':     ''
 };
 const songs = [
@@ -2336,21 +2450,35 @@ function renderLinks(el, links, primaryFirst) {
     const d = document.getElementById('wn-desc'); if (d) d.textContent = s.blurb;
     renderLinks(document.getElementById('wn-links'), s.links, true);
   }
-  renderLinks(document.getElementById('artist-links'), ARTIST_LINKS, false);
+  // Releases: one row per song, newest first
   const grid = document.getElementById('song-grid');
-  if (grid) songs.forEach(function (song) {
-    const card = document.createElement('div');
-    card.className = 'song-card reveal';
-    const img = document.createElement('img');
-    img.className = 'song-cover'; img.src = song.cover; img.alt = song.title + ' cover art'; img.loading = 'lazy';
-    const h = document.createElement('div'); h.className = 'song-title'; h.textContent = song.title;
-    const y = document.createElement('div'); y.className = 'song-year'; y.textContent = song.year;
-    const row = document.createElement('div'); row.className = 'stream-row';
-    renderLinks(row, song.links, false);
-    card.append(img, h, y, row); grid.appendChild(card);
-    card.classList.add('visible');
+  if (grid) songs.forEach(function (song, n) {
+    const li = document.createElement('li');
+    li.className = 'x-m-track x-rv';
+    li.style.setProperty('--i', n);
+    li.innerHTML = '<img class="x-m-track-cover" alt="" loading="lazy">' +
+      '<div class="x-m-track-info"><span class="x-m-track-no"></span><h3 class="x-m-track-title"></h3><span class="x-m-track-year"></span></div>' +
+      '<div class="x-m-track-links stream-row"></div>';
+    li.querySelector('img').src = song.cover;
+    li.querySelector('img').alt = song.title + ' cover art';
+    li.querySelector('.x-m-track-no').textContent = String(n + 1).padStart(2, '0');
+    li.querySelector('.x-m-track-title').textContent = song.title;
+    li.querySelector('.x-m-track-year').textContent = song.year + (n === 0 ? ' · Latest' : '');
+    renderLinks(li.querySelector('.x-m-track-links'), song.links, false);
+    grid.appendChild(li);
+  });
+  // Artist pages, with their names written out
+  const al = document.getElementById('artist-links');
+  if (al) Object.keys(ARTIST_LINKS).forEach(function (name) {
+    if (!ARTIST_LINKS[name]) return;
+    const a = document.createElement('a');
+    a.className = 'x-m-pill'; a.href = ARTIST_LINKS[name]; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = (ICONS[name] || '') + '<span></span>';
+    a.querySelector('span').textContent = name === 'YouTube Music' ? 'YouTube' : name;
+    al.appendChild(a);
   });
 })();
+
 </script>
 
 <script>
@@ -2477,6 +2605,74 @@ function openCommission() { openContact('commission'); }
     window.addEventListener('resize', onScrollIntro);
     slides.forEach(function (sl) { var im = sl.querySelector('img'); if (im) im.loading = 'eager'; });
     paint();
+  }
+
+  // Adinkra symbols: a few per plain section, in the side margins, new places each visit
+  var SYMS = ['akoma', 'akoben', 'gye-nyame', 'adinkrahene', 'aban'];
+  var symIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.querySelectorAll(':scope > .x-sym').forEach(function (s) { s.classList.add('is-on'); }); symIO.unobserve(e.target); } });
+  }, { threshold: 0.12 }) : null;
+  function scatter(sec) {
+    if (sec.dataset.sym) return; sec.dataset.sym = '1';
+    var phone = window.innerWidth < 700;
+    var count = phone ? 1 + Math.round(Math.random()) : 2 + Math.round(Math.random());
+    var start = Math.floor(Math.random() * SYMS.length);
+    var side = Math.random() < .5 ? 0 : 1;
+    for (var k = 0; k < count; k++, side = 1 - side) {
+      var im = document.createElement('img');
+      im.className = 'x-sym'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async';
+      im.src = '/static/images/' + SYMS[(start + k) % SYMS.length] + '.svg';
+      var size = phone ? 34 + Math.random() * 26 : 56 + Math.random() * 64;
+      var edge = (phone ? -size * .35 : -size * .15 + Math.random() * size * .35) + 'px';
+      im.style.width = size + 'px';
+      im.style[side ? 'right' : 'left'] = edge;
+      im.style.top = (10 + (k / Math.max(1, count - 1)) * 62 + Math.random() * 12) + '%';
+      im.style.setProperty('--r', Math.round(Math.random() * 50 - 25) + 'deg');
+      im.style.setProperty('--o', (phone ? .1 + Math.random() * .05 : .13 + Math.random() * .07).toFixed(3));
+      im.style.setProperty('--sd', (k * .18).toFixed(2) + 's');
+      sec.appendChild(im);
+    }
+    if (reduce || !symIO) sec.querySelectorAll(':scope > .x-sym').forEach(function (s) { s.classList.add('is-on'); });
+    else symIO.observe(sec);
+  }
+  function scatterAll() {
+    document.querySelectorAll('.page.active .x-adinkra, .page.active .adinkra-overlay:not(.inner-hero)').forEach(function (sec) {
+      if (!sec.classList.contains('x-adinkra')) sec.classList.add('x-adinkra');
+      scatter(sec);
+    });
+  }
+  scatterAll();
+  var nav2 = window.navigate;
+  window.navigate = function () { var r = nav2.apply(this, arguments); requestAnimationFrame(scatterAll); return r; };
+
+  // Illustration viewer: opens large, arrows/keys to move, Esc to close, focus returns
+  var lb = document.getElementById('x-lb');
+  if (lb) {
+    var all = [].slice.call(document.querySelectorAll('.x-c-open')), items = all;
+    function visibleItems() { return all.filter(function (b) { return b.offsetParent !== null; }); }
+    var lbImg = document.getElementById('x-lb-img'), lbT = document.getElementById('x-lb-title'), lbK = document.getElementById('x-lb-kind');
+    var at = 0, opener = null;
+    function showLb(k) {
+      at = (k + items.length) % items.length; var b = items[at];
+      lbImg.src = b.dataset.src; lbImg.alt = b.querySelector('img').alt; lbT.textContent = b.dataset.title; lbK.textContent = b.dataset.kind;
+    }
+    function openLb(k) { items = visibleItems(); k = Math.max(0, items.indexOf(all[k])); opener = items[k]; showLb(k); lb.hidden = false; document.body.style.overflow = 'hidden'; requestAnimationFrame(function () { lb.classList.add('is-open'); }); lb.querySelector('.x-lb-close').focus(); }
+    function closeLb() { lb.classList.remove('is-open'); document.body.style.overflow = ''; setTimeout(function () { lb.hidden = true; }, reduce ? 0 : 300); if (opener) opener.focus(); }
+    all.forEach(function (b, k) { b.addEventListener('click', function () { openLb(k); }); });
+    lb.querySelector('.x-lb-close').addEventListener('click', closeLb);
+    lb.querySelector('.x-lb-prev').addEventListener('click', function () { showLb(at - 1); });
+    lb.querySelector('.x-lb-next').addEventListener('click', function () { showLb(at + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') showLb(at - 1);
+      else if (e.key === 'ArrowRight') showLb(at + 1);
+      else if (e.key === 'Tab') { var f = [].slice.call(lb.querySelectorAll('button')); var i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+    });
+    var lx = null;
+    lb.addEventListener('touchstart', function (e) { lx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) { if (lx === null) return; var dx = e.changedTouches[0].clientX - lx; if (Math.abs(dx) > 40) showLb(at + (dx < 0 ? 1 : -1)); lx = null; });
   }
 
   // Home "This is Rex" film uses the same player as the Music page
