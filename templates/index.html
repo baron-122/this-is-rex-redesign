@@ -1372,18 +1372,53 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
 .x-perf-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.6rem; }
 .x-perf-head .x-h2 { margin: 0; }
 .x-perf-nav { display: flex; gap: .6rem; }
-.x-reel { display: flex; gap: 1rem; margin-top: 1.25rem; overflow-x: auto; padding: .3rem .1rem 1rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: rgba(242,235,221,.2) transparent; }
-.x-reel-item { flex: none; display: grid; gap: .45rem; padding: 0; border: 0; background: none; color: var(--x-text); text-align: left; scroll-snap-align: start; opacity: .62; transition: opacity .25s; }
-.x-reel-item:hover, .x-reel-item.is-active { opacity: 1; }
-.x-reel { --rh: clamp(150px, 14vw, 190px); }
-.x-reel-thumb { display: block; height: var(--rh); border-radius: 10px; overflow: hidden; background: #000; outline: 2px solid transparent; outline-offset: 3px; transition: outline-color .25s; }
-.x-reel-item[data-orient="portrait"] { width: calc(var(--rh) * 9 / 16); }
-.x-reel-item[data-orient="landscape"] { width: calc(var(--rh) * 16 / 9); }
-.x-reel-thumb { width: 100%; }
-.x-reel-item.is-active .x-reel-thumb { outline-color: var(--x-gold); }
-.x-reel-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.x-reel-title { font-size: .9rem; font-weight: 600; line-height: 1.25; }
-.x-reel-meta { font-size: .85rem; color: var(--x-muted); margin-top: -.25rem; }
+/* On stage: film strip. Each frame is the clip's own shape, all one height. */
+.x-perf { overflow: hidden; }
+.x-perf-head > div:first-child { display: grid; gap: .6rem; }
+.x-perf-sub { margin: 0; color: var(--x-muted); font-size: clamp(.98rem, 1.15vw, 1.1rem); }
+.x-perf-nav { align-items: center; }
+.x-film-count { margin-right: .5rem; color: var(--x-muted); font-size: .95rem; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.x-film { --fh: min(64svh, 600px); position: relative; display: flex; align-items: flex-end; gap: clamp(.9rem, 1.6vw, 1.5rem);
+  margin: 0 calc(var(--x-pad) * -1); padding: .25rem var(--x-pad) .5rem; scroll-padding-inline: var(--x-pad);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.x-film::-webkit-scrollbar { display: none; }
+.x-film-item { flex: none; margin: 0; scroll-snap-align: start; display: grid; gap: .85rem; }
+.x-film-item[data-orient="portrait"]  { width: calc(var(--fh) * 9 / 16); }
+.x-film-item[data-orient="landscape"] { width: min(calc(var(--fh) * 16 / 9), calc(100vw - var(--x-pad) * 2)); }
+.x-film-frame { position: relative; overflow: hidden; border-radius: 14px; background: #120f0b; isolation: isolate;
+  box-shadow: 0 0 0 1px rgba(242,235,221,.07), 0 30px 70px -40px rgba(0,0,0,.9); }
+.x-film-item[data-orient="portrait"]  .x-film-frame { aspect-ratio: 9 / 16; }
+.x-film-item[data-orient="landscape"] .x-film-frame { aspect-ratio: 16 / 9; }
+.x-film-media { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+video.x-film-media { object-fit: contain; }
+img.x-film-media { transition: transform .9s var(--x-ease), filter .5s; filter: brightness(.86); }
+.x-film-frame::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 30%, rgba(0,0,0,.32)); transition: opacity .3s; }
+.x-film-play { width: 64px; height: 64px; }
+.x-film-play svg { width: 24px; height: 24px; margin-left: 3px; }
+@media (hover: hover) {
+  .x-film-item:not(.is-playing):hover img.x-film-media { transform: scale(1.03); filter: brightness(1); }
+  .x-film-item:not(.is-playing):hover .x-film-play { transform: scale(1.08); }
+}
+.x-film-item.is-playing .x-film-play, .x-film-item.is-playing .x-film-frame::after { opacity: 0; pointer-events: none; }
+.x-film-item.is-playing .x-film-frame { box-shadow: 0 0 0 2px var(--x-gold), 0 30px 70px -40px rgba(0,0,0,.9); }
+.x-film-cap { display: grid; grid-template-columns: auto 1fr; column-gap: .7rem; row-gap: .1rem; align-items: baseline; }
+.x-film-n { grid-row: span 2; color: var(--x-gold); font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.x-film-title { font-weight: 650; font-size: 1rem; line-height: 1.25; color: var(--x-text); }
+.x-film-meta { font-size: .88rem; color: var(--x-muted); }
+/* the strip fades out on the right while there is more to see */
+.x-film { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - clamp(2.5rem, 8vw, 7rem)), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - clamp(2.5rem, 8vw, 7rem)), transparent); }
+.x-perf.is-end .x-film { -webkit-mask-image: none; mask-image: none; }
+.x-perf-nav .x-slide-btn:disabled { opacity: .3; }
+@media (max-width: 700px) {
+  .x-film { --fh: min(66svh, 560px); }
+  .x-film-item[data-orient="portrait"] { width: min(calc(var(--fh) * 9 / 16), 78vw); }
+  .x-perf-head { margin-bottom: 1.25rem; }
+  .x-film-count { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  img.x-film-media, .x-film-play { transition: none; }
+  .x-film-item:hover img.x-film-media { transform: none; }
+}
 .x-live .x-player { max-width: 720px; justify-self: end; }
 
 @media (max-width: 700px) {
@@ -1708,6 +1743,9 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
 }
 footer.x-footer { background: var(--x-bg) !important; margin: 0 !important; }
 footer.x-footer::before, footer.x-footer::after { display: none !important; }
+
+/* On stage: content always sits above the adinkra marks */
+.x-perf > .x-perf-head, .x-perf > .x-film { position: relative; z-index: 3; }
 </style>
 </head>
 <body data-page="home">
@@ -1956,14 +1994,17 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
 
   <section class="perf-showcase x-perf x-adinkra" id="on-stage" aria-labelledby="x-perf-title">
     <div class="x-perf-head">
-      <h2 class="x-h2 x-rv" id="x-perf-title">On stage</h2>
+      <div>
+        <h2 class="x-h2 x-rv" id="x-perf-title">On stage</h2>
+        <p class="x-perf-sub x-rv" style="--i:1">Rex live with the band. Press play on any clip.</p>
+      </div>
       <div class="x-perf-nav x-rv" style="--i:1">
+        <span class="x-film-count" id="perf-count" aria-live="polite">01 / 06</span>
         <button class="x-slide-btn" type="button" onclick="perfPrev()" aria-label="Previous performance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button class="x-slide-btn" type="button" onclick="perfNext()" aria-label="Next performance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
-    <div class="x-player x-rv" id="perf-stage" style="--i:1"></div>
-    <div class="x-reel" id="perf-dots" role="list" aria-label="All performances"></div>
+    <div class="x-film x-rv" id="perf-stage" role="list" aria-label="Performances" style="--i:2"></div>
   </section>
 
   <!-- 4 · WORK WITH REX -->
@@ -2469,28 +2510,87 @@ function mountPlayer(el, p) {
   });
 }
 
-function renderPerf() {
-  const stage = document.getElementById('perf-stage');
-  const reel  = document.getElementById('perf-dots');
-  if (!stage) return;
-  stage.querySelectorAll('video').forEach(v => v.pause());
-  mountPlayer(stage, performances[perfIndex]);
-  if (reel) {
-    reel.innerHTML = performances.map((p, i) => `
-      <button class="x-reel-item${i === perfIndex ? ' is-active' : ''}" data-orient="${perfOrient(p)}" type="button" role="listitem"
-              onclick="goToPerf(${i})" aria-label="${p.title}"${i === perfIndex ? ' aria-current="true"' : ''}>
-        <span class="x-reel-thumb"><img src="${p.thumb}" alt="" loading="lazy"></span>
-        <span class="x-reel-title">${p.title}</span>
-        <span class="x-reel-meta">${p.meta}</span>
-      </button>`).join('');
-    const a = reel.querySelector('.is-active');
-    if (a && reel.scrollWidth > reel.clientWidth) reel.scrollTo({ left: a.offsetLeft - reel.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
-  }
+/* ── On stage: a film strip ─────────────────────────────────────────────
+   Every clip keeps its own shape (9:16 or 16:9), all at one height, side by
+   side in a row you swipe or scroll. Nothing is letterboxed: the frame is
+   the video. Press play and the clip plays in place, in the same frame;
+   any other clip stops. */
+function filmItemHTML(p, i) {
+  const n = String(i + 1).padStart(2, '0');
+  return `
+    <figure class="x-film-item" role="listitem" data-orient="${perfOrient(p)}" data-i="${i}">
+      <div class="x-film-frame">
+        <img class="x-film-media" src="${p.thumb}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}">
+        <button class="x-play x-film-play" type="button" aria-label="Play ${p.title}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+      </div>
+      <figcaption class="x-film-cap"><span class="x-film-n">${n}</span><span class="x-film-title">${p.title}</span><span class="x-film-meta">${p.meta}</span></figcaption>
+    </figure>`;
 }
 
-function goToPerf(idx) {
-  perfIndex = ((idx % performances.length) + performances.length) % performances.length;
-  renderPerf();
+function playFilm(item) {
+  const p = performances[+item.dataset.i];
+  document.querySelectorAll('#perf-stage video').forEach(v => v.pause());
+  let v = item.querySelector('video');
+  if (!v) {
+    v = document.createElement('video');
+    v.className = 'x-film-media';
+    v.controls = true; v.playsInline = true; v.preload = 'auto'; v.poster = p.thumb;
+    v.setAttribute('aria-label', p.title);
+    v.innerHTML = `<source src="${p.video}" type="video/mp4">`;
+    item.querySelector('img.x-film-media').replaceWith(v);
+    v.addEventListener('play',  () => { document.querySelectorAll('#perf-stage video').forEach(o => { if (o !== v) o.pause(); }); item.classList.add('is-playing'); });
+    v.addEventListener('ended', () => item.classList.remove('is-playing'));
+  }
+  item.classList.add('is-playing');
+  goToPerf(+item.dataset.i, true);
+  v.play().catch(function () {});
+}
+
+function filmItems() { const r = document.getElementById('perf-stage'); return r ? [...r.querySelectorAll('.x-film-item')] : []; }
+
+function updateFilmCount() {
+  const rail = document.getElementById('perf-stage'), out = document.getElementById('perf-count');
+  if (!rail) return;
+  const items = filmItems(), left = rail.getBoundingClientRect().left + parseFloat(getComputedStyle(rail).scrollPaddingLeft || 0);
+  let best = 0, bd = 1e9;
+  items.forEach((it, i) => { const d = Math.abs(it.getBoundingClientRect().left - left); if (d < bd) { bd = d; best = i; } });
+  // at the far end the last clip may never reach the left edge
+  if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4) best = items.length - 1;
+  perfIndex = best;
+  if (out) out.textContent = String(best + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+  const ends = rail.closest('.x-perf');
+  if (ends) { ends.classList.toggle('is-start', rail.scrollLeft < 4); ends.classList.toggle('is-end', rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4);
+    const bs = ends.querySelectorAll('.x-perf-nav .x-slide-btn'); if (bs.length === 2) { bs[0].disabled = rail.scrollLeft < 4; bs[1].disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4; } }
+}
+
+function renderPerf() {
+  const rail = document.getElementById('perf-stage');
+  if (!rail) return;
+  if (!rail.dataset.built) {
+    rail.dataset.built = '1';
+    rail.innerHTML = performances.map(filmItemHTML).join('');
+    rail.addEventListener('click', e => { const b = e.target.closest('.x-film-play'); if (b) playFilm(b.closest('.x-film-item')); });
+    let t; rail.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(updateFilmCount); }, { passive: true });
+    window.addEventListener('resize', updateFilmCount);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.querySelectorAll('video').forEach(v => v.pause()); }), { threshold: 0.35 });
+      filmItems().forEach(it => io.observe(it));
+    }
+  }
+  updateFilmCount();
+}
+
+function goToPerf(idx, soft) {
+  const items = filmItems(); if (!items.length) return;
+  perfIndex = Math.max(0, Math.min(items.length - 1, idx));
+  const rail = document.getElementById('perf-stage'), it = items[perfIndex];
+  const pad = parseFloat(getComputedStyle(rail).scrollPaddingLeft || 0);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // a playing clip is brought fully into view; arrows line the clip up on the left
+  const target = soft ? Math.min(Math.max(rail.scrollLeft, it.offsetLeft + it.offsetWidth - rail.clientWidth + pad), it.offsetLeft - pad) : it.offsetLeft - pad;
+  rail.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
 }
 function perfPrev() { goToPerf(perfIndex - 1); }
 function perfNext() { goToPerf(perfIndex + 1); }
