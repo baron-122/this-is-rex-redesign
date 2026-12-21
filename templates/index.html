@@ -1322,7 +1322,7 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
 /* ---------- 2 · INTRO: full-screen photos, changed by scrolling ---------- */
 /* The section is several screens tall; its stage stays pinned while each
    photo fades and drifts upward into the next. The words stay put. */
-#page-home section.x-intro, #page-music section.x-intro { padding: 0; height: calc(var(--n, 6) * 60vh + 40vh); }
+#page-home section.x-intro, #page-music section.x-intro, #page-kente section.x-intro { padding: 0; height: calc(var(--n, 6) * 60vh + 40vh); }
 .x-stage { position: sticky; top: 0; height: 100vh; height: var(--x-full-h, 100lvh); overflow: hidden; background: var(--x-bg); }
 .x-slides { position: absolute; inset: 0; }
 .x-slide { position: absolute; inset: 0; margin: 0; opacity: 0; will-change: opacity, transform; }
@@ -1547,6 +1547,29 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
   .x-k-step-pic { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; margin-top: 1.1rem; }
   .x-k-shelf { aspect-ratio: 4 / 3; }
   .x-k-order-pic { aspect-ratio: 4 / 5; }
+}
+
+/* ---------- AFRICAN KING: scroll sequences (Worn by Rex, How kente is made) ---------- */
+.x-seq .x-stage { background: #0a0806; }
+.x-seq .x-stage::after { height: 42%; }
+.x-seq-text { display: grid; place-items: center; padding: 0 var(--x-pad); background: transparent; }
+.x-seq-title { margin: 0; font-size: clamp(2.6rem, 7vw, 6.5rem); font-weight: 800; letter-spacing: -.045em; line-height: .98; color: var(--x-text); text-align: center; }
+.x-seq-q { margin: 0; max-width: 14ch; text-align: center; font-size: clamp(2.2rem, 6.4vw, 6rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; color: var(--x-gold); }
+.x-seq-block { max-width: 34rem; text-align: center; }
+.x-seq-line { margin: 1.25rem auto 0; max-width: 34ch; color: var(--x-muted); font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.55; }
+/* a photo fills the screen; the words sit small at the bottom left */
+.x-seq-photo img { object-position: var(--pos, 50% 30%); }
+.x-seq-cap { position: absolute; z-index: 2; left: var(--x-pad); right: var(--x-pad); bottom: calc(clamp(1.75rem, 4vw, 3.25rem) + env(safe-area-inset-bottom, 0px) + var(--x-bar-gap, 0px)); display: grid; gap: .25rem; max-width: 30rem; }
+.x-seq-photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(rgba(10,8,6,0), rgba(10,8,6,.55) 45%, rgba(10,8,6,.9)); pointer-events: none; }
+.x-seq-kicker { color: var(--x-gold); font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.x-seq-name { color: var(--x-text); font-weight: 750; font-size: clamp(1.4rem, 2.4vw, 2.1rem); letter-spacing: -.02em; line-height: 1.1; }
+.x-seq-desc { color: rgba(242,235,221,.8); font-size: clamp(.92rem, 1.05vw, 1.05rem); max-width: 34ch; margin-top: .2rem; }
+.x-seq .x-stage::after { display: none; }
+/* desktop: the whole portrait at full height on the right, never enlarged past its own size */
+@media (min-width: 901px) {
+  .x-seq-photo img { position: absolute; top: 0; right: calc(var(--x-pad) + 2.25rem); left: auto; width: auto; height: 100%; max-width: 62%; object-fit: contain; object-position: right center; }
+  .x-seq-photo::after { inset: 0; height: auto; background: linear-gradient(90deg, rgba(10,8,6,.95) 0%, rgba(10,8,6,.6) 30%, rgba(10,8,6,0) 45%), linear-gradient(rgba(10,8,6,0) 60%, rgba(10,8,6,.6)); }
+  .x-seq-cap { right: auto; max-width: 32%; }
 }
 
 /* ---------- MUSIC PAGE ---------- */
@@ -1997,65 +2020,33 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
     <div class="x-kente-band x-cover-band" aria-hidden="true"></div>
   </section>
 
-  <!-- 2 · WORN BY REX -->
-  <section class="x-k-worn x-adinkra" aria-labelledby="k-worn-title">
-    <h2 class="x-h2 x-rv" id="k-worn-title">Worn by Rex</h2>
-    <div class="x-k-worn-grid">
-      <figure class="x-k-fig x-k-fig-a x-rv"><img src="/static/images/rex-kente-1.webp" alt="Rex in a green and gold kente jacket with long gold fringes" loading="lazy"><figcaption>Fringed kente jacket</figcaption></figure>
-      <figure class="x-k-fig x-k-fig-b x-rv" style="--i:1"><img src="/static/images/rex-kente-3.webp" alt="Rex seated in a kente cardigan against a yellow backdrop" loading="lazy"><figcaption>Kente cardigan</figcaption></figure>
-      <figure class="x-k-fig x-k-fig-c x-rv" style="--i:2"><img src="/static/images/k-yellow-rex.jpg" alt="Rex in a yellow kente design" loading="lazy"><figcaption>Yellow kente design</figcaption></figure>
+  <!-- 2 · WORN BY REX: title, then each look fills the screen as you scroll -->
+  <section class="x-intro x-seq" id="k-worn" style="--n:4" aria-labelledby="k-worn-title">
+    <div class="x-stage">
+      <div class="x-slides">
+        <div class="x-slide x-seq-text"><h2 class="x-seq-title" id="k-worn-title">Worn by Rex</h2></div>
+        <figure class="x-slide x-seq-photo" data-orient="portrait"><img src="/static/images/rex-kente-1.webp" alt="Rex in a green and gold kente jacket with long gold fringes" loading="lazy" style="--pos:50% 20%"><figcaption class="x-seq-cap"><span class="x-seq-kicker">Worn by Rex · 01</span><span class="x-seq-name">Fringed kente jacket</span></figcaption></figure>
+        <figure class="x-slide x-seq-photo" data-orient="portrait"><img src="/static/images/rex-kente-3.webp" alt="Rex seated in a kente cardigan against a yellow backdrop" loading="lazy" style="--pos:50% 25%"><figcaption class="x-seq-cap"><span class="x-seq-kicker">Worn by Rex · 02</span><span class="x-seq-name">Kente cardigan</span></figcaption></figure>
+        <figure class="x-slide x-seq-photo" data-orient="portrait"><img src="/static/images/k-yellow-rex.jpg" alt="Rex in a yellow kente design" loading="lazy" style="--pos:50% 20%"><figcaption class="x-seq-cap"><span class="x-seq-kicker">Worn by Rex · 03</span><span class="x-seq-name">Yellow kente design</span></figcaption></figure>
+      </div>
+      <div class="x-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </div>
   </section>
 
-  <!-- 3 · WOVEN BY HAND: the words scroll, the matching photo stays in view -->
-  <section class="x-k-weave x-adinkra" aria-labelledby="k-weave-title">
-    <div class="x-k-weave-intro">
-      <div>
-        <h2 class="x-h2 x-rv" id="k-weave-title">Woven by hand</h2>
-        <p class="x-body x-rv" style="--i:1">Kente is woven on a wooden loom, one narrow strip at a time. The strips are then sewn together into a full cloth.</p>
+  <!-- 3 · HOW KENTE IS MADE: a question, the answer, then the weaving step by step -->
+  <section class="x-intro x-seq" id="k-weave" style="--n:8" aria-labelledby="k-weave-title">
+    <div class="x-stage">
+      <div class="x-slides">
+        <div class="x-slide x-seq-text x-seq-ask"><p class="x-seq-q">Do you know how kente is made?</p></div>
+        <div class="x-slide x-seq-text"><div class="x-seq-block"><h2 class="x-seq-title" id="k-weave-title">Woven by hand</h2><p class="x-seq-line">Kente is woven on a wooden loom, one narrow strip at a time. The strips are then sewn together into a full cloth.</p></div></div>
+        <figure class="x-slide x-seq-photo" data-orient="portrait"><img src="/static/images/kente-workshop.webp" alt="Weavers at their looms in a kente workshop, under a tree" loading="lazy" style="--pos:50% 60%"><figcaption class="x-seq-cap"><span class="x-seq-kicker">Where it is made</span><span class="x-seq-name">A kente weaving workshop</span></figcaption></figure>
+        <figure class="x-slide x-seq-photo" data-orient="portrait"><img src="/static/images/kente-process-1.webp" alt="Threads being set on a wooden kente loom" loading="lazy" style="--pos:50% 35%"><figcaption class="x-seq-cap"><span class="x-seq-kicker">01</span><span class="x-seq-name">Threading the loom</span><span class="x-seq-desc">The warp threads are set on a wooden loom by hand.</span></figcaption></figure>
+        <figure class="x-slide x-seq-photo" data-orient="portrait"><img src="/static/images/kente-process-2.webp" alt="A weaver at work on a kente loom" loading="lazy" style="--pos:50% 40%"><figcaption class="x-seq-cap"><span class="x-seq-kicker">02</span><span class="x-seq-name">Weaving the strip</span><span class="x-seq-desc">Feet work the pedals while the hands pass the shuttle, thread by thread.</span></figcaption></figure>
+        <figure class="x-slide x-seq-photo" data-orient="portrait"><img src="/static/images/kente-process-3.webp" alt="Looking down on the loom as a blue pattern forms in orange cloth" loading="lazy" style="--pos:50% 45%"><figcaption class="x-seq-cap"><span class="x-seq-kicker">03</span><span class="x-seq-name">Building the pattern</span><span class="x-seq-desc">Coloured threads are woven in, row by row, to form the pattern.</span></figcaption></figure>
+        <figure class="x-slide x-seq-photo" data-orient="portrait"><img src="/static/images/kente-process-4.webp" alt="Close view of hands pressing the woven rows" loading="lazy" style="--pos:50% 45%"><figcaption class="x-seq-cap"><span class="x-seq-kicker">04</span><span class="x-seq-name">Pressing each row</span><span class="x-seq-desc">Every row is beaten tight so the pattern stays sharp.</span></figcaption></figure>
+        <figure class="x-slide x-seq-photo" data-orient="portrait"><img src="/static/images/kente-process-final.webp" alt="Close-up of finished orange kente with a blue and gold pattern" loading="lazy" style="--pos:50% 50%"><figcaption class="x-seq-cap"><span class="x-seq-kicker">05</span><span class="x-seq-name">The finished weave</span><span class="x-seq-desc">A narrow strip, ready to be sewn to the next into a full cloth.</span></figcaption></figure>
       </div>
-      <figure class="x-k-weave-place x-rv x-rv-clip"><img src="/static/images/kente-workshop.webp" alt="Weavers at their looms in a kente workshop, under a tree" loading="lazy"></figure>
-    </div>
-    <div class="x-k-weave-grid">
-      <ol class="x-k-steps-list">
-        <li class="x-k-step" data-step="0">
-          <span class="x-k-step-no">01</span>
-          <h3>Threading the loom</h3>
-          <p>The warp threads are set on a wooden loom by hand.</p>
-          <img class="x-k-step-pic" src="/static/images/kente-process-1.webp" alt="Threads being set on a wooden kente loom" loading="lazy">
-        </li>
-        <li class="x-k-step" data-step="1">
-          <span class="x-k-step-no">02</span>
-          <h3>Weaving the strip</h3>
-          <p>Feet work the pedals while the hands pass the shuttle, thread by thread.</p>
-          <img class="x-k-step-pic" src="/static/images/kente-process-2.webp" alt="A weaver at work on a kente loom" loading="lazy">
-        </li>
-        <li class="x-k-step" data-step="2">
-          <span class="x-k-step-no">03</span>
-          <h3>Building the pattern</h3>
-          <p>Coloured threads are woven in, row by row, to form the pattern.</p>
-          <img class="x-k-step-pic" src="/static/images/kente-process-3.webp" alt="Looking down on the loom as a blue pattern forms in orange cloth" loading="lazy">
-        </li>
-        <li class="x-k-step" data-step="3">
-          <span class="x-k-step-no">04</span>
-          <h3>Pressing each row</h3>
-          <p>Every row is beaten tight so the pattern stays sharp.</p>
-          <img class="x-k-step-pic" src="/static/images/kente-process-4.webp" alt="Close view of hands pressing the woven rows" loading="lazy">
-        </li>
-        <li class="x-k-step" data-step="4">
-          <span class="x-k-step-no">05</span>
-          <h3>The finished weave</h3>
-          <p>A narrow strip, ready to be sewn to the next into a full cloth.</p>
-          <img class="x-k-step-pic" src="/static/images/kente-process-final.webp" alt="Close-up of finished orange kente with a blue and gold pattern" loading="lazy">
-        </li>
-      </ol>
-      <div class="x-k-weave-pics" aria-hidden="true">
-        <img src="/static/images/kente-process-1.webp" alt="" loading="lazy" class="is-on">
-        <img src="/static/images/kente-process-2.webp" alt="" loading="lazy">
-        <img src="/static/images/kente-process-3.webp" alt="" loading="lazy">
-        <img src="/static/images/kente-process-4.webp" alt="" loading="lazy">
-        <img src="/static/images/kente-process-final.webp" alt="" loading="lazy">
-      </div>
+      <div class="x-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </div>
   </section>
 
@@ -2754,7 +2745,7 @@ function openCommission() { openContact('commission'); }
   document.querySelectorAll('.x-intro').forEach(function (stage) {
     var slides = [].slice.call(stage.querySelectorAll('.x-slide'));
     var bars = [].slice.call(stage.querySelectorAll('.x-progress span'));
-    var n = slides.length, last = -1;
+    var n = slides.length, last = -1, noScale = stage.classList.contains('x-seq');
     function paint() {
       var r = stage.getBoundingClientRect();
       if (!r.height) return;               // its page is hidden
@@ -2766,8 +2757,17 @@ function openCommission() { openContact('commission'); }
         // the incoming photo fades in over a solid outgoing one, then the old one drifts away
         var o = d >= 0 ? (d < 1 ? 1 : 0) : Math.min(1, Math.max(0, (d + 0.45) / 0.35));
         if (k === 0) o = d < 1 ? 1 : 0;
+        var isText = sl.classList.contains('x-seq-text');
+        if (isText && d > 0) o = Math.max(0, 1 - d * 1.8);   // a statement leaves on its own, it is not covered
         sl.style.opacity = o.toFixed(3);
-        sl.style.transform = reduce ? '' : 'translate3d(0,' + (-Math.max(-0.45, Math.min(1, d)) * 8).toFixed(2) + 'vh,0) scale(' + (1 + Math.max(0, -d) * 0.08).toFixed(3) + ')';
+        if (reduce) { sl.style.transform = ''; sl.style.filter = ''; }
+        else if (isText) {
+          // statements drift further and soften as they go
+          sl.style.transform = 'translate3d(0,' + (-Math.max(-0.45, Math.min(1, d)) * 22).toFixed(2) + 'vh,0)';
+          sl.style.filter = d > 0 ? 'blur(' + Math.min(8, d * 10).toFixed(1) + 'px)' : '';
+        }
+        else sl.style.transform = 'translate3d(0,' + (-Math.max(-0.45, Math.min(1, d)) * 8).toFixed(2) + 'vh,0)' +
+          (noScale ? '' : ' scale(' + (1 + Math.max(0, -d) * 0.08).toFixed(3) + ')');
         sl.style.zIndex = o > 0 ? String(10 + k) : '0';
       });
       var cur = Math.round(f);
