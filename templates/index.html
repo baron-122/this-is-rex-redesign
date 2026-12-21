@@ -1403,7 +1403,7 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
 
 /* ---------- AFRICAN KING PAGE ---------- */
 .x-k-cover img { object-position: 50% 6%; }
-.x-k-cover::after { height: 60%; background: linear-gradient(rgba(13,11,9,0), rgba(13,11,9,.55) 45%, rgba(13,11,9,.92)) !important; }
+.x-k-cover::after { height: 45%; background: linear-gradient(rgba(13,11,9,0), rgba(13,11,9,.55) 45%, rgba(13,11,9,.92)) !important; }
 .x-k-cover-text { position: absolute; z-index: 3; left: var(--x-pad); right: var(--x-pad); bottom: calc(clamp(2.5rem, 6vw, 4.5rem) + env(safe-area-inset-bottom, 0px) + var(--x-bar-gap, 0px)); max-width: 44rem; }
 .x-k-title { font-size: clamp(2.4rem, 6vw, 6rem); font-weight: 800; letter-spacing: -.045em; line-height: .98; margin: 0 0 1rem; color: var(--x-text); }
 .x-k-title .x-line:nth-child(2) > span { color: var(--x-gold); animation-delay: .1s; }
@@ -1471,6 +1471,15 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
 .x-m-intro .x-slide[data-orient="landscape"] img { object-position: 50% 40%; }
 @media (max-width: 900px) { .x-m-intro .x-slide img { object-position: 50% 30%; } }
 
+/* African King + Creator openings: same small, bottom-left words as the Music page */
+.x-k-cover .x-k-cover-text, .x-c-cover .x-k-cover-text { bottom: calc(clamp(1.5rem, 4vw, 3.25rem) + env(safe-area-inset-bottom, 0px) + var(--x-bar-gap, 0px)); max-width: 40rem; }
+.x-k-cover .x-k-title, .x-c-cover .x-k-title { font-size: clamp(2rem, 4.4vw, 4.4rem); line-height: 1.02; margin: 0 0 .7rem; }
+.x-k-cover .x-k-sub, .x-c-cover .x-k-sub { font-size: clamp(.95rem, 1.1vw, 1.15rem); margin: 0; }
+@media (max-width: 600px) {
+  .x-k-cover .x-k-title, .x-c-cover .x-k-title { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+  .x-k-cover .x-k-sub, .x-c-cover .x-k-sub { font-size: .92rem; }
+}
+
 /* ---------- MUSIC PAGE ---------- */
 #page-music section.x-m-cover { padding: 0; position: relative; min-height: 600px; height: 100vh; height: var(--x-full-h, 100lvh);
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); overflow: hidden; background: var(--x-bg); }
@@ -1514,7 +1523,7 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
 @media (max-width: 600px) { .x-c-cover img { object-position: 50% 30%; } .x-c-hide-phone { display: none; } }
 @media (min-width: 601px) { .x-c-hide-wide { display: none; } }
 .x-c-cover::before { height: 210px !important; background: linear-gradient(rgba(13,11,9,.82), rgba(13,11,9,.35) 60%, rgba(13,11,9,0)) !important; }
-.x-c-cover::after { height: 65%; background: linear-gradient(rgba(13,11,9,0), rgba(13,11,9,.6) 45%, rgba(13,11,9,.94)) !important; }
+.x-c-cover::after { height: 45%; background: linear-gradient(rgba(13,11,9,0), rgba(13,11,9,.6) 45%, rgba(13,11,9,.94)) !important; }
 .x-c-grid { list-style: none; margin: clamp(1.5rem, 4vw, 3rem) 0 0; padding: 0; columns: 3 300px; column-gap: clamp(.9rem, 2vw, 1.5rem); }
 .x-c-item { break-inside: avoid; margin: 0 0 clamp(1.2rem, 2.5vw, 2rem); }
 .x-c-open { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 12px; overflow: hidden; cursor: zoom-in; }
@@ -1899,11 +1908,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
         <span class="x-line"><span>Kente,</span></span>
         <span class="x-line"><span>made to order.</span></span>
       </h1>
-      <p class="x-k-sub x-fade" style="--d:.45s">Authentic Ghanaian kente cloth and designs from Rex, the African King.</p>
-      <div class="x-actions x-fade" style="--d:.6s">
-        <button class="x-btn x-btn-solid" type="button" onclick="openContact('kente')">Order on WhatsApp</button>
-        <a class="x-btn x-btn-line" href="#k-patterns" onclick="document.getElementById('k-patterns').scrollIntoView({behavior:'smooth'});return false">See the patterns</a>
-      </div>
+      <p class="x-k-sub x-fade" style="--d:.45s">Authentic Ghanaian kente from Rex.</p>
     </div>
     <div class="x-kente-band x-cover-band" aria-hidden="true"></div>
   </section>
@@ -1992,14 +1997,10 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
     </picture>
     <div class="x-k-cover-text">
       <h1 class="x-k-title" id="c-title">
-        <span class="x-line"><span>Drawn by hand,</span></span>
-        <span class="x-line"><span>rooted in Ghana.</span></span>
+        <span class="x-line"><span>Drawn</span></span>
+        <span class="x-line"><span>by Rex.</span></span>
       </h1>
-      <p class="x-k-sub x-fade" style="--d:.45s">Book covers, characters and stories, illustrated by Rex.</p>
-      <div class="x-actions x-fade" style="--d:.6s">
-        <button class="x-btn x-btn-solid" type="button" onclick="openContact('commission')">Commission a drawing</button>
-        <a class="x-btn x-btn-line" href="#c-work" onclick="document.getElementById('c-work').scrollIntoView({behavior:'smooth'});return false">See the work</a>
-      </div>
+      <p class="x-k-sub x-fade" style="--d:.45s">Book covers, characters and stories.</p>
     </div>
     <div class="x-kente-band x-cover-band" aria-hidden="true"></div>
   </section>
@@ -2067,7 +2068,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
     <h2 class="x-contact-title x-rv" id="c-contact-title">Have a story that needs pictures?</h2>
     <div class="x-actions x-rv" style="--i:1">
       <button class="x-btn x-btn-solid" type="button" onclick="openContact('commission')">Commission Rex</button>
-      <a class="x-btn x-btn-line" href="https://www.instagram.com/_rexmeansking/" target="_blank" rel="noopener">Instagram</a>
+      <a class="x-btn x-btn-line" href="https://www.instagram.com/rexcandraw_/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </section>
 
@@ -2081,7 +2082,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
         <a href="https://open.spotify.com/artist/3UqdRlGOC1RShlcC3uhJHv" target="_blank" rel="noopener">Spotify</a>
         <a href="https://music.apple.com/us/artist/rexxx-music/1739375387" target="_blank" rel="noopener">Apple Music</a>
         <a href="https://www.youtube.com/@Officialrexxxmusic" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.instagram.com/_rexmeansking/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/rexcandraw_/" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
     <p class="x-footer-small">© 2026 Rex Boateng · Made in Ghana</p>
