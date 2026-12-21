@@ -1289,7 +1289,7 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
 /* ---------- 2 · INTRO: full-screen photos, changed by scrolling ---------- */
 /* The section is several screens tall; its stage stays pinned while each
    photo fades and drifts upward into the next. The words stay put. */
-#page-home section.x-intro { padding: 0; height: calc(var(--n, 6) * 60vh + 40vh); }
+#page-home section.x-intro, #page-music section.x-intro { padding: 0; height: calc(var(--n, 6) * 60vh + 40vh); }
 .x-stage { position: sticky; top: 0; height: 100vh; height: var(--x-full-h, 100lvh); overflow: hidden; background: var(--x-bg); }
 .x-slides { position: absolute; inset: 0; }
 .x-slide { position: absolute; inset: 0; margin: 0; opacity: 0; will-change: opacity, transform; }
@@ -1453,6 +1453,24 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
   .x-k-cover-text .x-actions .x-btn { flex: 1 1 auto; }
 }
 
+/* Music opening: landscape photos fill the screen; on wide screens a portrait
+   photo sits on the right with the left side fading to dark, words bottom-left */
+.x-m-intro .x-hero-title { font-size: clamp(2rem, 4.4vw, 4.4rem); }
+.x-m-intro .x-hero-title .x-line:nth-child(2) > span { color: var(--x-gold); animation-delay: .1s; }
+.x-m-intro .x-line:nth-child(3) > span { color: inherit; }
+.x-m-intro .x-stage::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 170px; z-index: 40; pointer-events: none; background: linear-gradient(rgba(13,11,9,.7), rgba(13,11,9,0)); }
+.x-m-intro .x-cover-band { position: absolute; z-index: 45; left: 0; right: 0; bottom: 0; }
+@media (min-width: 901px) {
+  .x-m-intro .x-slide[data-orient="portrait"] { left: auto; width: min(52%, calc(var(--x-full-h, 100vh) * .78)); }
+  .x-m-intro .x-slide[data-orient="portrait"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--x-bg), rgba(13,11,9,.35) 28%, rgba(13,11,9,0) 55%); }
+  .x-m-intro .x-slide[data-orient="portrait"] img { object-position: 50% 25%; }
+  .x-m-intro .x-slide { background: var(--x-bg); }
+  .x-m-intro .x-slide[data-orient="portrait"] { background: transparent; }
+  .x-m-intro .x-stage { background: var(--x-bg); }
+}
+.x-m-intro .x-slide[data-orient="landscape"] img { object-position: 50% 40%; }
+@media (max-width: 900px) { .x-m-intro .x-slide img { object-position: 50% 30%; } }
+
 /* ---------- MUSIC PAGE ---------- */
 #page-music section.x-m-cover { padding: 0; position: relative; min-height: 600px; height: 100vh; height: var(--x-full-h, 100lvh);
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); overflow: hidden; background: var(--x-bg); }
@@ -1507,11 +1525,12 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
 .x-c-cap span:last-child { color: var(--x-muted); }
 
 .x-c-yes { background: var(--x-bg-2); }
-.x-c-books { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: clamp(1.5rem, 5vw, 4rem); justify-content: center; }
+.x-c-books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
 .x-c-book h3 { margin: 1.1rem 0 .9rem; font-size: 1.35rem; font-weight: 700; color: var(--x-text); }
 .x-c-book-cover { display: block; padding: 10px; border-radius: 8px; background-image: var(--kente-img); background-size: auto 260px; box-shadow: 0 30px 70px -35px rgba(0,0,0,.9); transition: transform .5s var(--x-ease); }
 .x-c-book-cover:hover { transform: translateY(-6px) rotate(-1deg); }
-.x-c-book-cover img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 3px; background: var(--x-bg); }
+.x-c-book-cover img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; display: block; border-radius: 3px; background: var(--x-bg); }
+.x-c-book-cover:hover { transform: translateY(-6px); }
 .x-c-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 /* lightbox */
@@ -1540,8 +1559,7 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
 @media (max-width: 600px) {
   .x-m-track { grid-template-columns: auto minmax(0, 1fr); }
   .x-m-track-links { grid-column: 1 / -1; }
-  .x-c-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .x-c-book .x-actions .x-btn { flex: 1 1 100%; min-height: 44px; }
+  .x-c-books { grid-template-columns: 1fr; gap: 2.25rem; }
   .x-lb { grid-template-columns: 1fr; padding-inline: .75rem; }
   .x-lb-nav { position: absolute; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
   .x-lb-prev { left: 1rem; } .x-lb-next { right: 1rem; }
@@ -1778,21 +1796,34 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
 <!-- ======================== PAGE: MUSIC ======================== -->
 <div id="page-music" class="page">
 
-  <!-- 1 · OPENING -->
-  <section class="x-m-cover" aria-labelledby="m-title">
-    <div class="x-m-cover-text">
-      <h1 class="x-k-title" id="m-title">
-        <span class="x-line"><span>Rex,</span></span>
-        <span class="x-line"><span>live.</span></span>
-      </h1>
-      <p class="x-k-sub x-fade" style="--d:.45s">Lead singer of a live band, with new singles out on every platform.</p>
-      <div class="x-actions x-fade" style="--d:.6s">
-        <a class="x-btn x-btn-solid" href="https://open.spotify.com/artist/3UqdRlGOC1RShlcC3uhJHv" target="_blank" rel="noopener">Listen on Spotify</a>
-        <a class="x-btn x-btn-line" href="#on-stage" onclick="document.getElementById('on-stage').scrollIntoView({behavior:'smooth'});return false">Watch him live</a>
+  <!-- 1 · OPENING: full-screen stage photos that change as you scroll -->
+  <section class="x-intro x-m-intro" id="m-intro" style="--n:13" aria-labelledby="m-title">
+    <div class="x-stage">
+      <div class="x-slides" aria-label="Rex on stage">
+        <figure class="x-slide is-active" data-orient="landscape"><img src="/static/images/rex-music-1-L.webp" alt="Rex's band on stage, with guitar and drums under hanging woven hats"></figure>
+        <figure class="x-slide" data-orient="portrait"><img src="/static/images/rex-music-2-p.webp" alt="Rex on stage in a red hooded costume, arms spread"></figure>
+        <figure class="x-slide" data-orient="portrait"><img src="/static/images/rex-music-3-p.webp" alt="Rex singing into a microphone in a red robe, with stage smoke behind him" loading="lazy"></figure>
+        <figure class="x-slide" data-orient="landscape"><img src="/static/images/rex-music-4-L.webp" alt="Rex performing in a white jacket and jewelled hat, with dancers behind him" loading="lazy"></figure>
+        <figure class="x-slide" data-orient="landscape"><img src="/static/images/rex-music-5-L.webp" alt="Black and white: Rex crouched centre stage singing, dancers in white behind him" loading="lazy"></figure>
+        <figure class="x-slide" data-orient="landscape"><img src="/static/images/rex-music-6-L.webp" alt="Rex singing in a mirrored sleeveless jacket" loading="lazy"></figure>
+        <figure class="x-slide" data-orient="portrait"><img src="/static/images/rex-music-7-p.webp" alt="Black and white: Rex pointing at the crowd in a beaded kente jacket" loading="lazy"></figure>
+        <figure class="x-slide" data-orient="landscape"><img src="/static/images/rex-music-8-L.webp" alt="Rex smiling on stage in a mirrored jacket, dancers and a bright screen behind" loading="lazy"></figure>
+        <figure class="x-slide" data-orient="landscape"><img src="/static/images/rex-music-9-L.webp" alt="Rex laughing on stage in a mirrored jacket, with a blue light screen behind" loading="lazy"></figure>
+        <figure class="x-slide" data-orient="portrait"><img src="/static/images/rex-music-10-p.webp" alt="Rex on stage in a red hooded robe, arms raised" loading="lazy"></figure>
+        <figure class="x-slide" data-orient="portrait"><img src="/static/images/rex-music-11-p.webp" alt="Black and white: Rex singing in a white suit under draped fabric" loading="lazy"></figure>
+        <figure class="x-slide" data-orient="portrait"><img src="/static/images/rex-music-12-p.webp" alt="Rex dancing with a woman in a pink dress on stage, the band behind them" loading="lazy"></figure>
+        <figure class="x-slide" data-orient="landscape"><img src="/static/images/rex-music-13-L.webp" alt="Close-up of Rex singing in a white jacket and gold sunglasses" loading="lazy"></figure>
       </div>
+      <div class="x-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="x-intro-text">
+        <h1 class="x-hero-title" id="m-title">
+          <span class="x-line"><span>Rex,</span></span>
+          <span class="x-line"><span>live.</span></span>
+        </h1>
+        <p class="x-hero-sub x-fade" style="--d:.45s">Lead singer of a live band, with new singles out on every platform.</p>
+      </div>
+      <div class="x-kente-band x-cover-band" aria-hidden="true"></div>
     </div>
-    <figure class="x-m-cover-photo"><img src="/images/rex-the-musician.jpg" alt="Rex singing on stage in a kente jacket and a white hat"></figure>
-    <div class="x-kente-band x-cover-band" aria-hidden="true"></div>
   </section>
 
   <!-- 2 · RELEASES -->
@@ -1998,7 +2029,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
     <div class="x-c-books">
       <div class="x-c-book x-rv">
         <a class="x-c-book-cover x-kente-frame" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801786/YES_STORIES_COVER_pt_1.pdf" target="_blank" rel="noopener" aria-label="Read YES Series Part One (PDF)">
-          <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_700/v1793801786/YES_STORIES_COVER_pt_1.jpg" alt="YES Series Part One cover" loading="lazy">
+          <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_1400/v1793801786/YES_STORIES_COVER_pt_1.jpg" alt="YES Series Part One cover" loading="lazy">
         </a>
         <h3>Part One</h3>
         <div class="x-actions">
@@ -2008,7 +2039,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
       </div>
       <div class="x-c-book x-rv">
         <a class="x-c-book-cover x-kente-frame" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793801793/YES_STORIES_COVER_pt2.pdf" target="_blank" rel="noopener" aria-label="Read YES Series Part Two (PDF)">
-          <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_700/v1793801793/YES_STORIES_COVER_pt2.jpg" alt="YES Series Part Two cover" loading="lazy">
+          <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_1400/v1793801793/YES_STORIES_COVER_pt2.jpg" alt="YES Series Part Two cover" loading="lazy">
         </a>
         <h3>Part Two</h3>
         <div class="x-actions">
@@ -2554,12 +2585,11 @@ function openCommission() { openContact('commission'); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 
-  // Intro headline plays when its section comes on screen
-  var intro = document.getElementById('x-intro');
-  if (intro) {
-    if (reduce || !('IntersectionObserver' in window)) intro.classList.add('x-in');
-    else new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { intro.classList.add('x-in'); o.disconnect(); } }); }, { threshold: 0, rootMargin: '0px 0px -35% 0px' }).observe(intro);
-  }
+  // Headlines in the scroll-photo sections play when the section comes on screen
+  document.querySelectorAll('.x-intro').forEach(function (intro) {
+    if (reduce || !('IntersectionObserver' in window)) { intro.classList.add('x-in'); return; }
+    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { intro.classList.add('x-in'); o.disconnect(); } }); }, { threshold: 0, rootMargin: '0px 0px -35% 0px' }).observe(intro);
+  });
 
   // Full-screen height that also covers Safari's status bar and floating toolbar
   var probe = document.createElement('div');
@@ -2576,15 +2606,15 @@ function openCommission() { openContact('commission'); }
   window.addEventListener('resize', sizeScreen);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', sizeScreen);
 
-  // Intro photos: each one fades and drifts upward into the next as you scroll
-  var stage = document.querySelector('.x-intro');
-  if (stage) {
+  // Scroll-photo sections (home "Rex makes", Music opening): each photo fades and drifts upward into the next
+  var painters = [];
+  document.querySelectorAll('.x-intro').forEach(function (stage) {
     var slides = [].slice.call(stage.querySelectorAll('.x-slide'));
     var bars = [].slice.call(stage.querySelectorAll('.x-progress span'));
-    var n = slides.length, ticking = false, last = -1;
+    var n = slides.length, last = -1;
     function paint() {
-      ticking = false;
       var r = stage.getBoundingClientRect();
+      if (!r.height) return;               // its page is hidden
       var run = Math.max(1, r.height - window.innerHeight);
       var p = Math.min(1, Math.max(0, -r.top / run));
       var f = p * (n - 1);                 // 0 … n-1, fractional
@@ -2600,12 +2630,17 @@ function openCommission() { openContact('commission'); }
       var cur = Math.round(f);
       if (cur !== last) { bars.forEach(function (b, k) { b.classList.toggle('is-active', k === cur); }); last = cur; }
     }
-    function onScrollIntro() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
-    window.addEventListener('scroll', onScrollIntro, { passive: true });
-    window.addEventListener('resize', onScrollIntro);
-    slides.forEach(function (sl) { var im = sl.querySelector('img'); if (im) im.loading = 'eager'; });
-    paint();
-  }
+    slides.forEach(function (sl, k) { var im = sl.querySelector('img'); if (im && k < 3) im.loading = 'eager'; });
+    painters.push(paint);
+  });
+  var ticking = false;
+  function paintAll() { ticking = false; painters.forEach(function (fn) { fn(); }); }
+  function onScrollIntro() { if (!ticking) { ticking = true; requestAnimationFrame(paintAll); } }
+  window.addEventListener('scroll', onScrollIntro, { passive: true });
+  window.addEventListener('resize', onScrollIntro);
+  var nav3 = window.navigate;
+  window.navigate = function () { var r = nav3.apply(this, arguments); requestAnimationFrame(paintAll); return r; };
+  paintAll();
 
   // Adinkra symbols: a few per plain section, in the side margins, new places each visit
   var SYMS = ['akoma', 'akoben', 'gye-nyame', 'adinkrahene', 'aban'];
