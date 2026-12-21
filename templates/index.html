@@ -1225,6 +1225,39 @@ body.x-scrolled nav { background: rgba(13,11,9,.82) !important; backdrop-filter:
 .x-kente-row img { height: clamp(260px, 38vw, 520px); width: auto; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; flex: none; }
 .x-kente-row img:nth-child(even) { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
 
+/* round arrow buttons (kente deck, video reel) */
+.x-slide-btn { width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 1.5px solid rgba(242,235,221,.35); background: transparent; color: var(--x-text); display: inline-grid; place-items: center; flex: none; transition: border-color .2s, transform .18s var(--x-ease); }
+.x-slide-btn:hover { border-color: var(--x-text); }
+.x-slide-btn:active { transform: scale(.94); }
+.x-slide-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 5b · KENTE DECK: a slow shuffle you can tap ---------- */
+#page-home section.x-kente { padding-left: var(--x-pad) !important; padding-right: var(--x-pad) !important; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.x-kente .x-kente-head { display: block; padding: 0; margin: 0; }
+.x-kente .x-kente-head .x-body { margin: 1rem 0 1.75rem; }
+.x-deck-wrap { display: grid; justify-items: center; gap: 1.5rem; }
+.x-deck { position: relative; width: min(400px, 74vw); aspect-ratio: 3 / 4; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; outline-offset: 10px; border-radius: 16px; }
+.x-deck-card { position: absolute; inset: 0; margin: 0; border-radius: 16px; overflow: hidden; background: var(--x-bg-2);
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.06);
+  transform-origin: 50% 90%;
+  transition: transform .75s var(--x-ease), opacity .5s var(--x-ease), filter .6s var(--x-ease); }
+.x-deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; }
+.x-deck-card[data-pos="0"] { transform: none; z-index: 6; }
+.x-deck-card[data-pos="1"] { transform: translateX(7%) rotate(5deg) scale(.95); z-index: 5; filter: brightness(.8); }
+.x-deck-card[data-pos="2"] { transform: translateX(13%) rotate(10deg) scale(.9); z-index: 4; filter: brightness(.62); }
+.x-deck-card[data-pos="3"] { transform: translateX(16%) rotate(13deg) scale(.86); z-index: 3; opacity: 0; }
+.x-deck-card[data-pos="back"] { transform: translateX(-4%) rotate(-6deg) scale(.86); z-index: 1; opacity: 0; }
+/* the front card being dealt away, before it tucks under the deck */
+.x-deck-card.is-out { transform: translateX(-42%) rotate(-10deg) scale(.96); z-index: 7; opacity: 1; filter: none; transition-duration: .45s; }
+.x-deck-card.is-in { transition: none; transform: translateX(-42%) rotate(-10deg) scale(.96); z-index: 7; opacity: 0; }
+.x-deck-ui { display: flex; align-items: center; gap: 1rem; }
+.x-deck-count { min-width: 5.5ch; text-align: center; color: var(--x-muted); font-variant-numeric: tabular-nums; font-size: .95rem; }
+.x-deck-count b { color: var(--x-text); font-weight: 600; }
+@media (hover: hover) { .x-deck:hover .x-deck-card[data-pos="0"] { transform: translateY(-6px) rotate(-1.5deg); } }
+@media (max-width: 900px) {
+  #page-home section.x-kente { grid-template-columns: 1fr; }
+}
+
 /* ---------- 6 · ILLUSTRATION ---------- */
 .x-art-grid { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: clamp(1rem, 2.5vw, 2rem); align-items: start; margin: clamp(1.5rem, 4vw, 3rem) 0 2.5rem; }
 .x-art-grid figure { margin: 0; }
@@ -1461,9 +1494,9 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
 .x-m-intro .x-stage::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 170px; z-index: 40; pointer-events: none; background: linear-gradient(rgba(13,11,9,.7), rgba(13,11,9,0)); }
 .x-m-intro .x-cover-band { position: absolute; z-index: 45; left: 0; right: 0; bottom: 0; }
 @media (min-width: 901px) {
-  .x-m-intro .x-slide[data-orient="portrait"] { left: auto; width: min(52%, calc(var(--x-full-h, 100vh) * .78)); }
-  .x-m-intro .x-slide[data-orient="portrait"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--x-bg), rgba(13,11,9,.35) 28%, rgba(13,11,9,0) 55%); }
-  .x-m-intro .x-slide[data-orient="portrait"] img { object-position: 50% 25%; }
+  .x-m-intro .x-slide[data-orient="portrait"] { left: auto; width: min(68%, calc(var(--x-full-h, 100vh) * 1.05)); }
+  .x-m-intro .x-slide[data-orient="portrait"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--x-bg), rgba(13,11,9,.45) 22%, rgba(13,11,9,0) 45%); }
+  .x-m-intro .x-slide[data-orient="portrait"] img { object-position: 50% 22%; }
   .x-m-intro .x-slide { background: var(--x-bg); }
   .x-m-intro .x-slide[data-orient="portrait"] { background: transparent; }
   .x-m-intro .x-stage { background: var(--x-bg); }
@@ -1598,6 +1631,7 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
   .x-line > span, .x-fade, .x-hero-photo, .x-hero-photo img { animation: none !important; transform: none !important; opacity: 1 !important; filter: none !important; clip-path: none !important; }
   .x-rv, .x-rv-clip { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important; }
   .x-kente-row, .x-release-cover img { animation: none !important; }
+  .x-deck-card { transition: none !important; }
   .x-kente-row { overflow-x: auto; width: auto; }
   .x-craft-word, .x-craft-img, .x-arrow, .x-release-cover img { transition: none !important; }
   html { scroll-behavior: auto; }
@@ -1739,13 +1773,20 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
       <p class="x-body x-rv" style="--i:1">Choose a pattern or ask for your own. Rex takes every order on WhatsApp.</p>
       <button class="x-btn x-btn-solid x-rv" style="--i:2" type="button" onclick="openContact('kente')">Order on WhatsApp</button>
     </div>
-    <div class="x-kente-row" aria-hidden="true">
-      <img src="/static/images/kente-plenty.jpg" alt="" loading="lazy">
-      <img src="/static/images/k-blue-rex.jpg" alt="" loading="lazy">
-      <img src="/static/images/kente-red.jpg" alt="" loading="lazy">
-      <img src="/static/images/rex-in-chair.png" alt="" loading="lazy">
-      <img src="/static/images/kente-black-red.jpg" alt="" loading="lazy">
-      <img src="/static/images/kente-green-black.jpg" alt="" loading="lazy">
+    <div class="x-deck-wrap">
+      <div class="x-deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Kente photos. Tap or use the arrow keys to shuffle.">
+        <figure class="x-deck-card"><img src="/static/images/kente-plenty.jpg" alt="Rolls of kente cloth in many patterns" loading="lazy" draggable="false"></figure>
+        <figure class="x-deck-card"><img src="/static/images/k-blue-rex.jpg" alt="Rex in blue kente" loading="lazy" draggable="false"></figure>
+        <figure class="x-deck-card"><img src="/static/images/kente-red.jpg" alt="Red and gold kente" loading="lazy" draggable="false"></figure>
+        <figure class="x-deck-card"><img src="/static/images/rex-in-chair.png" alt="Rex seated in kente" loading="lazy" draggable="false"></figure>
+        <figure class="x-deck-card"><img src="/static/images/kente-black-red.jpg" alt="Black and red kente" loading="lazy" draggable="false"></figure>
+        <figure class="x-deck-card"><img src="/static/images/kente-green-black.jpg" alt="Green and black kente" loading="lazy" draggable="false"></figure>
+      </div>
+      <div class="x-deck-ui">
+        <button class="x-slide-btn" type="button" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <span class="x-deck-count" aria-live="polite"><b>01</b> / 06</span>
+        <button class="x-slide-btn" type="button" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
   </section>
 
@@ -1806,10 +1847,11 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
 <div id="page-music" class="page">
 
   <!-- 1 · OPENING: full-screen stage photos that change as you scroll -->
-  <section class="x-intro x-m-intro" id="m-intro" style="--n:13" aria-labelledby="m-title">
+  <section class="x-intro x-m-intro" id="m-intro" style="--n:14" aria-labelledby="m-title">
     <div class="x-stage">
       <div class="x-slides" aria-label="Rex on stage">
-        <figure class="x-slide is-active" data-orient="landscape"><img src="/static/images/rex-music-1-L.webp" alt="Rex's band on stage, with guitar and drums under hanging woven hats"></figure>
+        <figure class="x-slide is-active" data-orient="portrait"><img src="/images/rex-the-musician.jpg" alt="Rex singing on stage in a kente jacket and a white hat"></figure>
+        <figure class="x-slide" data-orient="landscape"><img src="/static/images/rex-music-1-L.webp" alt="Rex's band on stage, with guitar and drums under hanging woven hats"></figure>
         <figure class="x-slide" data-orient="portrait"><img src="/static/images/rex-music-2-p.webp" alt="Rex on stage in a red hooded costume, arms spread"></figure>
         <figure class="x-slide" data-orient="portrait"><img src="/static/images/rex-music-3-p.webp" alt="Rex singing into a microphone in a red robe, with stage smoke behind him" loading="lazy"></figure>
         <figure class="x-slide" data-orient="landscape"><img src="/static/images/rex-music-4-L.webp" alt="Rex performing in a white jacket and jewelled hat, with dancers behind him" loading="lazy"></figure>
@@ -1823,7 +1865,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
         <figure class="x-slide" data-orient="portrait"><img src="/static/images/rex-music-12-p.webp" alt="Rex dancing with a woman in a pink dress on stage, the band behind them" loading="lazy"></figure>
         <figure class="x-slide" data-orient="landscape"><img src="/static/images/rex-music-13-L.webp" alt="Close-up of Rex singing in a white jacket and gold sunglasses" loading="lazy"></figure>
       </div>
-      <div class="x-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="x-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="x-intro-text">
         <h1 class="x-hero-title" id="m-title">
           <span class="x-line"><span>Rex,</span></span>
@@ -2642,6 +2684,62 @@ function openCommission() { openContact('commission'); }
   var nav3 = window.navigate;
   window.navigate = function () { var r = nav3.apply(this, arguments); requestAnimationFrame(paintAll); return r; };
   paintAll();
+
+  // Kente deck: deals a new photo slowly; tap, arrows, keys or a flick move it
+  var deck = document.querySelector('.x-deck');
+  if (deck) {
+    var cards = [].slice.call(deck.querySelectorAll('.x-deck-card'));
+    var countEl = deck.parentNode.querySelector('.x-deck-count b');
+    var N = cards.length, top = 0, auto = null, paused = false, onScreen = false, outTimer = null;
+    var EVERY = 4200;
+    function place() {
+      cards.forEach(function (c, k) {
+        var pos = (k - top + N) % N;
+        c.dataset.pos = pos <= 3 ? String(pos) : 'back';
+        c.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+      });
+      if (countEl) countEl.textContent = String(top + 1).padStart(2, '0');
+    }
+    function step(dir) {
+      clearTimeout(outTimer);
+      cards.forEach(function (c) { c.classList.remove('is-out', 'is-in'); });
+      if (dir > 0 && !reduce) {
+        var leaving = cards[top];
+        leaving.classList.add('is-out');               // dealt off to the left…
+        top = (top + 1) % N; place();
+        outTimer = setTimeout(function () { leaving.classList.remove('is-out'); }, 380); // …then tucked under the deck
+      } else if (dir < 0 && !reduce) {
+        top = (top - 1 + N) % N;
+        var coming = cards[top];
+        coming.classList.add('is-in');                 // start off to the left…
+        void coming.offsetWidth;
+        place(); coming.classList.remove('is-in');     // …and slide back on top
+      } else { top = (top + dir + N) % N; place(); }
+      restartAuto();
+    }
+    function restartAuto() { clearInterval(auto); if (!reduce && !paused && onScreen && !document.hidden) auto = setInterval(function () { step(1); }, EVERY); }
+    deck.addEventListener('click', function (e) { if (!moved) step(1); });
+    deck.parentNode.querySelectorAll('.x-slide-btn').forEach(function (b) { b.addEventListener('click', function () { step(Number(b.dataset.dir)); }); });
+    deck.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+    deck.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { paused = true; restartAuto(); } });
+    deck.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { paused = false; restartAuto(); } });
+    deck.addEventListener('focusin', function () { paused = true; restartAuto(); });
+    deck.addEventListener('focusout', function () { paused = false; restartAuto(); });
+    // flick: judged by speed, so a short fast swipe still counts
+    var sx = 0, st = 0, moved = false;
+    deck.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; st = Date.now(); moved = false; }, { passive: true });
+    deck.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - sx, v = Math.abs(dx) / Math.max(1, Date.now() - st);
+      if (Math.abs(dx) > 30 && (v > .35 || Math.abs(dx) > 70)) { moved = true; step(dx < 0 ? 1 : -1); setTimeout(function () { moved = false; }, 350); }
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; restartAuto(); }, { threshold: .35 }).observe(deck);
+    document.addEventListener('visibilitychange', restartAuto);
+    cards.forEach(function (c) { var im = c.querySelector('img'); if (im) im.loading = 'eager'; });
+    place();
+  }
 
   // Adinkra symbols: a few per plain section, in the side margins, new places each visit
   var SYMS = ['akoma', 'akoben', 'gye-nyame', 'adinkrahene', 'aban'];
