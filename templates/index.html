@@ -1513,6 +1513,42 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
   .x-k-cover .x-k-sub, .x-c-cover .x-k-sub { font-size: .92rem; }
 }
 
+/* ---------- AFRICAN KING: woven by hand ---------- */
+.x-k-weave-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-bottom: clamp(3rem, 8vw, 6rem); }
+.x-k-weave-place { margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; }
+.x-k-weave-place img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
+.x-k-weave-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); }
+.x-k-steps-list { list-style: none; margin: 0; padding: 0; }
+.x-k-step { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid var(--x-line); padding: 2rem 0; opacity: .35; transition: opacity .5s var(--x-ease); }
+.x-k-step.is-on { opacity: 1; }
+.x-k-step-no { color: var(--x-gold); font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: .6rem; }
+.x-k-step h3 { margin: 0 0 .5rem; font-size: clamp(1.6rem, 2.6vw, 2.4rem); font-weight: 750; letter-spacing: -.025em; color: var(--x-text); }
+.x-k-step p { margin: 0; color: var(--x-muted); max-width: 32ch; font-size: clamp(1rem, 1.2vw, 1.15rem); }
+.x-k-step-pic { display: none; }
+.x-k-weave-pics { position: sticky; top: calc(76px + 4vh); height: calc(100vh - 76px - 8vh); border-radius: 16px; overflow: hidden; background: var(--x-bg-2); }
+.x-k-weave-pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: 0; transform: scale(1.04); transition: opacity .8s var(--x-ease-io), transform 1.2s var(--x-ease); }
+.x-k-weave-pics img.is-on { opacity: 1; transform: none; }
+
+.x-k-shelf { margin: 0 0 clamp(1rem, 2vw, 1.5rem); border-radius: 14px; overflow: hidden; aspect-ratio: 21 / 9; }
+.x-k-shelf img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block; }
+
+.x-k-order { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.x-k-order-pic { margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 3 / 4; }
+.x-k-order-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; }
+.x-k-order .x-k-steplist { grid-template-columns: 1fr; gap: 0; margin-top: 1.5rem; }
+.x-k-order .x-k-steplist li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; padding: 1.2rem 0; }
+.x-k-order .x-k-num { grid-row: 1 / span 2; margin: 0; }
+.x-k-order .x-k-steplist h3 { margin-bottom: .25rem; }
+
+@media (max-width: 900px) {
+  .x-k-weave-intro, .x-k-weave-grid, .x-k-order { grid-template-columns: 1fr; }
+  .x-k-weave-pics { display: none; }
+  .x-k-step { min-height: 0; opacity: 1; padding: 1.75rem 0 2.25rem; }
+  .x-k-step-pic { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; margin-top: 1.1rem; }
+  .x-k-shelf { aspect-ratio: 4 / 3; }
+  .x-k-order-pic { aspect-ratio: 4 / 5; }
+}
+
 /* ---------- MUSIC PAGE ---------- */
 #page-music section.x-m-cover { padding: 0; position: relative; min-height: 600px; height: 100vh; height: var(--x-full-h, 100lvh);
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); overflow: hidden; background: var(--x-bg); }
@@ -1557,14 +1593,17 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
 @media (min-width: 601px) { .x-c-hide-wide { display: none; } }
 .x-c-cover::before { height: 210px !important; background: linear-gradient(rgba(13,11,9,.82), rgba(13,11,9,.35) 60%, rgba(13,11,9,0)) !important; }
 .x-c-cover::after { height: 45%; background: linear-gradient(rgba(13,11,9,0), rgba(13,11,9,.6) 45%, rgba(13,11,9,.94)) !important; }
-.x-c-grid { list-style: none; margin: clamp(1.5rem, 4vw, 3rem) 0 0; padding: 0; columns: 3 300px; column-gap: clamp(.9rem, 2vw, 1.5rem); }
-.x-c-item { break-inside: avoid; margin: 0 0 clamp(1.2rem, 2.5vw, 2rem); }
-.x-c-open { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 12px; overflow: hidden; cursor: zoom-in; }
-.x-c-open img { width: 100%; height: auto; display: block; transition: transform .8s var(--x-ease), filter .4s; }
+/* One height per row; each piece keeps its own shape and nothing is cropped.
+   Rows share both outer edges and one gutter. */
+.x-c-grid { --row-h: clamp(220px, 24vw, 340px); list-style: none; margin: clamp(1.5rem, 4vw, 3rem) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: clamp(1.6rem, 2.4vw, 2.2rem) 14px; }
+.x-c-grid::after { content: ""; flex: 999 1 calc(var(--row-h) * 1.2); }
+.x-c-item { flex: var(--r) 1 calc(var(--r) * var(--row-h)); min-width: 0; margin: 0; }
+.x-c-open { display: block; width: 100%; padding: 0; border: 0; background: var(--x-bg-2); border-radius: 10px; overflow: hidden; cursor: zoom-in; }
+.x-c-open img { width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; display: block; transition: transform .8s var(--x-ease); }
 .x-c-open:hover img { transform: scale(1.03); }
-.x-c-cap { display: flex; justify-content: space-between; gap: 1rem; margin: .7rem 0 0; font-size: .98rem; }
+.x-c-cap { display: flex; flex-direction: column; gap: .1rem; margin: .65rem 0 0; font-size: .95rem; line-height: 1.3; }
 .x-c-cap span:first-child { font-weight: 600; color: var(--x-text); }
-.x-c-cap span:last-child { color: var(--x-muted); }
+.x-c-cap span:last-child { color: var(--x-muted); font-size: .86rem; }
 
 .x-c-yes { background: var(--x-bg-2); }
 .x-c-books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
@@ -1596,7 +1635,9 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
   .x-m-cover-photo::after { background: linear-gradient(rgba(13,11,9,0) 30%, rgba(13,11,9,.6) 60%, rgba(13,11,9,.95)); }
   .x-m-cover-text { position: absolute; left: 0; right: 0; bottom: var(--x-bar-gap, 0px); }
   .x-m-offers, .x-c-steps { grid-template-columns: 1fr; }
-  .x-c-grid { columns: 2 160px; }
+  .x-c-grid { --row-h: 150px; column-gap: 10px; }
+  .x-c-cap { flex-direction: column; gap: .1rem; }
+  .x-c-cap span:last-child { font-size: .82rem; }
 }
 @media (max-width: 600px) {
   .x-m-track { grid-template-columns: auto minmax(0, 1fr); }
@@ -1635,6 +1676,7 @@ body[data-page="kente"] { --kente-img: url('/static/images/kente-african-king.we
   .x-kente-row { overflow-x: auto; width: auto; }
   .x-craft-word, .x-craft-img, .x-arrow, .x-release-cover img { transition: none !important; }
   html { scroll-behavior: auto; }
+  .x-k-weave-pics img, .x-k-step { transition: none !important; }
   .x-m-cover-photo, .x-m-cover-photo img { animation: none !important; clip-path: none !important; transform: none !important; }
   .x-lb, .x-lb-fig img { transition: none !important; }
   .x-sym { transition: none !important; rotate: var(--r) !important; scale: 1 !important; }
@@ -1775,7 +1817,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
     </div>
     <div class="x-deck-wrap">
       <div class="x-deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Kente photos. Tap or use the arrow keys to shuffle.">
-        <figure class="x-deck-card"><img src="/static/images/kente-plenty.jpg" alt="Rolls of kente cloth in many patterns" loading="lazy" draggable="false"></figure>
+        <figure class="x-deck-card"><img src="/static/images/kente-material-1.webp" alt="Rolls of handwoven kente cloth" loading="lazy" draggable="false"></figure>
         <figure class="x-deck-card"><img src="/static/images/k-blue-rex.jpg" alt="Rex in blue kente" loading="lazy" draggable="false"></figure>
         <figure class="x-deck-card"><img src="/static/images/kente-red.jpg" alt="Red and gold kente" loading="lazy" draggable="false"></figure>
         <figure class="x-deck-card"><img src="/static/images/rex-in-chair.png" alt="Rex seated in kente" loading="lazy" draggable="false"></figure>
@@ -1965,12 +2007,65 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
     </div>
   </section>
 
+  <!-- 3 · WOVEN BY HAND: the words scroll, the matching photo stays in view -->
+  <section class="x-k-weave x-adinkra" aria-labelledby="k-weave-title">
+    <div class="x-k-weave-intro">
+      <div>
+        <h2 class="x-h2 x-rv" id="k-weave-title">Woven by hand</h2>
+        <p class="x-body x-rv" style="--i:1">Kente is woven on a wooden loom, one narrow strip at a time. The strips are then sewn together into a full cloth.</p>
+      </div>
+      <figure class="x-k-weave-place x-rv x-rv-clip"><img src="/static/images/kente-workshop.webp" alt="Weavers at their looms in a kente workshop, under a tree" loading="lazy"></figure>
+    </div>
+    <div class="x-k-weave-grid">
+      <ol class="x-k-steps-list">
+        <li class="x-k-step" data-step="0">
+          <span class="x-k-step-no">01</span>
+          <h3>Threading the loom</h3>
+          <p>The warp threads are set on a wooden loom by hand.</p>
+          <img class="x-k-step-pic" src="/static/images/kente-process-1.webp" alt="Threads being set on a wooden kente loom" loading="lazy">
+        </li>
+        <li class="x-k-step" data-step="1">
+          <span class="x-k-step-no">02</span>
+          <h3>Weaving the strip</h3>
+          <p>Feet work the pedals while the hands pass the shuttle, thread by thread.</p>
+          <img class="x-k-step-pic" src="/static/images/kente-process-2.webp" alt="A weaver at work on a kente loom" loading="lazy">
+        </li>
+        <li class="x-k-step" data-step="2">
+          <span class="x-k-step-no">03</span>
+          <h3>Building the pattern</h3>
+          <p>Coloured threads are woven in, row by row, to form the pattern.</p>
+          <img class="x-k-step-pic" src="/static/images/kente-process-3.webp" alt="Looking down on the loom as a blue pattern forms in orange cloth" loading="lazy">
+        </li>
+        <li class="x-k-step" data-step="3">
+          <span class="x-k-step-no">04</span>
+          <h3>Pressing each row</h3>
+          <p>Every row is beaten tight so the pattern stays sharp.</p>
+          <img class="x-k-step-pic" src="/static/images/kente-process-4.webp" alt="Close view of hands pressing the woven rows" loading="lazy">
+        </li>
+        <li class="x-k-step" data-step="4">
+          <span class="x-k-step-no">05</span>
+          <h3>The finished weave</h3>
+          <p>A narrow strip, ready to be sewn to the next into a full cloth.</p>
+          <img class="x-k-step-pic" src="/static/images/kente-process-final.webp" alt="Close-up of finished orange kente with a blue and gold pattern" loading="lazy">
+        </li>
+      </ol>
+      <div class="x-k-weave-pics" aria-hidden="true">
+        <img src="/static/images/kente-process-1.webp" alt="" loading="lazy" class="is-on">
+        <img src="/static/images/kente-process-2.webp" alt="" loading="lazy">
+        <img src="/static/images/kente-process-3.webp" alt="" loading="lazy">
+        <img src="/static/images/kente-process-4.webp" alt="" loading="lazy">
+        <img src="/static/images/kente-process-final.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
   <!-- 3 · THE PATTERNS -->
   <section class="x-k-patterns x-adinkra" id="k-patterns" aria-labelledby="k-pat-title">
     <div class="x-k-head">
       <h2 class="x-h2 x-rv" id="k-pat-title">The patterns</h2>
       <p class="x-body x-rv" style="--i:1">A few of the weaves Rex works with. Ask for any of them, or bring your own colours.</p>
     </div>
+    <figure class="x-k-shelf x-rv x-rv-clip"><img src="/static/images/kente-material-2.webp" alt="A shelf of rolled kente cloth in many colours" loading="lazy"></figure>
     <!-- To add a pattern: copy one <figure> below and change the image, alt text and name. -->
     <div class="x-k-swatches">
       <figure class="x-k-swatch x-rv"><img src="/static/images/kente-shadow.webp" alt="Royalty Pattern kente" loading="lazy"><figcaption>Royalty Pattern</figcaption></figure>
@@ -1983,13 +2078,16 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
   </section>
 
   <!-- 4 · HOW ORDERING WORKS -->
-  <section class="x-k-steps x-adinkra" aria-labelledby="k-steps-title">
+  <section class="x-k-steps x-k-order x-adinkra" aria-labelledby="k-steps-title">
+    <figure class="x-k-order-pic x-rv x-rv-clip"><img src="/static/images/man-in-kente.webp" alt="A man trying on a full kente cloth in a shop lined with rolls of kente" loading="lazy"></figure>
+    <div>
     <h2 class="x-h2 x-rv" id="k-steps-title">How to order</h2>
     <ol class="x-k-steplist">
       <li class="x-rv"><span class="x-k-num">1</span><h3>Pick a pattern</h3><p>Choose one above, or describe the colours and the occasion you have in mind.</p></li>
       <li class="x-rv" style="--i:1"><span class="x-k-num">2</span><h3>Message Rex</h3><p>Send your idea on WhatsApp. Rex talks you through the cloth, size and use.</p></li>
       <li class="x-rv" style="--i:2"><span class="x-k-num">3</span><h3>Get it made</h3><p>Rex confirms the details and the timing, then has your kente made.</p></li>
     </ol>
+    </div>
   </section>
 
   <!-- 5 · MEANING -->
@@ -2052,14 +2150,16 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
     <h2 class="x-h2 x-rv" id="c-work-title">The work</h2>
     <!-- To add a piece: copy one <li> and change the image, title and kind (in data-* and the caption). -->
     <ul class="x-c-grid">
-      <li class="x-c-item x-rv" style="--i:0"><button type="button" class="x-c-open" data-src="/static/images/illus-market.webp" data-title="The Market Woman" data-kind="Painting" aria-label="View The Market Woman larger"><img src="/static/images/illus-market.webp" alt="The Market Woman, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Market Woman</span><span>Painting</span></p></li>
-      <li class="x-c-item x-c-hide-phone x-rv" style="--i:1"><button type="button" class="x-c-open" data-src="/static/images/illus-cat-and-ant.webp" data-title="The Caterpillar and the Ant" data-kind="Children’s story" aria-label="View The Caterpillar and the Ant larger"><img src="/static/images/illus-cat-and-ant.webp" alt="The Caterpillar and the Ant, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Caterpillar and the Ant</span><span>Children’s story</span></p></li>
-      <li class="x-c-item x-rv" style="--i:1"><button type="button" class="x-c-open" data-src="/static/images/illus-woman.webp" data-title="African Woman" data-kind="Character" aria-label="View African Woman larger"><img src="/static/images/illus-woman.webp" alt="African Woman, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>African Woman</span><span>Character</span></p></li>
-      <li class="x-c-item x-rv" style="--i:2"><button type="button" class="x-c-open" data-src="/static/images/illus-king-is-born.webp" data-title="A King is Born" data-kind="Book cover" aria-label="View A King is Born larger"><img src="/static/images/illus-king-is-born.webp" alt="A King is Born, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>A King is Born</span><span>Book cover</span></p></li>
-      <li class="x-c-item x-rv" style="--i:0"><button type="button" class="x-c-open" data-src="/static/images/illus-free-style.webp" data-title="The Art" data-kind="Painting" aria-label="View The Art larger"><img src="/static/images/illus-free-style.webp" alt="The Art, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Art</span><span>Painting</span></p></li>
-      <li class="x-c-item x-rv" style="--i:1"><button type="button" class="x-c-open" data-src="/static/images/illus-tree.webp" data-title="The Tree of Life" data-kind="Children’s story" aria-label="View The Tree of Life larger"><img src="/static/images/illus-tree.webp" alt="The Tree of Life, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Tree of Life</span><span>Children’s story</span></p></li>
-      <li class="x-c-item x-c-hide-wide x-rv" style="--i:2"><button type="button" class="x-c-open" data-src="/static/images/illus-king-animals.webp" data-title="African King &amp; Animals" data-kind="Character" aria-label="View African King &amp; Animals larger"><img src="/static/images/illus-king-animals.webp" alt="African King &amp; Animals, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>African King &amp; Animals</span><span>Character</span></p></li>
-      <li class="x-c-item x-rv" style="--i:0"><button type="button" class="x-c-open" data-src="/static/images/illus-wash-it.webp" data-title="Wash It" data-kind="Book cover" aria-label="View Wash It larger"><img src="/static/images/illus-wash-it.webp" alt="Wash It, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>Wash It</span><span>Book cover</span></p></li>
+      <li class="x-c-item x-rv" style="--r:1.311"><button type="button" class="x-c-open" data-src="/static/images/illus-market.webp" data-title="The Market Woman" data-kind="Painting" aria-label="View The Market Woman larger"><img src="/static/images/illus-market.webp" alt="The Market Woman, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Market Woman</span><span>Painting</span></p></li>
+      <li class="x-c-item x-c-hide-phone x-rv" style="--r:0.713"><button type="button" class="x-c-open" data-src="/static/images/illus-cat-and-ant.webp" data-title="The Caterpillar and the Ant" data-kind="Children’s story" aria-label="View The Caterpillar and the Ant larger"><img src="/static/images/illus-cat-and-ant.webp" alt="The Caterpillar and the Ant, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Caterpillar and the Ant</span><span>Children’s story</span></p></li>
+      <li class="x-c-item x-rv" style="--r:0.709"><button type="button" class="x-c-open" data-src="/static/images/illus-ohemaa.webp" data-title="Ohemaa" data-kind="Drawing" aria-label="View Ohemaa larger"><img src="/static/images/illus-ohemaa.webp" alt="Ohemaa, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>Ohemaa</span><span>Drawing</span></p></li>
+      <li class="x-c-item x-rv" style="--r:0.562"><button type="button" class="x-c-open" data-src="/static/images/illus-woman.webp" data-title="African Woman" data-kind="Character" aria-label="View African Woman larger"><img src="/static/images/illus-woman.webp" alt="African Woman, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>African Woman</span><span>Character</span></p></li>
+      <li class="x-c-item x-rv" style="--r:0.878"><button type="button" class="x-c-open" data-src="/static/images/illus-king-is-born.webp" data-title="A King is Born" data-kind="Book cover" aria-label="View A King is Born larger"><img src="/static/images/illus-king-is-born.webp" alt="A King is Born, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>A King is Born</span><span>Book cover</span></p></li>
+      <li class="x-c-item x-rv" style="--r:1.009"><button type="button" class="x-c-open" data-src="/static/images/illus-free-style.webp" data-title="The Art" data-kind="Painting" aria-label="View The Art larger"><img src="/static/images/illus-free-style.webp" alt="The Art, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Art</span><span>Painting</span></p></li>
+      <li class="x-c-item x-rv" style="--r:0.573"><button type="button" class="x-c-open" data-src="/static/images/illus-dog.webp" data-title="The Dog" data-kind="Watercolour" aria-label="View The Dog larger"><img src="/static/images/illus-dog.webp" alt="The Dog, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Dog</span><span>Watercolour</span></p></li>
+      <li class="x-c-item x-rv" style="--r:0.659"><button type="button" class="x-c-open" data-src="/static/images/illus-tree.webp" data-title="The Tree of Life" data-kind="Children’s story" aria-label="View The Tree of Life larger"><img src="/static/images/illus-tree.webp" alt="The Tree of Life, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>The Tree of Life</span><span>Children’s story</span></p></li>
+      <li class="x-c-item x-c-hide-wide x-rv" style="--r:1.528"><button type="button" class="x-c-open" data-src="/static/images/illus-king-animals.webp" data-title="African King &amp; Animals" data-kind="Character" aria-label="View African King &amp; Animals larger"><img src="/static/images/illus-king-animals.webp" alt="African King &amp; Animals, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>African King &amp; Animals</span><span>Character</span></p></li>
+      <li class="x-c-item x-rv" style="--r:0.897"><button type="button" class="x-c-open" data-src="/static/images/illus-wash-it.webp" data-title="Wash It" data-kind="Book cover" aria-label="View Wash It larger"><img src="/static/images/illus-wash-it.webp" alt="Wash It, illustration by Rex" loading="lazy"></button><p class="x-c-cap"><span>Wash It</span><span>Book cover</span></p></li>
     </ul>
   </section>
 
@@ -2740,6 +2840,57 @@ function openCommission() { openContact('commission'); }
     cards.forEach(function (c) { var im = c.querySelector('img'); if (im) im.loading = 'eager'; });
     place();
   }
+
+  // The work: split the pieces into evenly filled rows of one height (no orphan on the last row)
+  var cgrid = document.querySelector('.x-c-grid');
+  function justify() {
+    if (!cgrid || !cgrid.offsetWidth) return;
+    var items = [].slice.call(cgrid.children).filter(function (li) { return li.offsetParent !== null || getComputedStyle(li).display !== 'none'; })
+      .filter(function (li) { return getComputedStyle(li).display !== 'none'; });
+    var W = cgrid.clientWidth, gap = parseFloat(getComputedStyle(cgrid).columnGap) || 14;
+    var target = W < 600 ? 170 : W < 1000 ? 260 : 330;
+    var r = items.map(function (li) { return parseFloat(li.style.getPropertyValue('--r')) || 1; });
+    var total = r.reduce(function (a, b) { return a + b; }, 0);
+    var rows = Math.max(1, Math.round(total * target / W));
+    // best split into `rows` consecutive rows, keeping every row's width as even as possible
+    var n = r.length; rows = Math.min(rows, n);
+    var pre = [0]; r.forEach(function (x) { pre.push(pre[pre.length - 1] + x); });
+    var per = total / rows, cost = [], cut = [];
+    for (var j = 0; j <= rows; j++) { cost.push([]); cut.push([]); for (var i = 0; i <= n; i++) cost[j].push(Infinity); }
+    cost[0][0] = 0;
+    for (j = 1; j <= rows; j++) for (i = 1; i <= n; i++) for (var m = j - 1; m < i; m++) {
+      var w = pre[i] - pre[m], c = cost[j - 1][m] + (w - per) * (w - per);
+      if (c < cost[j][i]) { cost[j][i] = c; cut[j][i] = m; }
+    }
+    var out = [], end = n;
+    for (j = rows; j >= 1; j--) { var st = cut[j][end], ids = []; for (var q = st; q < end; q++) ids.push(q); out.unshift(ids); end = st; }
+    out.forEach(function (ids) {
+      var sum = ids.reduce(function (a, k) { return a + r[k]; }, 0);
+      var free = W - gap * (ids.length - 1);
+      ids.forEach(function (k) { items[k].style.flex = '0 0 ' + (free * r[k] / sum - 0.5) + 'px'; });
+    });
+  }
+  justify();
+  window.addEventListener('resize', justify);
+  var nav4 = window.navigate;
+  window.navigate = function () { var res = nav4.apply(this, arguments); requestAnimationFrame(justify); return res; };
+
+  // Woven by hand: the photo on the right follows whichever step is in the middle of the screen
+  var steps = [].slice.call(document.querySelectorAll('.x-k-step'));
+  var wpics = [].slice.call(document.querySelectorAll('.x-k-weave-pics img'));
+  if (steps.length && 'IntersectionObserver' in window) {
+    var stepIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var k = Number(e.target.dataset.step);
+        steps.forEach(function (st, j) { st.classList.toggle('is-on', j === k); });
+        wpics.forEach(function (im, j) { im.classList.toggle('is-on', j === k); });
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function (st) { stepIO.observe(st); });
+    wpics.forEach(function (im) { im.loading = 'eager'; });
+    steps[0].classList.add('is-on');
+  } else steps.forEach(function (st) { st.classList.add('is-on'); });
 
   // Adinkra symbols: a few per plain section, in the side margins, new places each visit
   var SYMS = ['akoma', 'akoben', 'gye-nyame', 'adinkrahene', 'aban'];
