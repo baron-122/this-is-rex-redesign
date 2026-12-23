@@ -1409,14 +1409,27 @@ img.x-film-media { transition: transform .9s var(--x-ease), filter .5s; filter: 
 .x-film { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - clamp(2.5rem, 8vw, 7rem)), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - clamp(2.5rem, 8vw, 7rem)), transparent); }
 .x-perf.is-end .x-film { -webkit-mask-image: none; mask-image: none; }
 .x-perf-nav .x-slide-btn:disabled { opacity: .3; }
+.x-film-wide { display: none; }
+.x-film-full { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; }
+.x-film-full.is-inline, .x-film-full:fullscreen { opacity: 1; pointer-events: auto; }
+.x-film-full:-webkit-full-screen { opacity: 1; pointer-events: auto; }
 @media (max-width: 700px) {
-  .x-film { --fh: min(66svh, 560px); }
-  .x-film-item[data-orient="portrait"] { width: min(calc(var(--fh) * 9 / 16), 78vw); }
+  /* phone: one card shape for every clip; the clip itself opens full screen */
+  .x-film { gap: .85rem; align-items: stretch; }
+  .x-film-item[data-orient="portrait"], .x-film-item[data-orient="landscape"] { width: 76vw; max-width: 340px; }
+  .x-film-item[data-orient="portrait"] .x-film-frame, .x-film-item[data-orient="landscape"] .x-film-frame { aspect-ratio: 3 / 4; }
+  .x-film-item img.x-film-media { object-position: 50% 30%; }
+  .x-film-wide { position: absolute; z-index: 2; top: .75rem; left: .75rem; display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .6rem .3rem .5rem;
+    border-radius: 999px; background: rgba(10,8,6,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--x-text); font-size: .75rem; font-weight: 600; letter-spacing: .02em; }
+  .x-film-wide svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .x-film-item.is-loading .x-film-play { animation: x-film-pulse 1s ease-in-out infinite; }
   .x-perf-head { margin-bottom: 1.25rem; }
   .x-film-count { display: none; }
 }
+@keyframes x-film-pulse { 50% { transform: scale(.9); opacity: .7; } }
 @media (prefers-reduced-motion: reduce) {
   img.x-film-media, .x-film-play { transition: none; }
+  .x-film-item.is-loading .x-film-play { animation: none; }
   .x-film-item:hover img.x-film-media { transform: none; }
 }
 .x-live .x-player { max-width: 720px; justify-self: end; }
@@ -2521,12 +2534,47 @@ function filmItemHTML(p, i) {
     <figure class="x-film-item" role="listitem" data-orient="${perfOrient(p)}" data-i="${i}">
       <div class="x-film-frame">
         <img class="x-film-media" src="${p.thumb}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}">
+        ${perfOrient(p) === 'landscape' ? '<span class="x-film-wide" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/></svg>Wide</span>' : ''}
         <button class="x-play x-film-play" type="button" aria-label="Play ${p.title}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
         </button>
       </div>
       <figcaption class="x-film-cap"><span class="x-film-n">${n}</span><span class="x-film-title">${p.title}</span><span class="x-film-meta">${p.meta}</span></figcaption>
     </figure>`;
+}
+
+/* On a phone every clip opens full screen: a portrait clip fills the phone,
+   a wide clip turns sideways (Android turns it for you; on iPhone, turn the
+   phone). The strip itself stays a row of cards of one shape. */
+const filmPhone = matchMedia('(max-width: 700px)');
+
+function playFilmFull(item) {
+  const p = performances[+item.dataset.i];
+  document.querySelectorAll('#perf-stage video').forEach(v => v.pause());
+  const v = document.createElement('video');
+  v.className = 'x-film-media x-film-full';
+  v.controls = true; v.preload = 'auto'; v.poster = p.thumb;   // no playsinline: iPhone plays it full screen
+  v.setAttribute('aria-label', p.title);
+  v.innerHTML = `<source src="${p.video}" type="video/mp4">`;
+  item.querySelector('.x-film-frame').appendChild(v);
+  item.classList.add('is-loading');
+  let done = false;
+  function close() {
+    if (done) return; done = true;
+    v.pause(); v.remove(); item.classList.remove('is-loading');
+    document.removeEventListener('fullscreenchange', onFs);
+    if (screen.orientation && screen.orientation.unlock) try { screen.orientation.unlock(); } catch (e) {}
+  }
+  function onFs() { if (!document.fullscreenElement) close(); }
+  v.addEventListener('webkitendfullscreen', close);
+  v.addEventListener('ended', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else close(); });
+  const play = v.play(); if (play) play.catch(() => {});
+  if (v.requestFullscreen) {
+    v.requestFullscreen().then(() => {
+      document.addEventListener('fullscreenchange', onFs);
+      if (perfOrient(p) === 'landscape' && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+    }).catch(() => { v.classList.add('is-inline'); item.classList.add('is-playing'); });
+  }
 }
 
 function playFilm(item) {
@@ -2571,7 +2619,7 @@ function renderPerf() {
   if (!rail.dataset.built) {
     rail.dataset.built = '1';
     rail.innerHTML = performances.map(filmItemHTML).join('');
-    rail.addEventListener('click', e => { const b = e.target.closest('.x-film-play'); if (b) playFilm(b.closest('.x-film-item')); });
+    rail.addEventListener('click', e => { const b = e.target.closest('.x-film-play'); if (!b) return; const it = b.closest('.x-film-item'); filmPhone.matches ? playFilmFull(it) : playFilm(it); });
     let t; rail.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(updateFilmCount); }, { passive: true });
     window.addEventListener('resize', updateFilmCount);
     if ('IntersectionObserver' in window) {
