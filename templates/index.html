@@ -1759,6 +1759,111 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
 
 /* On stage: content always sits above the adinkra marks */
 .x-perf > .x-perf-head, .x-perf > .x-film { position: relative; z-index: 3; }
+
+/* ---------- HOME: "Do you know who Rex is?" → the film zips open ---------- */
+#page-home section.x-zip { padding: 0; height: 400vh; position: relative; background: #000; }
+.x-zip-stage { position: sticky; top: 0; height: 100vh; height: var(--x-full-h, 100lvh); overflow: hidden; background: #000; }
+.x-zip-open { position: absolute; inset: 0; clip-path: polygon(50% 0, 50% 0, 50% 0); will-change: clip-path; }
+.x-zip-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; background: #000; }
+.x-zip-open::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; pointer-events: none; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.7)); }
+.x-zip-cap { position: absolute; z-index: 2; left: var(--x-pad); bottom: calc(clamp(1.75rem, 4vw, 3.25rem) + env(safe-area-inset-bottom, 0px) + var(--x-bar-gap, 0px)); opacity: 0; transform: translateY(14px); transition: opacity .8s var(--x-ease), transform .8s var(--x-ease); }
+.x-zip-title { margin: 0; font-size: clamp(1.9rem, 4vw, 3.6rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; color: var(--x-text); }
+.x-zip-sub { margin: .5rem 0 0; color: rgba(242,235,221,.8); font-size: clamp(.95rem, 1.1vw, 1.1rem); }
+.x-zip-ctrl { position: absolute; z-index: 2; right: var(--x-pad); bottom: calc(clamp(1.75rem, 4vw, 3.25rem) + env(safe-area-inset-bottom, 0px) + var(--x-bar-gap, 0px)); display: flex; gap: .5rem; opacity: 0; transition: opacity .6s; }
+.x-zip.is-open .x-zip-cap { opacity: 1; transform: none; }
+.x-zip.is-open .x-zip-ctrl { opacity: 1; }
+.x-zip:not(.is-open) .x-zip-ctrl { pointer-events: none; }
+.x-zip-btn { display: inline-flex; align-items: center; gap: .45rem; height: 44px; min-width: 44px; padding: 0 .9rem; justify-content: center; border-radius: 999px; border: 1px solid rgba(242,235,221,.25);
+  background: rgba(10,8,6,.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--x-text); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.x-zip-btn[data-act="full"] { padding: 0; }
+.x-zip-btn:hover { background: rgba(10,8,6,.75); border-color: rgba(242,235,221,.5); }
+.x-zip-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.x-zip-btn[data-act="sound"] svg path:first-child { fill: currentColor; stroke: none; }
+.x-zip-btn .x-zip-on { display: none; }
+.x-zip-btn[aria-pressed="true"] .x-zip-on { display: inline; }
+.x-zip-btn[aria-pressed="true"] .x-zip-off { display: none; }
+/* the zip: gold edges along the opening, teeth down the closed seam, a pull at the point */
+.x-zip-seam { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.x-zip-edge { fill: none; stroke: var(--x-gold); stroke-width: 2; vector-effect: non-scaling-stroke; opacity: .9; }
+.x-zip-teeth { stroke: var(--x-gold); stroke-width: 7; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; opacity: .75; }
+.x-zip-pull { position: absolute; z-index: 4; left: 50%; top: 0; width: 18px; height: 34px; margin: -4px 0 0 -9px; border-radius: 5px 5px 9px 9px; background: linear-gradient(var(--x-gold-2, #f0c75e), var(--x-gold)); box-shadow: 0 6px 18px rgba(0,0,0,.6); opacity: 0; }
+.x-zip-pull::after { content: ""; position: absolute; left: 50%; top: 9px; width: 6px; height: 14px; margin-left: -3px; border-radius: 3px; background: #1a1209; }
+.x-zip-q { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; margin: 0; padding: 0 var(--x-pad); text-align: center; pointer-events: none;
+  font-size: clamp(2.3rem, 6.6vw, 6.2rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; color: var(--x-gold); }
+.x-zip-q { opacity: 0; transition: opacity 1.1s var(--x-ease); }
+.x-zip.x-qin .x-zip-q { opacity: 1; }
+.x-zip.x-seen .x-zip-q { opacity: var(--q, 1); transition: none; }
+.x-zip-next { position: absolute; z-index: 6; left: 50%; bottom: calc(clamp(1.5rem, 4vw, 2.75rem) + env(safe-area-inset-bottom, 0px) + var(--x-bar-gap, 0px)); translate: -50% 0;
+  display: grid; justify-items: center; gap: .35rem; color: var(--x-text); text-decoration: none; font-size: .85rem; font-weight: 600; letter-spacing: .02em; opacity: 0; pointer-events: none; transition: opacity .6s; }
+.x-zip-next svg { width: 22px; height: 22px; fill: none; stroke: var(--x-gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: x-zip-bob 1.6s ease-in-out infinite; }
+.x-zip.is-ended .x-zip-next { opacity: 1; pointer-events: auto; }
+.x-zip.is-ended .x-zip-cap, .x-zip.is-ended .x-zip-ctrl { opacity: .35; }
+@keyframes x-zip-bob { 50% { transform: translateY(6px); } }
+@media (max-width: 700px) {
+  .x-zip-btn span { display: none; }
+  .x-zip-btn { padding: 0; width: 44px; }
+  .x-zip.is-ended .x-zip-next { bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px) + var(--x-bar-gap, 0px)); }
+}
+
+/* ---------- HOME: dock sections (Kente, Drawn by Rex, Brochure) ----------
+   The words arrive large in the middle, then settle small in the bottom-left.
+   Each picture is shown whole: scaled up or down to fill its area, never cropped,
+   never covered by the words. Scroll only triggers each step; the step itself
+   runs at a fixed pace (design-motion: scroll speed should not set the tempo). */
+@property --dk { syntax: '<number>'; inherits: true; initial-value: 0; }
+#page-home section.x-dock { background: #0a0806; }
+.x-dock .x-stage { background: #0a0806; }
+.x-dock .x-stage::after, .x-dock .x-seq-photo::after { display: none !important; }
+.x-dock-blank { background: transparent; }
+/* the slides: the area each picture fills */
+.x-dock .x-seq-photo { inset: auto; left: var(--x-pad); right: var(--x-pad);
+  top: calc(env(safe-area-inset-top, 0px) + 4.75rem); bottom: var(--dock-h, 11rem); }
+.x-dock .x-seq-photo img, .x-dock .x-seq-photo img[src] { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; object-position: 50% 50%; }
+@media (min-width: 901px) {
+  .x-dock .x-seq-photo { left: 33%; right: calc(var(--x-pad) + 2.25rem); top: 5.25rem; bottom: 1.75rem; }
+  .x-dock .x-seq-photo img { object-position: 50% 50%; }
+}
+/* fixed-pace change-over: the new picture rises in, the old one leaves more quietly */
+.x-dock .x-slide { opacity: 0; transform: translate3d(0, 28px, 0) scale(.985); transition: opacity .55s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.22,1,.36,1); }
+.x-dock .x-slide.is-on { opacity: 1; transform: none; transition: opacity .8s cubic-bezier(.22,1,.36,1) .08s, transform 1s cubic-bezier(.22,1,.36,1) .08s; }
+.x-dock .x-slide.is-past { opacity: 0; transform: translate3d(0, -14px, 0); }
+/* the words */
+.x-dock-text { --dk: 0; --cx: 0px; --cy: 0px; position: absolute; z-index: 50; left: var(--x-pad);
+  bottom: calc(clamp(1.5rem, 4vw, 3rem) + env(safe-area-inset-bottom, 0px) + var(--x-bar-gap, 0px));
+  width: max-content; --w0: min(52rem, 100vw - var(--x-pad) * 2); --w1: min(30rem, 100vw - var(--x-pad) * 2);
+  max-width: calc(var(--w0) * (1 - var(--dk)) + var(--w1) * var(--dk));
+  transform: translate3d(calc(var(--cx) * (1 - var(--dk))), calc(var(--cy) * (1 - var(--dk))), 0);
+  opacity: 0; filter: blur(6px);
+  transition: --dk 1s cubic-bezier(.65,0,.35,1), opacity .9s cubic-bezier(.22,1,.36,1), filter .9s cubic-bezier(.22,1,.36,1); }
+.x-dock.x-in .x-dock-text { opacity: 1; filter: none; }
+.x-dock-text.is-docked { --dk: 1; }
+.x-dock-text.is-measuring { transition: none !important; }
+@media (min-width: 901px) { .x-dock-text { --w1: min(26rem, 27vw); } }
+.x-dock-title { margin: 0; color: var(--x-text); font-weight: 800; letter-spacing: -.04em; line-height: 1;
+  font-size: calc(clamp(2.6rem, 7vw, 6.2rem) * (1 - var(--dk)) + clamp(1.7rem, 2.8vw, 2.6rem) * var(--dk)); }
+.x-dock-line { margin: calc(1.1rem - .55rem * var(--dk)) 0 0; max-width: 36ch; color: rgba(242,235,221,.82); line-height: 1.5;
+  font-size: calc(clamp(1.05rem, 1.5vw, 1.35rem) * (1 - var(--dk)) + clamp(.92rem, 1.05vw, 1.05rem) * var(--dk)); }
+.x-dock-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .9rem; opacity: 0; pointer-events: none; transition: opacity .35s; }
+.x-dock-text.is-docked .x-dock-actions { opacity: 1; pointer-events: auto; transition: opacity .5s .7s; }
+.x-dock-actions .x-btn { padding: .7rem 1.15rem; font-size: .92rem; }
+.x-dock-desk, .x-dock-phone { display: block; }
+@media (max-width: 900px) { #page-home .x-dock-desk { display: none; } }
+@media (min-width: 901px) { #page-home .x-dock-phone { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .x-zip-next svg { animation: none; }
+  .x-dock-text { filter: none; transition: opacity .3s; }
+  .x-dock .x-slide, .x-dock .x-slide.is-on { transform: none; transition: opacity .3s; }
+}
+
+/* film: the wide tag on phones, and a play button if the browser won't start it */
+.x-zip-wide { display: none; }
+.x-zip-play { display: none; z-index: 3; }
+.x-zip.needs-tap .x-zip-play { display: grid; }
+@media (max-width: 700px) {
+  .x-zip-wide { display: inline-flex; position: absolute; z-index: 2; left: var(--x-pad); top: calc(env(safe-area-inset-top, 0px) + 5rem); opacity: 0; transition: opacity .6s .3s; }
+  .x-zip.is-open .x-zip-wide { opacity: 1; }
+  .x-zip-video { cursor: pointer; }
+}
 </style>
 </head>
 <body data-page="home">
@@ -1872,63 +1977,115 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
     </a>
   </section>
 
-  <!-- 4 · LIVE -->
-  <section class="x-live x-adinkra" aria-labelledby="x-live-title">
-    <div class="x-live-text">
-      <h2 class="x-h2 x-rv" id="x-live-title">This is Rex</h2>
-      <p class="x-body x-rv" style="--i:1">A minute with Rex, on stage and off.</p>
-      <a class="x-link x-rv" style="--i:2" href="/music" onclick="navigate('music');return false">More performances</a>
+  <!-- 4 · WHO IS REX: a question, then the film zips open -->
+  <section class="x-zip" id="x-who" aria-labelledby="x-zip-title">
+    <div class="x-zip-stage">
+      <div class="x-zip-open">
+        <video class="x-zip-video" muted playsinline preload="metadata" poster="https://res.cloudinary.com/esqfiuib/video/upload/v1798034196/this-is-rex.jpg" aria-label="This is Rex, a film">
+          <source src="https://res.cloudinary.com/esqfiuib/video/upload/v1798034196/this-is-rex.mp4" type="video/mp4">
+        </video>
+        <span class="x-film-wide x-zip-wide" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/></svg>Wide · tap for full screen</span>
+        <button class="x-play x-zip-play" type="button" aria-label="Play This is Rex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <div class="x-zip-cap">
+          <h2 class="x-zip-title" id="x-zip-title">This is Rex</h2>
+          <p class="x-zip-sub">On stage and off.</p>
+        </div>
+        <div class="x-zip-ctrl">
+          <button class="x-zip-btn" type="button" data-act="sound" aria-pressed="false" aria-label="Turn sound on">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="x-zip-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x-zip-off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
+            <span>Sound</span>
+          </button>
+          <button class="x-zip-btn" type="button" data-act="full" aria-label="Watch full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+        </div>
+      </div>
+      <svg class="x-zip-seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline class="x-zip-edge" points="50,0 50,0 50,0"/>
+        <line class="x-zip-teeth" x1="50" y1="0" x2="50" y2="100"/>
+      </svg>
+      <span class="x-zip-pull" aria-hidden="true"></span>
+      <p class="x-zip-q">Do you know who Rex is?</p>
+      <a class="x-zip-next" href="#x-kente" aria-label="Keep scrolling">
+        <span>Keep scrolling</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
     </div>
-    <div class="x-player x-rv" id="x-intro-player" data-orient="portrait"></div>
   </section>
 
-  <!-- 5 · KENTE -->
-  <section class="x-kente" aria-labelledby="x-kente-title">
-    <div class="x-kente-head">
-      <h2 class="x-h2 x-rv" id="x-kente-title">Kente, woven in Ghana</h2>
-      <p class="x-body x-rv" style="--i:1">Choose a pattern or ask for your own. Rex takes every order on WhatsApp.</p>
-      <button class="x-btn x-btn-solid x-rv" style="--i:2" type="button" onclick="openContact('kente')">Order on WhatsApp</button>
-    </div>
-    <div class="x-deck-wrap">
-      <div class="x-deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Kente photos. Tap or use the arrow keys to shuffle.">
-        <figure class="x-deck-card"><img src="/static/images/kente-material-1.webp" alt="Rolls of handwoven kente cloth" loading="lazy" draggable="false"></figure>
-        <figure class="x-deck-card"><img src="/static/images/k-blue-rex.jpg" alt="Rex in blue kente" loading="lazy" draggable="false"></figure>
-        <figure class="x-deck-card"><img src="/static/images/kente-red.jpg" alt="Red and gold kente" loading="lazy" draggable="false"></figure>
-        <figure class="x-deck-card"><img src="/static/images/rex-in-chair.png" alt="Rex seated in kente" loading="lazy" draggable="false"></figure>
-        <figure class="x-deck-card"><img src="/static/images/kente-black-red.jpg" alt="Black and red kente" loading="lazy" draggable="false"></figure>
-        <figure class="x-deck-card"><img src="/static/images/kente-green-black.jpg" alt="Green and black kente" loading="lazy" draggable="false"></figure>
+  <!-- 5 · KENTE: the words arrive, then settle in the corner as the photos come -->
+  <section class="x-intro x-seq x-dock" id="x-kente" style="--n:7" aria-labelledby="x-kente-title">
+    <div class="x-stage">
+      <div class="x-slides" aria-label="Kente photos">
+        <div class="x-slide x-dock-blank" aria-hidden="true"></div>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/kente-material-1.webp" alt="Rolls of handwoven kente cloth" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/k-blue-rex.jpg" alt="Rex in blue kente" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/kente-red.jpg" alt="Red and gold kente" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/rex-in-chair.png" alt="Rex seated in kente" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/kente-black-red.jpg" alt="Black and red kente" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/kente-green-black.jpg" alt="Green and black kente" loading="lazy"></figure>
       </div>
-      <div class="x-deck-ui">
-        <button class="x-slide-btn" type="button" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <span class="x-deck-count" aria-live="polite"><b>01</b> / 06</span>
-        <button class="x-slide-btn" type="button" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="x-dock-text">
+        <h2 class="x-dock-title" id="x-kente-title">Kente, woven in Ghana</h2>
+        <p class="x-dock-line">Choose a pattern or ask for your own. Rex takes every order on WhatsApp.</p>
+        <div class="x-dock-actions"><a class="x-link" href="/african-king" onclick="navigate('kente');return false">See more</a></div>
       </div>
+      <div class="x-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     </div>
   </section>
 
   <!-- 6 · ILLUSTRATION -->
-  <section class="x-art x-adinkra" aria-labelledby="x-art-title">
-    <h2 class="x-h2 x-rv" id="x-art-title">Drawn by Rex</h2>
-    <div class="x-art-grid">
-      <figure class="x-rv"><img src="/static/images/a-king-is-born.jpg" alt="Cover of the book A King is Born" loading="lazy"><figcaption>A King is Born</figcaption></figure>
-      <figure class="x-rv" style="--i:1"><img src="/static/images/african-king-animals.jpg" alt="Painting of an African king among animals" loading="lazy"><figcaption>African King &amp; Animals</figcaption></figure>
-      <figure class="x-rv" style="--i:2"><img src="/static/images/wash-it.webp" alt="Cover of the book Wash It" loading="lazy"><figcaption>Wash It</figcaption></figure>
+  <section class="x-intro x-seq x-dock x-dock-desk" id="x-art" style="--n:4" aria-labelledby="x-art-title">
+    <div class="x-stage">
+      <div class="x-slides" aria-label="Illustrations">
+        <div class="x-slide x-dock-blank" aria-hidden="true"></div>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/a-king-is-born.jpg" alt="Cover of the book A King is Born" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/african-king-animals.jpg" alt="Painting of an African king among animals" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/wash-it.webp" alt="Cover of the book Wash It" loading="lazy"></figure>
+      </div>
+      <div class="x-dock-text">
+        <h2 class="x-dock-title" id="x-art-title">Drawn by Rex</h2>
+        <p class="x-dock-line">Book covers, stories and paintings.</p>
+        <div class="x-dock-actions"><a class="x-link" href="/creator" onclick="navigate('books');return false">See all illustrations</a></div>
+      </div>
+      <div class="x-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </div>
-    <a class="x-link x-rv" href="/creator" onclick="navigate('books');return false">See all illustrations</a>
   </section>
 
-  <!-- 7 · BROCHURE -->
-  <section class="x-brochure x-adinkra" id="brochure" aria-labelledby="x-bro-title">
-    <a class="x-brochure-cover x-rv" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793743560/REX_BOATENG2_-_brand_broch.pdf" target="_blank" rel="noopener" aria-label="Open the Rex brand brochure (PDF)">
-      <img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_900/v1793743560/REX_BOATENG2_-_brand_broch.jpg" alt="Cover of the Rex Means King brand brochure" loading="lazy">
-    </a>
-    <div>
-      <h2 class="x-h2 x-rv" id="x-bro-title">Rex Means King</h2>
-      <p class="x-body x-rv" style="--i:1">The brand brochure. PDF, 8.5 MB.</p>
-      <div class="x-actions x-rv" style="--i:2">
-        <a class="x-btn x-btn-solid" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793743560/REX_BOATENG2_-_brand_broch.pdf" target="_blank" rel="noopener">Read the brochure</a>
-        <a class="x-btn x-btn-line" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:REX_Brand_Brochure/v1793743560/REX_BOATENG2_-_brand_broch.pdf" download>Download PDF</a>
+  <!-- 6b · ILLUSTRATION on phones: portrait pieces -->
+  <section class="x-intro x-seq x-dock x-dock-phone" id="x-art-phone" style="--n:5" aria-labelledby="x-art-title-p">
+    <div class="x-stage">
+      <div class="x-slides" aria-label="Illustrations">
+        <div class="x-slide x-dock-blank" aria-hidden="true"></div>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/illus-tree.webp" alt="The Tree of Life, illustration by Rex" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/illus-cat-and-ant.webp" alt="The Caterpillar and the Ant, illustration by Rex" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/illus-dog.webp" alt="The Dog, watercolour by Rex" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/illus-woman.webp" alt="African Woman, illustration by Rex" loading="lazy"></figure>
       </div>
+      <div class="x-dock-text">
+        <h2 class="x-dock-title" id="x-art-title-p">Drawn by Rex</h2>
+        <p class="x-dock-line">Book covers, stories and paintings.</p>
+        <div class="x-dock-actions"><a class="x-link" href="/creator" onclick="navigate('books');return false">See all illustrations</a></div>
+      </div>
+      <div class="x-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <!-- 7 · BROCHURE: the first pages of the brochure -->
+  <section class="x-intro x-seq x-dock" id="brochure" style="--n:4" aria-labelledby="x-bro-title">
+    <div class="x-stage">
+      <div class="x-slides" aria-label="Brochure pages">
+        <div class="x-slide x-dock-blank" aria-hidden="true"></div>
+        <figure class="x-slide x-seq-photo"><img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_1,f_jpg,q_auto,w_1400/v1793743560/REX_BOATENG2_-_brand_broch.jpg" alt="Page 1 of the Rex Means King brand brochure" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_2,f_jpg,q_auto,w_1400/v1793743560/REX_BOATENG2_-_brand_broch.jpg" alt="Page 2 of the Rex Means King brand brochure" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="https://res.cloudinary.com/esqfiuib/image/upload/pg_3,f_jpg,q_auto,w_1400/v1793743560/REX_BOATENG2_-_brand_broch.jpg" alt="Page 3 of the Rex Means King brand brochure" loading="lazy"></figure>
+      </div>
+      <div class="x-dock-text">
+        <h2 class="x-dock-title" id="x-bro-title">Rex Means King</h2>
+        <p class="x-dock-line">The brand brochure. PDF, 8.5 MB.</p>
+        <div class="x-dock-actions"><a class="x-btn x-btn-solid" href="https://res.cloudinary.com/esqfiuib/image/upload/v1793743560/REX_BOATENG2_-_brand_broch.pdf" target="_blank" rel="noopener">Read the brochure</a><a class="x-btn x-btn-line" href="https://res.cloudinary.com/esqfiuib/image/upload/fl_attachment:REX_Brand_Brochure/v1793743560/REX_BOATENG2_-_brand_broch.pdf" download>Download PDF</a></div>
+      </div>
+      <div class="x-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </div>
   </section>
 
@@ -2437,13 +2594,6 @@ window.addEventListener('scroll', () => {
 ──────────────────────────────────────────────────────────────────────── */
 const performances = [
   {
-    title: 'Performance In Washington DC',
-    meta:  'Washington · 2026',
-    mode:  'phone',                    // ← portrait video
-    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/staircase-shot-p.mp4',
-    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/staircase-shot-p.jpg',
-  },
-  {
     title: 'Performance at Zen Garden',
     meta:  'Accra · 2025',
     mode:  'phone',
@@ -2464,19 +2614,70 @@ const performances = [
     video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-lady-p.mp4',
     thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-lady-p.jpg',
   },
+  // New clips: .mov files are asked for as .mp4 so Cloudinary converts them for every browser.
+  // Their shape (portrait or wide) is read from the thumbnail when the page loads.
   {
-    title: 'Thriller Series',
-    meta:  'Accra · 2025',
-    mode:  'tablet',
-    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-triller-L.mp4',
-    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-triller-L.jpg',
+    title: 'Rex Up Close',
+    meta:  '',
+    mode:  'phone',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/rex-upclose.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/rex-upclose.jpg',
   },
   {
-    title: 'Somewhere In Accra',
-    meta:  'Accra · 2025',
+    title: 'The Golden Voice',
+    meta:  '',
+    mode:  'tablet',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/rex-the-golden-voice.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/rex-the-golden-voice.jpg',
+  },
+  {
+    title: 'Rex Sings a Bob Marley Rendition',
+    meta:  '',
+    mode:  'tablet',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/rex-sings-bob-marley.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/rex-sings-bob-marley.jpg',
+  },
+  {
+    title: 'The Bad Boy Era',
+    meta:  '',
     mode:  'phone',
-    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/zen-2-p.mp4',
-    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/zen-2-p.jpg',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/rex-the-bad-boy.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/rex-the-bad-boy.jpg',
+  },
+  {
+    title: 'Original Music Performance',
+    meta:  '',
+    mode:  'tablet',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/rex-original-music-performance.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/rex-original-music-performance.jpg',
+  },
+  {
+    title: 'Wedding Guest Performance',
+    meta:  '',
+    mode:  'tablet',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/q_auto/rex-Wedding-Guest-performance.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/so_auto,f_jpg,q_auto,w_800/rex-Wedding-Guest-performance.jpg',
+  },
+  {
+    title: 'Duet with Bennada',
+    meta:  '',
+    mode:  'tablet',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/v1798034186/rex-la-duet-Bennada.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/v1798034186/rex-la-duet-Bennada.jpg',
+  },
+  {
+    title: 'Whitney Houston Tribute',
+    meta:  '',
+    mode:  'tablet',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/v1798034083/rex-the-whitney-houston-tribute.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/v1798034083/rex-the-whitney-houston-tribute.jpg',
+  },
+  {
+    title: 'Ghanaian Music Medley',
+    meta:  '',
+    mode:  'tablet',
+    video: 'https://res.cloudinary.com/esqfiuib/video/upload/v1798033283/rex-ghanaian-music-medley.mp4',
+    thumb: 'https://res.cloudinary.com/esqfiuib/video/upload/v1798033283/rex-ghanaian-music-medley.jpg',
   },
   // ── TEMPLATE — copy + paste for new performances ──────────────────────
   // {
@@ -2539,7 +2740,7 @@ function filmItemHTML(p, i) {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
         </button>
       </div>
-      <figcaption class="x-film-cap"><span class="x-film-n">${n}</span><span class="x-film-title">${p.title}</span><span class="x-film-meta">${p.meta}</span></figcaption>
+      <figcaption class="x-film-cap"><span class="x-film-n">${n}</span><span class="x-film-title">${p.title}</span>${p.meta ? `<span class="x-film-meta">${p.meta}</span>` : ''}</figcaption>
     </figure>`;
 }
 
@@ -2619,6 +2820,26 @@ function renderPerf() {
   if (!rail.dataset.built) {
     rail.dataset.built = '1';
     rail.innerHTML = performances.map(filmItemHTML).join('');
+    // the thumbnail is cut from the video, so its shape is the video's shape
+    rail.querySelectorAll('img.x-film-media').forEach(img => {
+      const fit = () => {
+        if (!img.naturalWidth) return;
+        const o = img.naturalWidth > img.naturalHeight ? 'landscape' : 'portrait';
+        const it = img.closest('.x-film-item'), i = +it.dataset.i;
+        performances[i].mode = o === 'landscape' ? 'tablet' : 'phone';
+        if (it.dataset.orient !== o) {
+          it.dataset.orient = o;
+          const frame = it.querySelector('.x-film-frame'), tag = frame.querySelector('.x-film-wide');
+          if (o === 'landscape' && !tag) frame.insertAdjacentHTML('beforeend', '<span class="x-film-wide" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/></svg>Wide</span>');
+          if (o === 'portrait' && tag) tag.remove();
+          updateFilmCount();
+        }
+      };
+      // the strip's thumbnails load lazily, so read the shape from a copy now
+      const probe = new Image();
+      probe.onload = () => { Object.defineProperty(img, 'naturalWidth', { value: probe.naturalWidth, configurable: true }); Object.defineProperty(img, 'naturalHeight', { value: probe.naturalHeight, configurable: true }); fit(); };
+      probe.src = img.src;
+    });
     rail.addEventListener('click', e => { const b = e.target.closest('.x-film-play'); if (!b) return; const it = b.closest('.x-film-item'); filmPhone.matches ? playFilmFull(it) : playFilm(it); });
     let t; rail.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(updateFilmCount); }, { passive: true });
     window.addEventListener('resize', updateFilmCount);
@@ -2893,13 +3114,14 @@ function openCommission() { openContact('commission'); }
   document.querySelectorAll('.x-intro').forEach(function (stage) {
     var slides = [].slice.call(stage.querySelectorAll('.x-slide'));
     var bars = [].slice.call(stage.querySelectorAll('.x-progress span'));
-    var n = slides.length, last = -1, noScale = stage.classList.contains('x-seq');
+    var n = slides.length, last = -1, noScale = stage.classList.contains('x-seq'), dock = stage.querySelector('.x-dock-text');
     function paint() {
       var r = stage.getBoundingClientRect();
       if (!r.height) return;               // its page is hidden
       var run = Math.max(1, r.height - window.innerHeight);
       var p = Math.min(1, Math.max(0, -r.top / run));
       var f = p * (n - 1);                 // 0 … n-1, fractional
+      if (dock) { paintDock(f); return; }
       slides.forEach(function (sl, k) {
         var d = f - k;                     // <0 coming up from below, >0 leaving upward
         // the incoming photo fades in over a solid outgoing one, then the old one drifts away
@@ -2921,9 +3143,104 @@ function openCommission() { openContact('commission'); }
       var cur = Math.round(f);
       if (cur !== last) { bars.forEach(function (b, k) { b.classList.toggle('is-active', k === cur); }); last = cur; }
     }
+    // Dock sections: scroll position picks the step; CSS plays each step at its own pace
+    var measured = 0, lastOn = -1;
+    function measureDock() {
+      var st = stage.querySelector('.x-stage'); if (!st.clientWidth) return;
+      dock.classList.add('is-measuring');
+      var was = dock.classList.contains('is-docked');
+      dock.classList.add('is-docked');                 // the settled size: how much room it needs at the bottom
+      var bottomGap = st.clientHeight - (dock.offsetTop + dock.offsetHeight);
+      stage.style.setProperty('--dock-h', Math.round(dock.offsetHeight + bottomGap + 20) + 'px');
+      dock.classList.remove('is-docked');              // the large size: how far it is from the middle
+      dock.style.setProperty('--cx', Math.round((st.clientWidth - dock.offsetWidth) / 2 - dock.offsetLeft) + 'px');
+      dock.style.setProperty('--cy', Math.round((st.clientHeight - dock.offsetHeight) / 2 - dock.offsetTop) + 'px');
+      dock.classList.toggle('is-docked', was);
+      void dock.offsetWidth; dock.classList.remove('is-measuring');
+      measured = st.clientWidth + 'x' + st.clientHeight;
+    }
+    function paintDock(f) {
+      var st = stage.querySelector('.x-stage');
+      if (measured !== st.clientWidth + 'x' + st.clientHeight) measureDock();
+      var on = f < 0.35 ? 0 : Math.min(n - 1, Math.max(1, Math.floor(f + 0.5)));
+      dock.classList.toggle('is-docked', on > 0);
+      if (on !== lastOn) {
+        slides.forEach(function (sl, k) { sl.classList.toggle('is-on', k === on); sl.classList.toggle('is-past', k < on); });
+        var nx = slides[on + 1] && slides[on + 1].querySelector('img'); if (nx) nx.loading = 'eager';
+        lastOn = on;
+      }
+      bars.forEach(function (b, k) { b.classList.toggle('is-active', k === on); });
+    }
+    if (dock && document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measured = 0; paint(); });
     slides.forEach(function (sl, k) { var im = sl.querySelector('img'); if (im && k < 3) im.loading = 'eager'; });
     painters.push(paint);
   });
+  // Home "Do you know who Rex is?": the question leaves, a zip opens down the middle, the film plays
+  document.querySelectorAll('.x-zip').forEach(function (sec) {
+    var stg = sec.querySelector('.x-zip-stage'), open = sec.querySelector('.x-zip-open'), vid = sec.querySelector('video');
+    var q = sec.querySelector('.x-zip-q'), edge = sec.querySelector('.x-zip-edge'), teeth = sec.querySelector('.x-zip-teeth'), pull = sec.querySelector('.x-zip-pull');
+    var snd = sec.querySelector('[data-act="sound"]'), full = sec.querySelector('[data-act="full"]');
+    var wasOpen = false, wantSound = false;
+    if ('IntersectionObserver' in window && !reduce) new IntersectionObserver(function (es, o) { es.forEach(function (en) { if (en.isIntersecting) { sec.classList.add('x-qin'); setTimeout(function () { sec.classList.add('x-seen'); }, 1100); o.disconnect(); } }); }, { rootMargin: '0px 0px -30% 0px' }).observe(sec);
+    else sec.classList.add('x-seen');
+    function clamp(v) { return Math.min(1, Math.max(0, v)); }
+    function paint() {
+      var r = sec.getBoundingClientRect();
+      if (!r.height) return;
+      var p = clamp(-r.top / Math.max(1, r.height - window.innerHeight));
+      // 0–.1 hold the question · .1–.3 it drifts up and softens away · .3–.72 the zip runs · then the film
+      var qd = clamp((p - 0.1) / 0.2);
+      sec.style.setProperty('--q', (1 - qd).toFixed(3));
+      q.style.transform = reduce ? '' : 'translate3d(0,' + (-qd * 18).toFixed(2) + 'vh,0)';
+      q.style.filter = reduce || !qd ? '' : 'blur(' + (qd * 8).toFixed(1) + 'px)';
+      var t = clamp((p - 0.3) / 0.42);
+      if (reduce) t = t > 0 ? 1 : 0;
+      // the opening is a V whose point is the zip pull; past the bottom it widens to the whole screen
+      var y = t * 220, a = t * 140, w = y > 100 ? a * (1 - 100 / y) : 0, pts;
+      if (t <= 0) pts = '50% 0, 50% 0, 50% 0';
+      else if (y <= 100) pts = (50 - a) + '% 0, ' + (50 + a) + '% 0, 50% ' + y + '%';
+      else pts = (50 - a) + '% 0, ' + (50 + a) + '% 0, ' + (50 + w) + '% 100%, ' + (50 - w) + '% 100%';
+      open.style.clipPath = 'polygon(' + pts + ')';
+      var yy = Math.min(y, 100);
+      edge.setAttribute('points', (50 - a) + ',0 50,' + y + ' ' + (50 + a) + ',0');
+      teeth.setAttribute('y1', yy); teeth.style.opacity = y >= 100 ? 0 : (.75 * Math.min(1, Math.max(0, (qd - .4) / .6))).toFixed(3);
+      edge.style.opacity = t > 0 && t < 1 ? .9 : 0;
+      pull.style.top = yy + '%'; pull.style.opacity = t > 0 && y < 100 ? 1 : 0;
+      var isOpen = t >= 0.98;
+      sec.classList.toggle('is-open', isOpen);
+      var onScreen = r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5;
+      if (isOpen && onScreen && !wasOpen && vid) { vid.muted = !wantSound; var pr = vid.play(); if (pr) pr.then(function () { sec.classList.remove('needs-tap'); }).catch(function () { sec.classList.add('needs-tap'); }); }
+      if ((!isOpen || !onScreen) && vid && !vid.paused) vid.pause();
+      wasOpen = isOpen && onScreen;
+    }
+    if (vid) {
+      vid.addEventListener('ended', function () { sec.classList.add('is-ended'); });
+      vid.addEventListener('play', function () { sec.classList.remove('is-ended'); });
+      slidesEager(vid);
+    }
+    function slidesEager(v) { if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { es.forEach(function (en) { if (en.isIntersecting) { v.preload = 'auto'; o.disconnect(); } }); }, { rootMargin: '100% 0px' }).observe(sec); }
+    if (snd) snd.addEventListener('click', function () {
+      wantSound = vid.muted; vid.muted = !wantSound;
+      snd.setAttribute('aria-pressed', String(wantSound)); snd.setAttribute('aria-label', wantSound ? 'Turn sound off' : 'Turn sound on');
+      if (vid.paused) { var pr = vid.play(); if (pr) pr.catch(function () {}); }
+    });
+    function goFull() {
+      vid.muted = false; wantSound = true; snd && snd.setAttribute('aria-pressed', 'true');
+      if (vid.requestFullscreen) vid.requestFullscreen().then(function () { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); }).catch(function () {});
+      else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
+      var pr = vid.play(); if (pr) pr.catch(function () {});
+    }
+    if (full) full.addEventListener('click', goFull);
+    var tapPlay = sec.querySelector('.x-zip-play');
+    if (tapPlay) tapPlay.addEventListener('click', function () { sec.classList.remove('needs-tap'); var pr = vid.play(); if (pr) pr.catch(function () {}); });
+    // on a phone, tapping the film opens it full screen with sound (it turns sideways on Android)
+    if (vid) vid.addEventListener('click', function () { if (window.matchMedia('(max-width: 700px)').matches && sec.classList.contains('is-open')) goFull(); });
+    sec.querySelector('.x-zip-next').addEventListener('click', function (ev) {
+      ev.preventDefault(); var nx = sec.nextElementSibling; if (nx) window.scrollTo({ top: nx.getBoundingClientRect().top + window.scrollY, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    painters.push(paint);
+  });
+
   var ticking = false;
   function paintAll() { ticking = false; painters.forEach(function (fn) { fn(); }); }
   function onScrollIntro() { if (!ticking) { ticking = true; requestAnimationFrame(paintAll); } }
