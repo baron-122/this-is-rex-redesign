@@ -1864,6 +1864,24 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
   .x-zip.is-open .x-zip-wide { opacity: 1; }
   .x-zip-video { cursor: pointer; }
 }
+
+/* Kente and Drawn by Rex: photos fill the whole screen, like "Rex makes";
+   the words sit at the bottom left over a soft dark gradient */
+.x-dock-fill .x-seq-photo, .x-dock-fill .x-seq-photo[class] { inset: 0; left: 0; right: 0; top: 0; bottom: 0; }
+@media (min-width: 901px) { .x-dock-fill .x-seq-photo { inset: 0; left: 0; right: 0; top: 0; bottom: 0; } }
+.x-dock-fill .x-seq-photo img, .x-dock-fill .x-seq-photo img[src] { object-fit: cover; object-position: var(--pos, 50% 35%); }
+.x-dock-fill .x-stage::after { display: block !important; content: ""; position: absolute; inset: auto 0 0 0; height: 55%; z-index: 40; pointer-events: none;
+  background: linear-gradient(rgba(10,8,6,0), rgba(10,8,6,.55) 45%, rgba(10,8,6,.9)); opacity: 0; transition: opacity .8s cubic-bezier(.22,1,.36,1); }
+.x-dock-fill .x-stage:has(.x-dock-text.is-docked)::after { opacity: 1; }
+@media (min-width: 901px) {
+  .x-dock-fill .x-stage::after { inset: 0; height: auto; background: linear-gradient(90deg, rgba(10,8,6,.75), rgba(10,8,6,.25) 40%, rgba(10,8,6,0) 60%), linear-gradient(rgba(10,8,6,0) 45%, rgba(10,8,6,.8)); }
+}
+.x-dock-fill .x-stage::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: 40; pointer-events: none; background: linear-gradient(rgba(10,8,6,.6), rgba(10,8,6,0)); }
+/* a full-screen photo settles in from slightly larger instead of rising (no gaps at the edges) */
+.x-dock-fill .x-slide { transform: scale(1.04); }
+.x-dock-fill .x-slide.is-on { transform: none; }
+.x-dock-fill .x-slide.is-past { transform: scale(1); }
+@media (prefers-reduced-motion: reduce) { .x-dock-fill .x-slide, .x-dock-fill .x-slide.is-on { transform: none; } }
 </style>
 </head>
 <body data-page="home">
@@ -2014,14 +2032,14 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
   </section>
 
   <!-- 5 · KENTE: the words arrive, then settle in the corner as the photos come -->
-  <section class="x-intro x-seq x-dock" id="x-kente" style="--n:7" aria-labelledby="x-kente-title">
+  <section class="x-intro x-seq x-dock x-dock-fill" id="x-kente" style="--n:7" aria-labelledby="x-kente-title">
     <div class="x-stage">
       <div class="x-slides" aria-label="Kente photos">
         <div class="x-slide x-dock-blank" aria-hidden="true"></div>
         <figure class="x-slide x-seq-photo"><img src="/static/images/kente-material-1.webp" alt="Rolls of handwoven kente cloth" loading="lazy"></figure>
         <figure class="x-slide x-seq-photo"><img src="/static/images/k-blue-rex.jpg" alt="Rex in blue kente" loading="lazy"></figure>
         <figure class="x-slide x-seq-photo"><img src="/static/images/kente-red.jpg" alt="Red and gold kente" loading="lazy"></figure>
-        <figure class="x-slide x-seq-photo"><img src="/static/images/rex-in-chair.png" alt="Rex seated in kente" loading="lazy"></figure>
+        <figure class="x-slide x-seq-photo"><img src="/static/images/rex-in-chair.png" alt="Rex seated in kente" loading="lazy" style="--pos:50% 8%"></figure>
         <figure class="x-slide x-seq-photo"><img src="/static/images/kente-black-red.jpg" alt="Black and red kente" loading="lazy"></figure>
         <figure class="x-slide x-seq-photo"><img src="/static/images/kente-green-black.jpg" alt="Green and black kente" loading="lazy"></figure>
       </div>
@@ -2035,7 +2053,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
   </section>
 
   <!-- 6 · ILLUSTRATION -->
-  <section class="x-intro x-seq x-dock x-dock-desk" id="x-art" style="--n:4" aria-labelledby="x-art-title">
+  <section class="x-intro x-seq x-dock x-dock-fill x-dock-desk" id="x-art" style="--n:4" aria-labelledby="x-art-title">
     <div class="x-stage">
       <div class="x-slides" aria-label="Illustrations">
         <div class="x-slide x-dock-blank" aria-hidden="true"></div>
@@ -2053,7 +2071,7 @@ footer.x-footer::before, footer.x-footer::after { display: none !important; }
   </section>
 
   <!-- 6b · ILLUSTRATION on phones: portrait pieces -->
-  <section class="x-intro x-seq x-dock x-dock-phone" id="x-art-phone" style="--n:5" aria-labelledby="x-art-title-p">
+  <section class="x-intro x-seq x-dock x-dock-fill x-dock-phone" id="x-art-phone" style="--n:5" aria-labelledby="x-art-title-p">
     <div class="x-stage">
       <div class="x-slides" aria-label="Illustrations">
         <div class="x-slide x-dock-blank" aria-hidden="true"></div>
